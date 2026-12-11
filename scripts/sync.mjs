@@ -164,22 +164,63 @@ async function polymarket() {
     cursor = page.nextCursor ?? page.next_cursor ?? '';
     if (!cursor || page.eof) break;
   }
-  if (entries.length) console.log('Polymarket raw sample (send to Claude if a bet looks off):', JSON.stringify(entries[0]).slice(0, 600));
-  else console.log('Polymarket: no open positions.');
-  try {
-    // One-time look at the activity feed so settled Polymarket bets can be read. Deposits and
-    // withdrawals are never printed.
-    const seen = new Map(); let cur = '', total = 0;
-    for (let i = 0; i < 20; i++) {
-      const page = await get('/v1/portfolio/activities', 'limit=100' + (cur ? '&cursor=' + encodeURIComponent(cur) : ''));
-      for (const a of page.activities || []) { total++; if (!seen.has(a.type)) seen.set(a.type, a); }
-      if (i === 0) console.log('Polymarket activity page keys:', Object.keys(page).join(','));
-      cur = page.nextCursor ?? page.next_cursor ?? ''; if (!cur || page.eof) break;
-    }
-    console.log(`Polymarket activity: ${total} items, types: ${[...seen.keys()].join(', ')}`);
-    for (const [t, a] of seen) if (!/BALANCE|DEPOSIT|WITHDRAW|TRANSFER/i.test(t)) console.log('PM_SAMPLE ' + t + ' ' + JSON.stringify(a).slice(0, 2500));
-  } catch (e) { console.log('Polymarket activities:', e.message); }
   const bets = [];
+  // Settled and sold bets come from the activity feed (positions only lists what's open).
+  const acts = []; let cur = '';
+  for (let i = 0; i < 100; i++) {
+    const page = await get('/v1/portfolio/activities', 'limit=100' + (cur ? '&cursor=' + encodeURIComponent(cur) : ''));
+    acts.push(...(page.activities || []));
+    cur = page.nextCursor ?? page.next_cursor ?? ''; if (!cur || page.eof) break;
+  }
+  const stat = { ast: 'ast', pts: 'pts', reb: 'reb', pra: 'pts+reb+ast', thr: '3s', '3pm': '3s', stl: 'stl', blk: 'blk', pass: 'pass yds', rush: 'rush yds', rec: 'rec yds', td: 'TD' };
+  const legText = l => {
+    const direct = first(l, ['description', 'question', 'marketTitle', 'name']);
+    if (direct) return (l.outcome === 'No' ? 'Not ' : '') + direct;
+    const who = String(l.icon || '').match(/headshots\/([a-z0-9-]+?)-[0-9a-f]{8,}/)?.[1]?.split('-').map(w => w[0].toUpperCase() + w.slice(1)).join(' ');
+    const m = String(l.slug || '').match(/-([a-z0-9]+)-[a-z]+-gte(\d+)(?:pt(\d))?$/);
+    if (who && m) return `${l.outcome === 'No' ? 'Not ' : ''}${who} ${m[2]}${m[3] ? '.' + m[3] : ''}+ ${stat[m[1]] || m[1]}`;
+    const team = l.team?.safeName || l.team?.name;
+    return (l.outcome === 'No' ? 'Not ' : '') + (team ? `${team} (${l.title})` : `${l.outcome || ''} ${l.title || l.slug}`.trim());
+  };
+  const meta = (slug, legsRaw, metaObj) => {
+    const legs = (legsRaw || []).map(legText);
+    if (!legs.length && /^crossd/.test(slug)) return { title: 'Parlay', team: 'Parlay', kind: 'Parlay', legs: [] };
+    if (legs.length > 1) return { title: `${legs.length}-leg parlay`, team: legs.join(' & '), kind: 'Parlay', legs };
+    const t = legs[0] || first(metaObj, ['title']) || slug.replace(/-/g, ' ');
+    return { title: (legsRaw?.[0]?.title) || t, team: t, kind: /\d\+ /.test(t) ? 'Player prop' : kindOf(t), legs: [t] };
+  };
+  const resolved = new Set();
+  for (const a of acts) {
+    if (a.type !== 'ACTIVITY_TYPE_POSITION_RESOLUTION') continue;
+    const r = a.positionResolution || {}, b = r.beforePosition || {}, af = r.afterPosition || {}, slug = r.marketSlug || b.marketMetadata?.slug;
+    const date = nyDate(r.updateTime || af.updateTime); if (!slug || !date || date < START) continue;
+    resolved.add(slug);
+    const fees = num(b.fees), stake = num(b.cost) || num(b.baseCost) + fees, pl = num(af.realized) - fees;
+    const contracts = num(b.netPositionDecimal ?? b.netPosition), price = num(b.avgPx) || (contracts ? stake / contracts : 0);
+    bets.push({ key: 'Polymarket:' + slug, book: 'Polymarket', date, side: /SHORT/.test(r.side) ? 'No' : 'Yes', ...meta(slug, r.comboLegDetails || b.comboLegDetails, b.marketMetadata),
+      contracts, price: +price.toFixed(4), odds: pl > 0.005 ? american(stake / (stake + pl)) : american(price), stakeUsd: +stake.toFixed(2), plUsd: +pl.toFixed(2), result: resultOf(pl) });
+  }
+  // Positions sold before the market resolved: add up our own fills per market.
+  const sold = new Map();
+  for (const a of acts) {
+    if (a.type !== 'ACTIVITY_TYPE_TRADE') continue;
+    const t = a.trade || {};
+    const mine = [t.aggressorExecution, t.passiveExecution].find(e => e?.order?.manualOrderIndicator === 'MANUAL_ORDER_INDICATOR_MANUAL') || t.aggressorExecution;
+    const o = mine?.order; if (!o?.marketSlug || resolved.has(o.marketSlug)) continue;
+    const g = sold.get(o.marketSlug) || { cost: 0, back: 0, bought: 0, sold: 0, last: null, legs: t.comboLegDetails || mine.comboLegDetails, side: o.outcomeSide };
+    const qty = num(mine.lastShares), px = num(mine.lastPx), fee = num(mine.commissionNotionalCollected);
+    if (/BUY/.test(o.side)) { g.cost += qty * px + fee; g.bought += qty; } else { g.back += qty * px - fee; g.sold += qty; }
+    const ts = mine.transactTime || o.lastTransactTime; if (!g.last || ts > g.last) g.last = ts;
+    sold.set(o.marketSlug, g);
+  }
+  for (const [slug, g] of sold) {
+    const date = nyDate(g.last); if (!date || date < START || g.bought < 0.01 || Math.abs(g.bought - g.sold) > 0.01) continue;
+    if (bets.some(x => x.key === 'Polymarket:' + slug)) continue;
+    const pl = g.back - g.cost, price = g.cost / g.bought;
+    bets.push({ key: 'Polymarket:' + slug, book: 'Polymarket', date, side: /NO/.test(g.side || '') ? 'No' : 'Yes', ...meta(slug, g.legs, null),
+      contracts: +g.bought.toFixed(2), price: +price.toFixed(4), odds: pl > 0.005 ? american(g.cost / (g.cost + pl)) : american(price), stakeUsd: +g.cost.toFixed(2), plUsd: +pl.toFixed(2), result: resultOf(pl), soldEarly: true });
+  }
+
   for (const [slug, p] of entries) {
     const meta = p.marketMetadata ?? p.market_metadata ?? {};
     const title = first(meta, ['title', 'question']) ?? first(p, ['marketTitle', 'title', 'question']) ?? String(slug).replace(/-/g, ' ');
@@ -197,6 +238,7 @@ async function polymarket() {
       bets.push({ key: k, book: 'Polymarket', date: old?.date || stamp || TODAY, title, team, side, kind: kindOf(title + ' ' + team),
         contracts, price: +price.toFixed(4), odds: american(price), stakeUsd: +cost.toFixed(2), plUsd: null, result: '' });
     } else if (expired || Math.abs(realized) > 0.005) {
+      if (bets.some(x => x.key === k)) continue;
       const date = (old?.result ? old.date : null) || stamp || TODAY;
       if (date < START) continue;
       const stake = cost || bought || old?.stakeUsd || Math.abs(realized);

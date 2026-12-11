@@ -1,0 +1,30 @@
+name: Sync Polymarket and Kalshi positions
+on:
+  schedule:
+    - cron: "*/15 * * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: positions-sync
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: node scripts/sync.mjs
+        env:
+          PM_KEY_ID: ${{ secrets.PM_KEY_ID }}
+          PM_SECRET_KEY: ${{ secrets.PM_SECRET_KEY }}
+          KALSHI_KEY_ID: ${{ secrets.KALSHI_KEY_ID }}
+          KALSHI_PRIVATE_KEY: ${{ secrets.KALSHI_PRIVATE_KEY }}
+          SHOW_BALANCES: "0"
+      - name: Commit if changed
+        if: always()
+        run: |
+          git config user.name "pool-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/ || true
+          git diff --cached --quiet || (git commit -m "Update positions" && git push)

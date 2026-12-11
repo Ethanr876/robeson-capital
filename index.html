@@ -1,17 +1,17 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Robeson Capital</title>
-<meta name="claude:search" content="A betting pool dashboard for a friends' fund that bets mid-major college basketball. Visitors scrub the season's profit curve, check the record, every bet, live bets, investor totals, a day/week/month/year profit calendar, betting patterns and Polymarket and Kalshi positions, simulate what a buy-in would be worth, and email to become an investor. Bets sync automatically from Kalshi and Polymarket. Dark hedge-fund presentation look with a live results tape and glowing charts, like a sportsbook P&L tracker or investor dashboard.">
+<meta name="claude:search" content="A betting pool dashboard for a friends' fund that bets mid-major college basketball. Visitors scrub the season's profit curve, check the record, every bet, live bets, investor totals, a day/week/month/year profit calendar, betting patterns and Polymarket and Kalshi positions, simulate what a buy-in would be worth, and email to become an investor. Bets sync automatically from Kalshi and Polymarket. Black quant-fund landing page with a giant wordmark, a live results tape and a particle ribbon background shaped by the P/L curve, like a sportsbook P&L tracker or investor dashboard.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
 <style>
-/* VOICE a hedge-fund pitch deck at night: dark, glowing, precise, a little flashy
-   IDEA the opening slide of a fund presentation, with a live trading tape running across the top
-   PICTURE glowing mint P/L curve over a gradient, drawdown panel beneath, end point pulsing
-   COLOUR near-black ground with mint and blue light glows, mint for gains, rose for losses
-   TYPE Inter Tight for display, Inter with tabular figures for numbers and text
-   LAYOUT laptop: tape, big title left with two glass stat cards right, chart panel full width; phone: stacked */
-:root{color-scheme:dark;--bg:#06080c;--ink:#eef2f7;--mute:#8b95a5;--line:#1b222c;--panel:#0d1117;--glass:rgba(255,255,255,.035);--fire:#3ee6a3;--blue:#6ea8ff;--on-fire:#04120c;--up:#3ee6a3;--down:#ff5f7e;--push:#5e6776;--eo:cubic-bezier(0.23,1,0.32,1);--disp:"Inter Tight","Inter",system-ui,sans-serif;--num:"Inter",system-ui,sans-serif}
+/* VOICE a quant fund's landing page: black, editorial, confident, one living background
+   IDEA the TrueWater-style fund site: giant wordmark, pill nav, labelled two-column sections, indigo tags
+   PICTURE a silk ribbon of particles flowing behind the page, shaped by the pool's own P/L curve; the real chart sits in a dark panel
+   COLOUR pure black, off-white ink, indigo tags, a violet-blue-cyan glow; cyan-mint gains, pink losses
+   TYPE Archivo expanded for the wordmark and titles, Inter for text and tabular figures, mono for the tape
+   LAYOUT laptop: wordmark across the full width, rule, label left and statement right, stats row, chart; phone: stacked, label above */
+:root{color-scheme:dark;--bg:#000;--ink:#ededf0;--mute:#80808c;--line:#26262c;--panel:#121214;--glass:rgba(16,16,19,.78);--fire:#7c8cff;--pill:#2a2ae0;--on-fire:#fff;--up:#5ef2c9;--down:#ff5c9a;--push:#5d5d68;--eo:cubic-bezier(0.23,1,0.32,1);--disp:"Archivo","Inter",system-ui,sans-serif;--num:"Inter",system-ui,sans-serif}
 
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:64px}
@@ -194,90 +194,110 @@ footer p{max-width:90ch}
 @media(max-width:900px){.herohead,.grid2,.sim,.invest,.cal{grid-template-columns:minmax(0,1fr)}.headfigs{justify-self:start}.edge,.steps{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.status span{display:none}.strip>div{border-right:0;border-bottom:1px solid var(--line)}.strip{grid-template-columns:repeat(2,minmax(0,1fr))}.strip>div:nth-child(odd){border-right:1px solid var(--line)}table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 2px}.stack td::before{content:attr(data-l);color:var(--mute);font-size:12px}.bar{grid-template-columns:5.5em minmax(0,1fr) auto}.cell{min-height:50px;padding:4px 5px}.cell .v{font-size:13px}.months .cell{min-height:64px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.intro .mass,.paid i,.bar .t i,.sq{animation:none}.track{animation:none}.ticker{overflow-x:auto}.dot::after,.endring,.live::before{animation:none}.card,.chip,.btn{transition:background-color .15s ease}}
-/* presentation overrides */
+/* truewater overrides */
 [hidden]{display:none!important}
-h1,h2,h3{font-family:var(--disp);font-weight:600;letter-spacing:-.035em;line-height:1.02}
-h1{font-size:clamp(44px,6.2vw,88px);max-width:12ch}
-h2{font-size:clamp(30px,3.8vw,48px);letter-spacing:-.03em}
-h3{font-size:19px;letter-spacing:-.01em}
-.lede,.mute,p{color:var(--mute)}
-.big{font-family:var(--num);font-weight:600;letter-spacing:-.03em;font-variant-numeric:tabular-nums;font-size:clamp(26px,2.8vw,36px)}
-.k{font-size:12px;font-weight:500;color:var(--mute);letter-spacing:.01em}
-header.top{background:rgba(6,8,12,.82);border-bottom:1px solid var(--line);backdrop-filter:saturate(140%) blur(10px)}
-.brand{font-family:var(--disp);font-weight:700;font-size:19px;letter-spacing:-.02em}
-.brand i{width:10px;height:10px;border-radius:50%;background:var(--fire);box-shadow:0 0 0 4px rgba(62,230,163,.15),0 0 16px rgba(62,230,163,.6)}
-nav a{color:var(--mute);font-weight:500;border-radius:8px}
-nav a.on{background:rgba(255,255,255,.07);color:var(--ink)}
-@media(hover:hover) and (pointer:fine){nav a:not(.on):hover{background:rgba(255,255,255,.04);color:var(--ink)}}
-.status{color:var(--mute)}
-.ticker{background:#090c11;border-bottom:1px solid var(--line);border-top:0}
-.track>span{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:12.5px;color:var(--mute);border-right:1px solid var(--line);padding:9px 20px}
+body{background:#000}
+#flow{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;transition:opacity .4s linear}
+main,footer,header.top{position:relative;z-index:1}
+h1,h2,h3{font-family:var(--disp);font-stretch:108%;font-weight:500;letter-spacing:-.02em;line-height:1.08}
+h1{font-family:var(--num);font-weight:400;font-size:clamp(28px,3vw,40px);letter-spacing:-.02em;line-height:1.2;max-width:24ch}
+h2{font-size:clamp(28px,3.4vw,44px);letter-spacing:-.025em}
+h3{font-size:19px}
+p,.lede,.mute{color:var(--mute)}
+.lede{font-size:17px}
+.big{font-family:var(--num);font-weight:500;letter-spacing:-.03em;font-variant-numeric:tabular-nums;font-size:clamp(26px,2.8vw,36px)}
+.k{font-size:12px;color:var(--mute);font-weight:400}
+header.top{background:rgba(0,0,0,.72);border-bottom:0;backdrop-filter:blur(8px)}
+.topin{height:64px}
+.brand{flex:none;font-family:var(--disp);font-stretch:110%;font-weight:600;font-size:15px;letter-spacing:-.01em;text-transform:uppercase;border:1.5px solid var(--ink);padding:3px 7px;border-radius:2px}
+.brand i{display:none}
+nav{flex:0 1 auto;margin-inline:auto;background:#e9e9ec;border-radius:99px;padding:4px 6px}
+nav a{color:#111;font-size:13px;font-weight:500;padding:5px 11px;border-radius:99px}
+nav a::before{content:"";display:inline-block;width:5px;height:5px;border-radius:50%;background:currentColor;margin-right:7px;vertical-align:2px;opacity:.85}
+nav a.on{background:none;color:#8a8a92}
+@media(hover:hover) and (pointer:fine){nav a:not(.on):hover{background:rgba(0,0,0,.06);color:#000}}
+.status{font-size:13px;color:var(--ink)}
+.ticker{background:rgba(0,0,0,.85);border-block:1px solid var(--line)}
+.track>span{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:12px;color:var(--mute);border-right:1px solid var(--line);padding:9px 20px}
 .track>span b{color:var(--ink);font-weight:500}
 .track>span b.up{color:var(--up)}.track>span b.down{color:var(--down)}
-.hero{position:relative;overflow:hidden;background:radial-gradient(900px 520px at 85% -10%,rgba(62,230,163,.16),transparent 60%),radial-gradient(800px 600px at -10% 30%,rgba(110,168,255,.12),transparent 60%),var(--bg)}
-.hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:64px 64px;-webkit-mask-image:radial-gradient(ellipse at 60% 20%,#000 20%,transparent 70%);mask-image:radial-gradient(ellipse at 60% 20%,#000 20%,transparent 70%);pointer-events:none}
-.hero>*{position:relative}
-.orb{position:absolute;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,rgba(62,230,163,.22),transparent 65%);right:-140px;top:60px;animation:drift 18s ease-in-out infinite alternate;pointer-events:none}
-@keyframes drift{to{transform:translate(-120px,80px) scale(1.15)}}
-.eyebrowpill{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--ink);background:var(--glass);border:1px solid var(--line);border-radius:99px;padding:6px 12px 6px 8px;margin-bottom:22px}
-.eyebrowpill .dot{background:var(--fire)}
-.headfigs{gap:14px}
-.headfigs>div{background:var(--glass);border:1px solid var(--line);border-radius:16px;padding:18px 20px;min-width:0}
-.headfigs .big{font-size:clamp(30px,3.4vw,46px)}
-.factline{display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:20px;font-size:13px;color:var(--mute)}
-.factline b{color:var(--ink);font-weight:600}
-.chartpanel{border:1px solid var(--line);border-radius:18px;padding:18px 18px 10px;margin-top:26px;background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,.01));box-shadow:0 30px 80px -40px rgba(62,230,163,.25)}
+.hero{background:transparent}
+.wordmark{display:inline-block;font-family:var(--disp);font-stretch:112%;font-weight:600;line-height:.86;letter-spacing:-.045em;text-transform:uppercase;white-space:nowrap;color:#e7e7ea;font-size:12vw;margin-top:10px}
+.rule{border:0;border-top:1px solid #3a3a42;margin:26px 0 0}
+.in[data-label]{position:relative}
+@media(min-width:1000px){.in[data-label]{padding-left:clamp(200px,24%,320px)}.in[data-label]::before{position:absolute;left:0;top:.45em}}
+.grid2[data-label]::before,.invest[data-label]::before,.sim[data-label]::before{grid-column:1/-1}
+.in[data-label]::before{content:"\27F6\00a0\00a0" attr(data-label);font-size:13px;color:var(--ink);white-space:nowrap;display:block;margin-bottom:14px}
+.tag,.eyebrowpill{display:inline-flex;align-items:center;gap:8px;background:var(--pill);color:#fff;border:0;border-radius:99px;font-size:13px;font-weight:500;padding:5px 13px;margin-bottom:18px}
+.eyebrowpill .dot{background:#9df5dc}
+.intro{padding-top:56px}
+.headfigs{justify-self:start;width:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;margin-top:30px;max-width:640px;border-top:1px solid var(--line)}
+.headfigs>div{padding:18px 0 4px;background:none;border:0;border-radius:0}
+.headfigs>div+div{padding-left:24px;border-left:1px solid var(--line)}
+.headfigs .big{font-size:clamp(34px,4vw,56px);font-weight:500}
+.factline{display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:18px;font-size:13px;color:var(--mute)}
+.factline b{color:var(--ink);font-weight:500}
+.chartpanel{border:1px solid var(--line);border-radius:12px;padding:18px 18px 10px;margin-top:0;background:var(--glass)}
 .chartbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:6px}
-.chartbar b{font-weight:600;font-size:14px;color:var(--ink)}
+.chartbar b{font-weight:500;font-size:14px;color:var(--ink)}
 .chartbar .legend i{border-radius:2px;height:3px;width:16px}
 .curvewrap{height:clamp(320px,46vh,460px);margin:0 -4px}
-.strip{border-color:var(--line)}
+.strip{border-color:var(--line);background:var(--glass)}
 .strip>div{border-color:var(--line)}
 .strip .big{font-size:26px}
-section{border-color:var(--line)}
-.chip,.seg button,.btn{background:transparent;border-color:var(--line);color:var(--ink);border-radius:10px;font-weight:500}
-.chip[aria-pressed=true],.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.seg{border-color:var(--line);border-radius:12px;background:var(--glass)}
-.btn.primary{background:var(--fire);color:var(--on-fire);box-shadow:0 0 0 1px rgba(62,230,163,.4),0 10px 30px -10px rgba(62,230,163,.6);border-radius:12px}
-@media(hover:hover) and (pointer:fine){.btn.primary:hover{background:#5ff0b6}}
-input,select{background:var(--panel);border-color:#2a323d;color:var(--ink);border-radius:10px}
-.panel,.card,.live,.slip,.empty{background:var(--glass);border-color:var(--line);border-radius:16px}
+section{border-color:#1c1c21}
+.chip,.seg button,.btn{background:rgba(255,255,255,.03);border-color:var(--line);color:var(--ink);border-radius:99px;font-weight:500}
+.chip[aria-pressed=true],.seg button[aria-pressed=true]{background:#e9e9ec;color:#000;border-color:#e9e9ec}
+.seg{border-color:var(--line);border-radius:99px;background:rgba(0,0,0,.4)}
+.btn.primary{background:var(--pill);color:#fff;border-radius:99px;box-shadow:0 10px 40px -12px rgba(60,60,255,.9)}
+@media(hover:hover) and (pointer:fine){.btn.primary:hover{background:#3b3bff}}
+input,select{background:#0c0c0e;border-color:#2c2c33;color:var(--ink);border-radius:10px}
+.panel,.card,.live,.slip,.empty{background:#141416;border-color:#1f1f24;border-radius:12px}
+.panel .num{display:block;font-style:italic;color:var(--mute);font-size:20px;margin-bottom:34px;font-family:var(--num)}
 .live{position:relative}
-.live::before{display:block;border-color:var(--fire);border-radius:16px}
-.live .pick,.slip .sel,.card header b,.steps b,.calnav b{font-family:var(--disp);font-weight:600;letter-spacing:-.02em}
-.cell{background:var(--panel);border-radius:10px}
-.cell .v{font-family:var(--num);font-weight:600;font-size:14px}
+.live::before{display:block;border-color:var(--fire);border-radius:12px}
+.live .pick,.slip .sel,.card header b,.steps b,.calnav b{font-family:var(--disp);font-stretch:106%;font-weight:500;letter-spacing:-.015em}
+.cell{background:#111114;border-radius:8px}
+.cell .v{font-family:var(--num);font-weight:500;font-size:14px}
 .cell.sel{border-color:var(--fire)}
-.paid{background:rgba(62,230,163,.12)}
+.paid{background:rgba(124,140,255,.15)}
 .mini{background:var(--line)}
-.res{color:#04120c}.res.L{color:#fff}
-th{color:var(--mute);border-bottom:1px solid #2a323d;font-weight:500;font-size:12px}
-td{border-color:var(--line);font-variant-numeric:tabular-nums}
-@media(hover:hover) and (pointer:fine){tbody tr:hover{background:rgba(255,255,255,.025)}}
-.simout{background:radial-gradient(600px 300px at 100% 0%,rgba(62,230,163,.22),transparent 60%),var(--panel);color:var(--ink);border:1px solid rgba(62,230,163,.25);border-radius:18px}
-.simout .big{color:var(--fire)}
+.res{color:#001a12}.res.L{color:#fff}
+th{color:var(--mute);border-bottom:1px solid #34343c;font-weight:400;font-size:12px}
+td{border-color:#1c1c21;font-variant-numeric:tabular-nums}
+@media(hover:hover) and (pointer:fine){tbody tr:hover{background:rgba(255,255,255,.03)}}
+.simout{background:radial-gradient(600px 300px at 100% 0%,rgba(60,60,255,.35),transparent 60%),#0e0e12;color:var(--ink);border:1px solid #2a2a40;border-radius:14px}
+.simout .big{color:#fff}
 .simout dt{opacity:1;color:var(--mute)}
-.slip .won{background:rgba(62,230,163,.1);border:1px solid rgba(62,230,163,.3);color:var(--ink)}
+.slip .won{background:rgba(94,242,201,.08);border:1px solid rgba(94,242,201,.25);color:var(--ink)}
 .slip .won b{color:var(--up);font-family:var(--num)}
-.slip hr{border-color:var(--line)}
-.join{background:radial-gradient(900px 400px at 80% 120%,rgba(62,230,163,.25),transparent 60%),radial-gradient(700px 400px at 0% 0%,rgba(110,168,255,.14),transparent 60%),#080b10;color:var(--ink);border-top:1px solid var(--line)}
-.join h2{font-size:clamp(40px,6vw,80px);max-width:12ch}
-.join .lede{color:var(--mute);opacity:1}
-.tip{background:#eef2f7;color:#06080c}
-details{border-color:var(--line)}
+.slip hr{border-color:#26262c}
+.join{background:transparent;color:var(--ink);border-top:1px solid #1c1c21}
+.join h2{font-size:clamp(40px,6.5vw,92px);max-width:13ch;font-stretch:112%;letter-spacing:-.04em;line-height:.95}
+.join .lede{color:var(--mute)}
+.join .btn.primary{background:var(--pill);color:#fff;margin-top:22px}
+.tip{background:#ededf0;color:#000}
+details{border-color:#1c1c21}
+.mgr{display:grid;grid-template-columns:minmax(0,1fr);gap:0;max-width:760px}
+.mgr dl{display:grid;grid-template-columns:minmax(120px,200px) minmax(0,1fr);gap:0;font-size:14px}
+.mgr dt,.mgr dd{padding:16px 0;border-bottom:1px solid #1c1c21;text-align:left;white-space:normal}
+.mgr dt{color:var(--mute)}
+.initials{font-family:var(--disp);font-stretch:112%;font-weight:600;font-size:clamp(90px,16vw,220px);line-height:.85;letter-spacing:-.05em;color:#e7e7ea;margin-top:34px}
+.initials small{display:inline-block;font-family:var(--num);font-size:13px;letter-spacing:0;font-weight:400;color:var(--ink);margin-left:18px;vertical-align:bottom}
 footer{color:var(--mute)}
-/* entrance: staggered rise on load, complete at rest */
 .rise{animation:rise .9s var(--eo) both}
 .rise.d1{animation-delay:.08s}.rise.d2{animation-delay:.16s}.rise.d3{animation-delay:.24s}.rise.d4{animation-delay:.34s}
 @keyframes rise{from{opacity:0;transform:translateY(14px)}}
-@media(hover:hover) and (pointer:fine){.panel,.live,.slip{transition:border-color .2s ease,transform .2s var(--eo)}.panel:hover,.live:hover,.slip:hover{border-color:rgba(62,230,163,.35);transform:translateY(-2px)}}
-@media(max-width:600px){.headfigs .big{font-size:28px}.headfigs>div{padding:14px}.chartbar .legend{font-size:12px;gap:10px}.chartpanel{padding:12px 10px 6px;border-radius:14px}h1{font-size:42px}}
-@media(prefers-reduced-motion:reduce){.rise,.orb{animation:none}}
+@media(hover:hover) and (pointer:fine){.panel,.live,.slip{transition:border-color .2s ease,transform .2s var(--eo)}.panel:hover,.live:hover,.slip:hover{border-color:#3a3a6a;transform:translateY(-2px)}}
+@media(max-width:900px){nav{background:none;padding:0}nav a{color:var(--mute)}nav a.on{color:var(--ink)}}
+@media(max-width:600px){.headfigs .big{font-size:30px}.headfigs>div+div{padding-left:14px}.chartbar .legend{font-size:12px;gap:10px}.chartpanel{padding:12px 10px 6px}.intro{padding-top:34px}.wordmark{font-size:12.4vw}}
+@media(prefers-reduced-motion:reduce){.rise{animation:none}}
 </style>
 </head><body>
 
+<canvas id="flow" aria-hidden="true"></canvas>
 <header class="top"><div class="topin">
-  <a class="brand" href="#overview"><i></i><span id="brandName">Robeson Capital</span></a>
+  <a class="brand" href="#overview"><i></i><span id="brandName">Robeson</span></a>
   <nav id="nav">
     <a href="#overview">Overview</a><a href="#live">Live</a><a href="#calendar">Calendar</a><a href="#money">Money</a><a href="#investors">Invest</a><a href="#simulator">Simulator</a><a href="#patterns">Patterns</a><a href="#bets">Bets</a><a href="#edge">The edge</a><a href="#history">History</a><a href="#join">Join</a>
   </nav>
@@ -287,34 +307,35 @@ footer{color:var(--mute)}
 <main>
   <div class="ticker" aria-label="Recent results"><div class="track" id="ticker"></div></div>
 <section id="overview" class="hero" style="border:0">
-  <div class="orb" aria-hidden="true"></div>
-  <div class="band" style="padding-bottom:8px"><div class="in herohead">
-    <div>
-      <div class="eyebrowpill rise"><i class="dot"></i><span id="pillText">Live book</span></div>
-      <h1 id="headline" class="rise d1">Loading the book.</h1>
-      <p class="lede rise d2" id="lede" style="margin-top:18px"></p>
-      <div class="factline rise d3" id="factline"></div>
-    </div>
+  <div class="band" style="padding-top:8px;padding-bottom:0"><div class="in">
+    <div class="wordmark rise" id="wordmark">Robeson Capital</div>
+    <hr class="rule">
+  </div></div>
+  <div class="band" style="padding-top:0"><div class="in intro" data-label="Who we are:">
+    <div class="eyebrowpill rise"><i class="dot"></i><span id="pillText">Live book</span></div>
+    <h1 id="headline" class="rise d1">Loading the book.</h1>
+    <p class="lede rise d2" id="lede" style="margin-top:18px"></p>
+    <div class="factline rise d3" id="factline"></div>
     <div class="headfigs rise d3">
       <div><div class="k">Total profit</div><div class="big num" id="hProfit">$0</div><div class="sub num" id="hProfitU"></div></div>
       <div><div class="k">Record</div><div class="big num" id="hRecord">0–0</div><div class="sub" id="hRate"></div></div>
     </div>
   </div></div>
-  <div class="band" style="padding-block:0 24px"><div class="in"><div class="chartpanel rise d4">
-    <div class="chartbar"><div class="legend"><span><i style="background:var(--fire)"></i><b>Cumulative P/L, units</b></span><span><i style="background:var(--down)"></i>Drawdown from peak</span></div>
+  <div class="band" style="padding-block:0 24px"><div class="in" data-label="Performance:"><span class="tag">Cumulative P/L since inception:</span><div class="chartpanel rise d4">
+    <div class="chartbar"><div class="legend"><span><i style="background:linear-gradient(90deg,#a24dff,#4de3ff)"></i><b>Cumulative P/L, units</b></span><span><i style="background:var(--down)"></i>Drawdown from peak</span></div>
       <div class="seg" role="group" aria-label="Range" id="rangeSeg"><button data-rg="7">7D</button><button data-rg="30">30D</button><button data-rg="0">All</button></div></div>
     <div class="curvewrap" id="curveWrap" aria-label="Running profit in units, bet by bet, with drawdown"><svg id="curve"></svg><div class="tip" id="tip"></div></div>
   </div></div></div>
   <div style="padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))"><div class="in strip" id="strip"></div></div>
 </section>
 
-<section id="live" class="band"><div class="in">
+<section id="live" class="band"><div class="in" data-label="Live:">
   <div class="sechead"><div><h2 id="liveTitle">Riding right now</h2><p class="mute">Open positions on Kalshi and Polymarket. The sync checks every 15 minutes and settles them here on its own.</p></div></div>
   <div class="figs" id="liveFigs"></div>
   <div class="lives" id="lives"></div>
 </div></section>
 
-<section id="calendar" class="band"><div class="in">
+<section id="calendar" class="band"><div class="in" data-label="Calendar:">
   <div class="sechead"><div><h2 id="calTitle">Calendar</h2><p class="mute" id="calSub"></p></div>
     <div class="seg" role="group" aria-label="Look up by" id="calModes"><button data-cm="day">Day</button><button data-cm="week">Week</button><button data-cm="month">Month</button><button data-cm="year">Year</button></div></div>
   <div class="cal">
@@ -332,7 +353,7 @@ footer{color:var(--mute)}
   </div>
 </div></section>
 
-<section id="money" class="band"><div class="in grid2">
+<section id="money" class="band"><div class="in grid2" data-label="The money:">
   <div>
     <h2 id="moneyTitle">The money</h2>
     <p class="lede" id="moneyLede"></p>
@@ -349,7 +370,7 @@ footer{color:var(--mute)}
   </div>
 </div></section>
 
-<section id="investors" class="band"><div class="in invest">
+<section id="investors" class="band"><div class="in invest" data-label="Invest:">
   <div>
     <h2 id="invTitle">Investors</h2>
     <p class="lede" id="invSub"></p>
@@ -363,7 +384,7 @@ footer{color:var(--mute)}
   </div>
 </div></section>
 
-<section id="simulator" class="band"><div class="in sim">
+<section id="simulator" class="band"><div class="in sim" data-label="Simulator:">
   <div>
     <h2>What if you'd bought in?</h2>
     <p class="lede">Pick an amount and a starting bet. The math splits every bet since then exactly the way real investors are split.</p>
@@ -382,7 +403,7 @@ footer{color:var(--mute)}
   </div>
 </div></section>
 
-<section id="patterns" class="band"><div class="in">
+<section id="patterns" class="band"><div class="in" data-label="Patterns:">
   <h2 id="patTitle">Where the money goes</h2>
   <p class="find" id="patFind"></p>
   <div class="grid2">
@@ -395,7 +416,7 @@ footer{color:var(--mute)}
   <div style="margin-top:32px"><h3>Form</h3><div class="figs" id="form" style="margin-top:8px"></div></div>
 </div></section>
 
-<section id="bets" class="band"><div class="in">
+<section id="bets" class="band"><div class="in" data-label="Every bet:">
   <div class="sechead"><div><h2 id="betTitle">Every bet</h2><p class="mute" id="betSub"></p></div></div>
   <div class="squares" id="squares" aria-label="One square per bet"></div>
   <div class="tools">
@@ -407,20 +428,20 @@ footer{color:var(--mute)}
   <button class="btn" id="moreBets" style="margin-top:14px"></button>
 </div></section>
 
-<section id="receipts" class="band"><div class="in">
+<section id="receipts" class="band"><div class="in" data-label="Receipts:">
   <div class="sechead"><div><h2>The receipts</h2><p class="mute">The biggest tickets of the season, built straight from the log.</p></div>
     <div class="railnav"><button class="btn" id="prev" aria-label="Previous ticket">←</button><button class="btn" id="next" aria-label="Next ticket">→</button></div></div>
   <div class="rail" id="rail" tabindex="0" aria-label="Biggest wins"></div>
 </div></section>
 
 
-<section id="edge" class="band"><div class="in">
-  <h2>Why this works</h2>
+<section id="edge" class="band"><div class="in" data-label="What we do:">
+  <span class="tag">Why Robeson Capital?</span><h2>Why this works</h2>
   <p class="lede">Kalshi and Polymarket price every outcome as a probability. The job is finding where that price is wrong.</p>
   <div class="edge">
-    <div class="panel"><h3>Our own number</h3><p>Every market gets a price of our own before the market's is checked. When the two disagree by enough, that's the bet.</p></div>
-    <div class="panel"><h3>Price is the odds</h3><p>A contract at 40¢ pays $1 if it hits, so the market is calling it a 40% chance. In sportsbook terms that's +150.</p></div>
-    <div class="panel"><h3>Sell before the buzzer</h3><p>Positions can be sold before a game ends to lock in profit or cut a loss. Early exits land in the log just like settled bets.</p></div>
+    <div class="panel"><i class="num">(1)</i><h3>Our own number</h3><p>Every market gets a price of our own before the market's is checked. When the two disagree by enough, that's the bet.</p></div>
+    <div class="panel"><i class="num">(2)</i><h3>Price is the odds</h3><p>A contract at 40¢ pays $1 if it hits, so the market is calling it a 40% chance. In sportsbook terms that's +150.</p></div>
+    <div class="panel"><i class="num">(3)</i><h3>Sell before the buzzer</h3><p>Positions can be sold before a game ends to lock in profit or cut a loss. Early exits land in the log just like settled bets.</p></div>
   </div>
   <div class="grid2" style="margin-top:28px">
     <div>
@@ -442,13 +463,18 @@ footer{color:var(--mute)}
   </div>
 </div></section>
 
-<section id="history" class="band"><div class="in">
+<section id="history" class="band"><div class="in" data-label="Track record:">
   <h2 id="histTitle">The track record</h2>
   <div class="figs" id="seasonFigs"></div>
   <div class="grid2" style="margin-top:12px" id="histGrid">
     <div><h3>Period by period</h3><p class="mute" style="font-size:14px">Each time money joined, the split changed and a new period began.</p><div class="scroll"><table id="tPer"></table></div></div>
     <div><h3>The timetable</h3><p class="mute" style="font-size:14px">Every time money moved, and the bankroll after.</p><div class="scroll"><table id="tTime"></table></div></div>
   </div>
+</div></section>
+
+<section id="manager" class="band"><div class="in" data-label="Manager:">
+  <div class="mgr"><dl id="mgrDl"></dl></div>
+  <div class="initials" id="initials">ER.<small>Nice to meet you.</small></div>
 </div></section>
 
 <section id="join" class="band join"><div class="in">
@@ -592,11 +618,11 @@ function countUp(el,to,f){if(!first||RM){el.textContent=f(to);return}const t0=pe
 
 function renderHero(){
   const up=M.cum>=0;
-  txt('brandName',CONFIG.name);document.title=CONFIG.name;
-  txt('headline',`${up?'Up':'Down'} ${fmt(Math.abs(M.cum),1)} units since ${pDate(CONFIG.startDate).toLocaleDateString('en-US',{month:'long'})}.`);
+  txt('brandName',CONFIG.name.split(' ')[0]);document.title=CONFIG.name;
+  txt('headline',`${up?'Up':'Down'} ${fmt(Math.abs(M.cum),1)} units since ${pDate(CONFIG.startDate).toLocaleDateString('en-US',{month:'long'})}, across ${M.settled.length} bets on Kalshi and Polymarket. Every one public, every one synced straight from the books.`);
   const mk=iso(new Date()).slice(0,7),mtd=[...M.days].filter(([k])=>k.startsWith(mk)).reduce((a,[,v])=>a+v,0);
   set('factline',[['Inception',fDate(CONFIG.startDate)+', '+CONFIG.startDate.slice(0,4)],['Month to date',un(mtd)],['Books','Kalshi, Polymarket'],['Unit',money(CONFIG.unit)]].map(f=>`<span>${f[0]} <b>${esc(f[1])}</b></span>`).join(''));
-  txt('lede',`${CONFIG.tagline} Every bet is ${CONFIG.manager}'s pick and every one is public. Tracked since ${fDate(CONFIG.startDate)}, through bet #${M.last?M.last.id:0}${M.last?', '+fDate(M.last.date):''}, with a $${CONFIG.unit} unit.`);
+  txt('lede',`${CONFIG.manager} picks every bet. Tracked since ${fDate(CONFIG.startDate)}, through bet #${M.last?M.last.id:0}${M.last?', '+fDate(M.last.date):''}, with a $${CONFIG.unit} unit.`);
   const hp=$('#hProfit');hp.className='big num '+tone(M.cum);countUp(hp,M.cum*M.unit,v=>usd(v));
   txt('hProfitU',`${un(M.cum)} on ${fmt(M.stakedU,1)}u risked`);
   txt('hRecord',`${M.W}–${M.L}${M.P?'–'+M.P:''}`);
@@ -631,8 +657,8 @@ function drawCurve(){
   grid+=`<line x1="${pl}" x2="${W-pr}" y1="${YD(0)}" y2="${YD(0)}" stroke="var(--line)"/><text x="${W-pr+8}" y="${YD(ddMin)+4}" fill="var(--mute)" font-size="12">${+ddMin.toFixed(1)}</text><text x="${pl}" y="${mainB+gap-8}" fill="var(--mute)" font-size="12">Drawdown</text>`;
   const tk=Math.max(1,Math.round(N/(small?3:6)));let ticks='',seenD=new Set();for(let i=tk;i<N;i+=tk){const b=C[i].b;if(b&&!seenD.has(b.date)&&seenD.add(b.date))ticks+=`<text x="${X(i)}" y="${H-6}" text-anchor="middle" font-size="12" fill="var(--mute)">${esc(fDate(b.date))}</text>`}
   const chg=C[N].v-C[0].v;
-  s.innerHTML=`<defs><linearGradient id="ga" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--fire);stop-opacity:.32"/><stop offset="1" style="stop-color:var(--fire);stop-opacity:0"/></linearGradient></defs>${grid}${ticks}<g class="mass"><path d="${area}" fill="url(#ga)"/><path d="${line}" fill="none" stroke="var(--fire)" stroke-opacity=".18" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/><path d="${line}" fill="none" stroke="var(--fire)" stroke-width="2.2" stroke-linejoin="round"/><path d="${ddArea}" fill="color-mix(in srgb,var(--down) 18%,transparent)"/><path d="${ddLine}" fill="none" stroke="var(--down)" stroke-width="1.25"/></g>
-  <circle class="endring" cx="${last[0]}" cy="${last[1]}" r="5" fill="var(--fire)"/><circle cx="${last[0]}" cy="${last[1]}" r="5" fill="var(--fire)" stroke="var(--bg)" stroke-width="2"/>
+  s.innerHTML=`<defs><linearGradient id="ga" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:#5b4dff;stop-opacity:.35"/><stop offset="1" style="stop-color:#5b4dff;stop-opacity:0"/></linearGradient><linearGradient id="gl" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#a24dff"/><stop offset=".55" stop-color="#4d6bff"/><stop offset="1" stop-color="#4de3ff"/></linearGradient></defs>${grid}${ticks}<g class="mass"><path d="${area}" fill="url(#ga)"/><path d="${line}" fill="none" stroke="url(#gl)" stroke-opacity=".25" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/><path d="${line}" fill="none" stroke="url(#gl)" stroke-width="2.2" stroke-linejoin="round"/><path d="${ddArea}" fill="color-mix(in srgb,var(--down) 18%,transparent)"/><path d="${ddLine}" fill="none" stroke="var(--down)" stroke-width="1.25"/></g>
+  <circle class="endring" cx="${last[0]}" cy="${last[1]}" r="5" fill="#4de3ff"/><circle cx="${last[0]}" cy="${last[1]}" r="5" fill="#4de3ff" stroke="#000" stroke-width="2"/>
   <text x="${last[0]-8}" y="${last[1]-12}" text-anchor="end" font-weight="600" font-size="${small?15:17}" fill="var(--ink)">${un(C[N].v)}${range?` (${un(chg)} in ${range}D)`:''}</text>
   <line id="scrub" x1="0" x2="0" y1="${top}" y2="${H-bot}" stroke="var(--ink)" stroke-width="1" opacity="0"/>`;
   if(first&&!RM)s.classList.add('intro');else s.classList.remove('intro');
@@ -797,6 +823,7 @@ function renderHistory(){
   table('tTime',ev,[{h:'Date',f:e=>esc(fDate(e.date))},{h:'Move',f:e=>`<b>${esc(e.who)}</b> <span class="mute">${esc(e.note)}</span>`},{h:'Amount',r:1,f:e=>usd(e.amt,0),c:e=>tone(e.amt)},{h:'Bankroll',r:1,f:e=>money(e.bal)}]);
   set('gUnit',`The pool's standard bet, ${money(M.unit)} right now${M.bankroll?`, about ${fmt(M.unit/M.bankroll*100,1)}% of the ${money(M.bankroll)} bankroll`:''}. Units let you compare bets across seasons even when the dollar size changes.`);
   txt('gFee',CONFIG.fee);
+  set('mgrDl',[['Name','Ethan Robeson'],['Role','Picks every bet'],['Books','Kalshi and Polymarket'],['Unit size',money(CONFIG.unit)],['Tracking since',fDate(CONFIG.startDate)+', '+CONFIG.startDate.slice(0,4)],['Record so far',`${M.W}–${M.L}${M.P?'–'+M.P:''}, ${un(M.cum)}`]].map(r=>`<dt>${r[0]}</dt><dd>${esc(r[1])}</dd>`).join(''));
   txt('joinLede',`${CONFIG.manager} picks every bet. You get a slice of every one placed after your money lands, sized by how much you put in.`);
   const mail='mailto:'+CONFIG.email+'?subject='+encodeURIComponent('I want in on '+CONFIG.name);
   ['becomeBtn','joinBtn'].forEach(id=>{const a=document.getElementById(id);if(a)a.href=mail});
@@ -839,6 +866,30 @@ rail.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){e.preventDefault();s
 const links=[...document.querySelectorAll('#nav a')];
 const io=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting){links.forEach(l=>l.classList.toggle('on',l.getAttribute('href')==='#'+en.target.id));const on=links.find(l=>l.classList.contains('on'));if(on){const nv=$('#nav');nv.scrollTo({left:on.offsetLeft-nv.clientWidth/2+on.offsetWidth/2,behavior:'auto'})}}})},{rootMargin:'-45% 0px -50% 0px'});
 document.querySelectorAll('main section[id]').forEach(s=>io.observe(s));
+/* background: a silk ribbon of particles that follows the pool's own P/L curve */
+const flow=(()=>{const cv=document.getElementById('flow');if(!cv||!cv.getContext)return {set(){}};
+  const ctx=cv.getContext('2d');let W=0,H=0,P=[],shape=[0,.2,.35,.3,.55,.5,.8,1],t=0,my=.5,raf=0,vis=true;
+  const size=()=>{const d=Math.min(1.5,window.devicePixelRatio||1);W=innerWidth;H=innerHeight;cv.width=Math.round(W*d);cv.height=Math.round(H*d);ctx.setTransform(d,0,0,d,0,0);ctx.fillStyle='#000';ctx.fillRect(0,0,W,H);seed()};
+  const seed=()=>{const N=W<700?1100:3000;P=Array.from({length:N},()=>({u:Math.random()*1.1-.05,v:(Math.random()<.5?-1:1)*Math.pow(Math.random(),1.6),s:.0005+Math.random()*.0015,z:Math.random()}))};
+  const S=u=>{u=Math.min(1,Math.max(0,u));const x=u*(shape.length-1),i=Math.floor(x),f=x-i,a=shape[i],b=shape[Math.min(shape.length-1,i+1)];return a+(b-a)*f*f*(3-2*f)};
+  const step=()=>{t+=.005;ctx.globalCompositeOperation='source-over';ctx.fillStyle='rgba(0,0,0,.16)';ctx.fillRect(0,0,W,H);ctx.globalCompositeOperation='lighter';
+    for(const p of P){p.u+=p.s;if(p.u>1.08)p.u=-.08;const u=p.u,b=S(u);
+      const cx=u*W*1.15-W*.08,cy=H*(.84-b*.58)+Math.sin(u*3.1+t*1.2)*H*.07+(my-.5)*36;
+      const tw=Math.sin(u*2.6-t*.9),wd=H*(.03+.13*Math.abs(tw));
+      const x=cx+p.v*wd*.35*Math.cos(u*3+t),y=cy+p.v*wd;
+      const hue=285-u*95+p.z*12,a=(.3+.6*(1-Math.abs(p.v)))*(.5+.5*Math.abs(tw));
+      ctx.fillStyle=`hsla(${hue},95%,${52+p.z*18}%,${a})`;const r=.7+p.z*1.2;ctx.fillRect(x,y,r,r)}};
+  const loop=()=>{if(!vis){raf=0;return}step();raf=requestAnimationFrame(loop)};
+  const fade=()=>{cv.style.opacity=String(Math.max(.28,1-scrollY/(innerHeight*1.4)))};
+  size();addEventListener('resize',size);addEventListener('scroll',fade,{passive:true});fade();
+  addEventListener('pointermove',e=>{my=e.clientY/innerHeight},{passive:true});
+  document.addEventListener('visibilitychange',()=>{vis=!document.hidden;if(vis&&!raf&&!RM)loop()});
+  if(RM){for(let i=0;i<140;i++)step()}else loop();
+  return {set(vals){if(!vals||vals.length<2)return;const n=12,k=Math.max(1,Math.round(vals.length/8)),sm=vals.map((_,i)=>{let a=0,c=0;for(let j=i-k;j<=i+k;j++)if(j>=0&&j<vals.length){a+=vals[j];c++}return a/c}),lo=Math.min(...sm),hi=Math.max(...sm);shape=Array.from({length:n},(_,i)=>(sm[Math.round(i/(n-1)*(sm.length-1))]-lo)/((hi-lo)||1));if(RM){ctx.fillStyle='#000';ctx.fillRect(0,0,W,H);for(let i=0;i<140;i++)step()}}};
+})();
+const _ra=renderAll;renderAll=function(){_ra();try{flow.set(M.curve.map(p=>p.v))}catch(e){}};
+const fitMark=()=>{const w=$('#wordmark');if(!w)return;w.style.fontSize='100px';const k=w.parentElement.clientWidth/w.scrollWidth;w.style.fontSize=Math.floor(100*k*.995)+'px'};
+fitMark();addEventListener('resize',fitMark);if(document.fonts)document.fonts.ready.then(fitMark);
 start();
 }
 </script>

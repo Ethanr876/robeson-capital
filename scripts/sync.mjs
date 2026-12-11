@@ -24,6 +24,19 @@ const nyDate = t => {
 };
 const american = p => !(p > 0 && p < 1) ? 0 : p >= 0.5 ? -Math.round(p / (1 - p) * 100) : Math.round((1 - p) / p * 100);
 const kindOf = t => /1st half|first half|1h\b/i.test(t) ? '1st half' : /spread|wins? by|margin/i.test(t) ? 'Spread' : /total|points|over|under/i.test(t) ? 'Total' : 'Winner';
+// Kalshi combos come through as "yes Zay Flowers: 60+,yes Jahmyr Gibbs: 1+". Make them readable.
+const legsOf = raw => String(raw || '').split(',').map(l => l.trim()).filter(Boolean);
+const cleanLeg = l => l.replace(/^yes\s+/i, '').replace(/^no\s+(.*)$/i, 'Not $1').replace(/:\s*/, ' ');
+function describe(rawTitle, rawTeam) {
+  const legs = legsOf(rawTeam && /,/.test(rawTeam) ? rawTeam : rawTitle);
+  if (legs.length > 1 && /^(yes|no)\s/i.test(legs[0])) {
+    const clean = legs.map(cleanLeg);
+    return { title: `${legs.length}-leg parlay`, team: clean.join(' & '), kind: 'Parlay', legs: clean };
+  }
+  const team = cleanLeg(rawTeam || rawTitle), title = cleanLeg(rawTitle);
+  const prop = /^[^:?]+: ?\S/.test(rawTitle) || /^[^:?]+: ?\S/.test(rawTeam || '');
+  return { title, team, kind: prop ? 'Player prop' : kindOf(title + ' ' + team), legs: [team] };
+}
 const resultOf = pl => pl > 0.005 ? 'W' : pl < -0.005 ? 'L' : 'P';
 async function call(url, headers) {
   const res = await fetch(url, { headers });
@@ -87,7 +100,7 @@ async function kalshi() {
 
   const info = async (ticker, side) => {
     const old = prevByKey.get('Kalshi:' + ticker);
-    if (old?.title) return { title: old.title, team: old.team };
+    if (old?.rawTitle) return { title: old.rawTitle, team: old.rawTeam };
     try {
       const m = (await get('/markets/' + encodeURIComponent(ticker))).market || {};
       const sub = side === 'No' ? (m.no_sub_title || m.yes_sub_title) : m.yes_sub_title;
@@ -100,9 +113,11 @@ async function kalshi() {
     const net = num(mp.position_fp ?? mp.position), contracts = Math.abs(net);
     if (!contracts) continue;
     const side = net > 0 ? 'Yes' : 'No', cost = Math.abs(num(mp.market_exposure_dollars)), price = cost / contracts;
+    const placed = prevByKey.get('Kalshi:' + mp.ticker)?.date || nyDate(mp.last_updated_ts) || TODAY;
+    if (placed < START) continue;
     const { title, team } = await info(mp.ticker, side);
     const old = prevByKey.get('Kalshi:' + mp.ticker);
-    bets.push({ key: 'Kalshi:' + mp.ticker, book: 'Kalshi', date: old?.date || nyDate(mp.last_updated_ts) || TODAY, title, team, side, kind: kindOf(title + ' ' + team),
+    bets.push({ key: 'Kalshi:' + mp.ticker, book: 'Kalshi', date: old?.date || nyDate(mp.last_updated_ts) || TODAY, rawTitle: title, rawTeam: team, ...describe(title, team), side,
       contracts, price: +price.toFixed(4), odds: american(price), stakeUsd: +cost.toFixed(2), plUsd: null, result: '' });
   }
   for (const mp of closed) {
@@ -117,8 +132,8 @@ async function kalshi() {
     const stake = held > 0 ? held : num(mp.total_traded_dollars) / 2;
     const contracts = yc + nc || null, price = contracts && held ? held / contracts : null;
     const { title, team } = await info(mp.ticker, side);
-    bets.push({ key: 'Kalshi:' + mp.ticker, book: 'Kalshi', date, title, team, side, kind: kindOf(title + ' ' + team),
-      contracts, price: price ? +price.toFixed(4) : null, odds: price ? american(price) : american(stake / (stake + Math.max(pl, 0.01))),
+    bets.push({ key: 'Kalshi:' + mp.ticker, book: 'Kalshi', date, rawTitle: title, rawTeam: team, ...describe(title, team), side,
+      contracts, price: price ? +price.toFixed(4) : null, odds: pl > 0.005 ? american(stake / (stake + pl)) : price ? american(price) : 0, // wins show the odds actually earned
       stakeUsd: +stake.toFixed(2), plUsd: +pl.toFixed(2), result: resultOf(pl), soldEarly: !s || !(yc + nc) });
   }
   let balance = null;
@@ -150,10 +165,19 @@ async function polymarket() {
     if (!cursor || page.eof) break;
   }
   if (entries.length) console.log('Polymarket raw sample (send to Claude if a bet looks off):', JSON.stringify(entries[0]).slice(0, 600));
-  else console.log('Polymarket positions response:', JSON.stringify(firstPage).slice(0, 600));
+  else console.log('Polymarket: no open positions.');
   try {
-    const act = await get('/v1/portfolio/activities', 'limit=3');
-    console.log('Polymarket activity sample:', JSON.stringify(act).slice(0, 1200));
+    // One-time look at the activity feed so settled Polymarket bets can be read. Deposits and
+    // withdrawals are never printed.
+    const seen = new Map(); let cur = '', total = 0;
+    for (let i = 0; i < 20; i++) {
+      const page = await get('/v1/portfolio/activities', 'limit=100' + (cur ? '&cursor=' + encodeURIComponent(cur) : ''));
+      for (const a of page.activities || []) { total++; if (!seen.has(a.type)) seen.set(a.type, a); }
+      if (i === 0) console.log('Polymarket activity page keys:', Object.keys(page).join(','));
+      cur = page.nextCursor ?? page.next_cursor ?? ''; if (!cur || page.eof) break;
+    }
+    console.log(`Polymarket activity: ${total} items, types: ${[...seen.keys()].join(', ')}`);
+    for (const [t, a] of seen) if (!/BALANCE|DEPOSIT|WITHDRAW|TRANSFER/i.test(t)) console.log('PM_SAMPLE ' + t + ' ' + JSON.stringify(a).slice(0, 2500));
   } catch (e) { console.log('Polymarket activities:', e.message); }
   const bets = [];
   for (const [slug, p] of entries) {

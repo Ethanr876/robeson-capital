@@ -300,7 +300,7 @@ footer p{max-width:90ch}
   <h2 id="patTitle">Where the money goes</h2>
   <p class="find" id="patFind"></p>
   <div class="grid2">
-    <div><h3>By team</h3><div class="scroll"><table id="tTeam"></table></div></div>
+    <div><h3>By player or team</h3><div class="scroll"><table id="tTeam"></table></div></div>
     <div>
       <h3>By bet type</h3><div class="scroll"><table id="tType"></table></div>
       <h3 style="margin-top:24px">By book</h3><div class="scroll"><table id="tBook"></table></div>
@@ -422,7 +422,7 @@ const winAmt=(o,s)=>o>0?s*o/100:s*100/-o;
 const plU=b=>b.plUsd!=null&&b.result?b.plUsd/CONFIG.unit:b.result==='W'?winAmt(b.odds,b.stake):b.result==='L'?-b.stake:0;
 const imp=o=>o<0?-o/(-o+100):100/(o+100);
 const toAm=p=>p>=.5?-Math.round(p/(1-p)*100):Math.round((1-p)/p*100);
-const pick=b=>b.side?(b.side==='No'?'Against ':'')+b.team+(b.type&&b.type!=='Winner'?' '+b.type.toLowerCase():''):b.team+' '+b.type+(b.line?' '+b.line:'');
+const pick=b=>b.side?(b.side==='No'?'Against ':'')+b.team+(/^(Spread|Total|1st half)$/.test(b.type)?' '+b.type.toLowerCase():''):b.team+' '+b.type+(b.line?' '+b.line:'');
 
 function csv(t){const rows=[];let r=[],f='',q=false;for(let i=0;i<t.length;i++){const c=t[i];if(q){if(c==='"'){if(t[i+1]==='"'){f+='"';i++}else q=false}else f+=c}else if(c==='"')q=true;else if(c===','){r.push(f);f=''}else if(c==='\n'){r.push(f);rows.push(r);r=[];f=''}else if(c!=='\r')f+=c}if(f||r.length){r.push(f);rows.push(r)}const h=(rows.shift()||[]).map(s=>s.trim().toLowerCase());return rows.filter(x=>x.some(v=>v.trim())).map(x=>Object.fromEntries(h.map((k,j)=>[k,(x[j]||'').trim()])))}
 const n=v=>{const x=parseFloat(String(v).replace(/[$,+\s]/g,'').replace('−','-'));return isFinite(x)?x:0};
@@ -430,7 +430,7 @@ const normD=v=>{v=String(v||'').trim();const m=v.match(/^(\d{1,2})\/(\d{1,2})\/(
 const normBet=r=>({id:n(r.id),date:normD(r.date),game:r.game,team:r.team,type:r.bet||r.type,line:r.line,odds:n(r.odds),stake:n(r.stake_u||r.stake),result:(r.result||'').toUpperCase().charAt(0).replace(/[^WLP]/,''),book:r.book,close:n(r.close_odds)||null});
 const normInv=r=>{const j=r.joined||r.joined_date||'';return {name:r.name,committed:n(r.committed),paid:n(r.paid),joined:n(r.joined_bet)||1,joinedDate:/[-\/]/.test(j)?normD(j):''}};
 const isIn=(x,b)=>x.joinedDate?b.date>=x.joinedDate:x.joined<=b.id;
-const normSync=b=>({id:n(b.id),key:b.key,date:normD(b.date),game:b.title||'',team:b.team||b.title||'',side:b.side||'',type:b.kind||'Winner',line:'',odds:n(b.odds),stake:n(b.stakeUsd)/CONFIG.unit,plUsd:b.plUsd==null?null:n(b.plUsd),result:b.result||'',book:b.book||'',close:null,contracts:n(b.contracts),price:n(b.price)});
+const normSync=b=>({id:n(b.id),key:b.key,date:normD(b.date),game:b.title||'',team:b.team||b.title||'',side:b.side||'',type:b.kind||'Winner',line:'',odds:n(b.odds),stake:n(b.stakeUsd)/CONFIG.unit,plUsd:b.plUsd==null?null:n(b.plUsd),result:b.result||'',book:b.book||'',close:null,contracts:n(b.contracts),price:n(b.price),legs:Array.isArray(b.legs)?b.legs.map(String):null});
 const normFut=r=>({book:r.book||'Kalshi',placed:normD(r.placed),market:r.market,side:r.side||'Yes',price:n(r.price),contracts:n(r.contracts),status:r.status||'Open'});
 const normLed=r=>({date:normD(r.date),who:r.who,amount:n(r.amount),note:r.note});
 
@@ -491,10 +491,10 @@ function model(D){
   const withClose=bets.filter(b=>b.close&&b.odds);
   const clv=withClose.length?withClose.reduce((a,b)=>a+imp(b.close)-imp(b.odds),0)/withClose.length:null;
   const beat=withClose.filter(b=>imp(b.close)>imp(b.odds)).length;
-  const group=f=>{const m=new Map();for(const b of settled){const k=f(b)||'Other';const g=m.get(k)||{k,n:0,W:0,L:0,P:0,pl:0,st:0};g.n++;g[b.result]++;g.pl+=b.pl;g.st+=b.stake;m.set(k,g)}return [...m.values()].sort((a,b)=>b.n-a.n||b.pl-a.pl)};
+  const group=f=>{const m=new Map();for(const b of settled)for(const k0 of [].concat(f(b))){const k=k0||'Other';const g=m.get(k)||{k,n:0,W:0,L:0,P:0,pl:0,st:0};g.n++;g[b.result]++;g.pl+=b.pl;g.st+=b.stake;m.set(k,g)}return [...m.values()].sort((a,b)=>b.n-a.n||b.pl-a.pl)};
   const avgP=settled.length?settled.reduce((a,b)=>a+(b.price||imp(b.odds)),0)/settled.length:0;
   const days=new Map();for(const b of settled)days.set(b.date,(days.get(b.date)||0)+b.pl);
-  return {avgP,unit,bets,settled,live,inv,bankroll,paid,owed:bankroll-paid,cum,curve,peak,peakAt,dd,ddAt,periods,W,L,P,stakedU,roi:stakedU?cum/stakedU:0,cur,curR,best,clv,beat,nClose:withClose.length,byTeam:group(b=>b.team),byType:group(b=>b.type),byBook:group(b=>b.book),days,last:settled[settled.length-1]};
+  return {avgP,unit,bets,settled,live,inv,bankroll,paid,owed:bankroll-paid,cum,curve,peak,peakAt,dd,ddAt,periods,W,L,P,stakedU,roi:stakedU?cum/stakedU:0,cur,curR,best,clv,beat,nClose:withClose.length,byTeam:group(b=>b.legs?[...new Set(b.legs.map(l=>l.replace(/^Not /,'').replace(/\s+(\d|over|under|wins|1st).*$/i,'').trim()))]:b.team),byType:group(b=>b.type),byBook:group(b=>b.book),days,last:settled[settled.length-1]};
 }
 
 let M,D,first=true,betF='all',allBets=false,calMode='month',calDate=null;
@@ -610,12 +610,12 @@ function renderSim(){
 function table(id,rows,cols){set(id,`<thead><tr>${cols.map(c=>`<th class="${c.r?'r':''}">${c.h}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${cols.map(c=>`<td data-l="${c.h}" class="${c.r?'r num ':''}${c.c?c.c(r):''}">${c.f(r)}</td>`).join('')}</tr>`).join('')}</tbody>`)}
 function renderPatterns(){
   const g=[{h:'Bets',r:1,f:r=>r.n},{h:'W–L–P',r:1,f:r=>`${r.W}–${r.L}–${r.P}`},{h:'P/L',r:1,f:r=>un(r.pl),c:r=>tone(r.pl)},{h:'P/L $',r:1,f:r=>usd(r.pl*M.unit,0),c:r=>tone(r.pl)}];
-  table('tTeam',M.byTeam.slice(0,12),[{h:'Team',f:r=>esc(r.k)},...g]);
+  table('tTeam',M.byTeam.slice(0,12),[{h:'Player or team',f:r=>esc(r.k)},...g]);
   table('tType',M.byType,[{h:'Bet type',f:r=>esc(r.k)},...g]);
   table('tBook',M.byBook,[{h:'Book',f:r=>esc(r.k)},...g]);
   const top=M.byTeam[0],earn=M.byTeam.slice().sort((a,b)=>b.pl-a.pl)[0],worst=M.byTeam.slice().sort((a,b)=>a.pl-b.pl)[0],ty=M.byType.slice().sort((a,b)=>b.pl-a.pl)[0],wt=M.byType.slice().sort((a,b)=>a.pl-b.pl)[0];
   txt('patTitle',ty?`${ty.k} carries the book`:'Where the money goes');
-  if(top)txt('patFind',`${top.k} is the most-bet team (${top.n} bets, ${top.W}–${top.L}, ${un(top.pl)}). ${earn.k} is the biggest earner at ${un(earn.pl)}${worst.pl<0?`, and ${worst.k} costs the most at ${un(worst.pl)}`:''}. ${ty.k} is the workhorse at ${un(ty.pl)}${wt.pl<0?`; ${wt.k} is the weak spot at ${un(wt.pl)}`:''}.`);
+  if(top)txt('patFind',`${top.k} shows up in the most bets (${top.n} bets, ${top.W}–${top.L}, ${un(top.pl)}). ${earn.k} is the biggest earner at ${un(earn.pl)}${worst.pl<0?`, and ${worst.k} costs the most at ${un(worst.pl)}`:''}. ${ty.k} is the workhorse at ${un(ty.pl)}${wt.pl<0?`; ${wt.k} is the weak spot at ${un(wt.pl)}`:''}.`);
   const dv=[...M.days.values()],upD=dv.filter(v=>v>0).length;
   set('form',[['Current streak',M.cur+(M.curR||''),M.curR==='W'?'up':M.curR==='L'?'down':''],['Longest win streak',M.best+'W','up'],['Winning days',`${upD} of ${dv.length}`,''],['Best day',un(Math.max(0,...dv)),'up']].map(f=>`<div><div class="k">${f[0]}</div><div class="big num ${f[2]}">${esc(f[1])}</div></div>`).join(''));
 }

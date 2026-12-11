@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-11T11:45:07.641Z",
+ "updated": "2026-12-11T11:50:40.311Z",
  "start": "2026-11-01",
  "bets": [
   {
@@ -1364,6 +1364,269 @@
    "result": "W",
    "soldEarly": false,
    "id": 59
+  },
+  {
+   "key": "Polymarket:crossd-0fe73f17c1735469",
+   "book": "Polymarket",
+   "date": "2026-12-02",
+   "side": "Yes",
+   "title": "2-leg parlay",
+   "team": "Luka Doncic 30+ pts & Walker Kessler 10+ reb",
+   "kind": "Parlay",
+   "legs": [
+    "Luka Doncic 30+ pts",
+    "Walker Kessler 10+ reb"
+   ],
+   "contracts": 202.93,
+   "price": 0.4631,
+   "odds": 103,
+   "stakeUsd": 100,
+   "plUsd": 102.93,
+   "result": "W",
+   "id": 60
+  },
+  {
+   "key": "Polymarket:crossd-ce8b93e6fba2855b",
+   "book": "Polymarket",
+   "date": "2026-12-03",
+   "side": "Yes",
+   "title": "2-leg parlay",
+   "team": "Trae Young 6+ ast & KC Chiefs (KC Chiefs vs. LA Rams)",
+   "kind": "Parlay",
+   "legs": [
+    "Trae Young 6+ ast",
+    "KC Chiefs (KC Chiefs vs. LA Rams)"
+   ],
+   "contracts": 190.03,
+   "price": 0.5262,
+   "odds": -111,
+   "stakeUsd": 100,
+   "plUsd": 89.77,
+   "result": "W",
+   "soldEarly": true,
+   "id": 61
+  },
+  {
+   "key": "Polymarket:crossd-859d620b1e5f3618",
+   "book": "Polymarket",
+   "date": "2026-12-05",
+   "side": "No",
+   "title": "2-leg parlay",
+   "team": "Celtics (BOS Celtics vs. DET Pistons) & Celtics (BOS Celtics vs. DET Pistons)",
+   "kind": "Parlay",
+   "legs": [
+    "Celtics (BOS Celtics vs. DET Pistons)",
+    "Celtics (BOS Celtics vs. DET Pistons)"
+   ],
+   "contracts": 207.77,
+   "price": 0.4516,
+   "odds": 121,
+   "stakeUsd": 100,
+   "plUsd": -100,
+   "result": "L",
+   "id": 62
+  },
+  {
+   "key": "Polymarket:crossd-8a0c686888689509",
+   "book": "Polymarket",
+   "date": "2026-12-05",
+   "side": "No",
+   "title": "2-leg parlay",
+   "team": "Tyrese Maxey 4+ ast & Victor Wembanyama 12+ reb",
+   "kind": "Parlay",
+   "legs": [
+    "Tyrese Maxey 4+ ast",
+    "Victor Wembanyama 12+ reb"
+   ],
+   "contracts": 210.49,
+   "price": 0.4931,
+   "odds": 103,
+   "stakeUsd": 109.99,
+   "plUsd": -109.99,
+   "result": "L",
+   "id": 63
+  },
+  {
+   "key": "Polymarket:crossd-d26b7c0c92a4f7f3",
+   "book": "Polymarket",
+   "date": "2026-12-05",
+   "side": "Yes",
+   "title": "2-leg parlay",
+   "team": "Celtics (BOS Celtics vs. DET Pistons) & Celtics (BOS Celtics vs. DET Pistons)",
+   "kind": "Parlay",
+   "legs": [
+    "Celtics (BOS Celtics vs. DET Pistons)",
+    "Celtics (BOS Celtics vs. DET Pistons)"
+   ],
+   "contracts": 311.22,
+   "price": 0.2941,
+   "odds": 211,
+   "stakeUsd": 100,
+   "plUsd": 211.22,
+   "result": "W",
+   "id": 64
+  },
+  {
+   "key": "Polymarket:crossd-2d25b2cbdeb9e5ad",
+   "book": "Polymarket",
+   "date": "2026-12-06",
+   "side": "Yes",
+   "title": "2-leg parlay",
+   "team": "Lakers (LA Lakers vs. OKC Thunder) & Luka Doncic 25+ pts",
+   "kind": "Parlay",
+   "legs": [
+    "Lakers (LA Lakers vs. OKC Thunder)",
+    "Luka Doncic 25+ pts"
+   ],
+   "contracts": 299.18,
+   "price": 0.3066,
+   "odds": 199,
+   "stakeUsd": 100,
+   "plUsd": 199.18,
+   "result": "W",
+   "id": 65
+  },
+  {
+   "key": "Polymarket:crossd-9989602c45bd88ab",
+   "book": "Polymarket",
+   "date": "2026-12-06",
+   "side": "No",
+   "title": "2-leg parlay",
+   "team": "Luka Doncic 25+ pts & Lakers (LA Lakers vs. OKC Thunder)",
+   "kind": "Parlay",
+   "legs": [
+    "Luka Doncic 25+ pts",
+    "Lakers (LA Lakers vs. OKC Thunder)"
+   ],
+   "contracts": 228.78,
+   "price": 0.4075,
+   "odds": 145,
+   "stakeUsd": 100,
+   "plUsd": -100,
+   "result": "L",
+   "id": 66
+  },
+  {
+   "key": "Polymarket:crossd-a19d79a251daae04",
+   "book": "Polymarket",
+   "date": "2026-12-06",
+   "side": "Yes",
+   "title": "2-leg parlay",
+   "team": "SF 49ers (SF 49ers vs. NY Giants) & SF 49ers (SF 49ers vs. NY Giants)",
+   "kind": "Parlay",
+   "legs": [
+    "SF 49ers (SF 49ers vs. NY Giants)",
+    "SF 49ers (SF 49ers vs. NY Giants)"
+   ],
+   "contracts": 206.19,
+   "price": 0.4553,
+   "odds": 106,
+   "stakeUsd": 100,
+   "plUsd": 106.19,
+   "result": "W",
+   "id": 67
+  },
+  {
+   "key": "Polymarket:crossd-3c7dcf198c627ac7",
+   "book": "Polymarket",
+   "date": "2026-12-07",
+   "side": "No",
+   "title": "2-leg parlay",
+   "team": "SEA Seahawks (DAL Cowboys vs. SEA Seahawks) & SEA Seahawks (DAL Cowboys vs. SEA Seahawks)",
+   "kind": "Parlay",
+   "legs": [
+    "SEA Seahawks (DAL Cowboys vs. SEA Seahawks)",
+    "SEA Seahawks (DAL Cowboys vs. SEA Seahawks)"
+   ],
+   "contracts": 196.59,
+   "price": 0.4791,
+   "odds": 109,
+   "stakeUsd": 100,
+   "plUsd": -100,
+   "result": "L",
+   "id": 68
+  },
+  {
+   "key": "Polymarket:crossd-78888088efa9c6d6",
+   "book": "Polymarket",
+   "date": "2026-12-08",
+   "side": "Yes",
+   "title": "2-leg parlay",
+   "team": "Celtics (BOS Celtics vs. ATL Hawks) & Victor Wembanyama 10+ reb",
+   "kind": "Parlay",
+   "legs": [
+    "Celtics (BOS Celtics vs. ATL Hawks)",
+    "Victor Wembanyama 10+ reb"
+   ],
+   "contracts": 216.64,
+   "price": 0.4616,
+   "odds": -464,
+   "stakeUsd": 100,
+   "plUsd": 21.56,
+   "result": "W",
+   "soldEarly": true,
+   "id": 69
+  },
+  {
+   "key": "Polymarket:crossd-39507f1a2ca63e3c",
+   "book": "Polymarket",
+   "date": "2026-12-10",
+   "side": "No",
+   "title": "2-leg parlay",
+   "team": "Giannis Antetokounmpo 10+ reb & Karl Anthony Towns 10+ reb",
+   "kind": "Parlay",
+   "legs": [
+    "Giannis Antetokounmpo 10+ reb",
+    "Karl Anthony Towns 10+ reb"
+   ],
+   "contracts": 217.38,
+   "price": 0.4764,
+   "odds": 110,
+   "stakeUsd": 110,
+   "plUsd": -110,
+   "result": "L",
+   "id": 70
+  },
+  {
+   "key": "Polymarket:crossd-8b3dca63a5ca5360",
+   "book": "Polymarket",
+   "date": "2026-12-10",
+   "side": "Yes",
+   "title": "2-leg parlay",
+   "team": "Trae Young 6+ ast & MIN Vikings (MIN Vikings vs. NE Patriots)",
+   "kind": "Parlay",
+   "legs": [
+    "Trae Young 6+ ast",
+    "MIN Vikings (MIN Vikings vs. NE Patriots)"
+   ],
+   "contracts": 181.45,
+   "price": 0.5511,
+   "odds": -124,
+   "stakeUsd": 100,
+   "plUsd": 80.52,
+   "result": "W",
+   "soldEarly": true,
+   "id": 71
+  },
+  {
+   "key": "Polymarket:crossd-66ee5bfab2d0dbea",
+   "book": "Polymarket",
+   "date": "2026-12-11",
+   "side": "Yes",
+   "title": "2-leg parlay",
+   "team": "Stephen Curry 4+ ast & Austin Reaves 4+ ast",
+   "kind": "Parlay",
+   "legs": [
+    "Stephen Curry 4+ ast",
+    "Austin Reaves 4+ ast"
+   ],
+   "contracts": 176.51,
+   "price": 0.5377,
+   "odds": -131,
+   "stakeUsd": 100,
+   "plUsd": 76.51,
+   "result": "W",
+   "id": 72
   }
  ],
  "balances": {}

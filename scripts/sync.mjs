@@ -126,7 +126,7 @@ for (const [book, fn] of [['Polymarket', polymarket], ['Kalshi', kalshi]]) {
     next.positions.push(...(prev.positions || []).filter(p => p.book === book)); // keep last known
   }
 }
-if (!ran) { console.error('No secrets set for either book. Add them in Settings → Secrets and variables → Actions.'); process.exit(1); }
+if (!ran) { console.log('No secrets set yet. Add them in Settings → Secrets and variables → Actions.'); process.exit(0); }
 if (JSON.stringify({ p: prev.positions, b: prev.balances }) !== JSON.stringify({ p: next.positions, b: next.balances })) {
   fs.mkdirSync('data', { recursive: true });
   fs.writeFileSync(OUT, JSON.stringify({ updated: new Date().toISOString(), ...next }, null, 2) + '\n');

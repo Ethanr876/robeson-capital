@@ -1,21 +1,21 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Robeson Capital</title>
-<meta name="claude:search" content="A betting pool dashboard for a friends' fund that bets mid-major college basketball. Visitors scrub the season's profit curve, check the record, every bet, live bets, investor totals, a day/week/month/year profit calendar, betting patterns and Polymarket and Kalshi positions, simulate what a buy-in would be worth, and email to become an investor. Bets sync automatically from Kalshi and Polymarket. Bold vermilion-and-black fund report look, like a sportsbook P&L tracker or investor dashboard.">
+<meta name="claude:search" content="A betting pool dashboard for a friends' fund that bets mid-major college basketball. Visitors scrub the season's profit curve, check the record, every bet, live bets, investor totals, a day/week/month/year profit calendar, betting patterns and Polymarket and Kalshi positions, simulate what a buy-in would be worth, and email to become an investor. Bets sync automatically from Kalshi and Polymarket. Clean institutional fund factsheet look, like a sportsbook P&L tracker or investor dashboard.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Sofia+Sans+Condensed:wght@600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap" rel="stylesheet">
 <style>
-/* VOICE work, a fund report for friends with money in, with some swagger
-   IDEA a fund's annual-report cover crossed with a sportsbook slip
-   PICTURE the season's running profit as one giant vermilion mass bleeding off both edges, scrubbable bet by bet
-   COLOUR white or ember-black ground, near-black ink, vermilion mass, green gains, crimson losses
-   TYPE Sofia Sans Condensed 800 for titles and figures + Instrument Sans for text
-   LAYOUT laptop: title left, two headline figures right, full-bleed curve, figure strip; phone: title, figures, curve, 2-up strip */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#120d0b);--ink:light-dark(#121010,#f6efe8);--mute:light-dark(#5f5954,#a99d93);--line:light-dark(#e8e2dc,#2f2622);--panel:light-dark(#f7f4f0,#1b1411);--fire:light-dark(#ff4a1c,#ff5626);--on-fire:#1d0903;--up:light-dark(#0b8a4a,#3ccf86);--down:light-dark(#c3164a,#ff5d8f);--push:light-dark(#9a948e,#6f655e);--eo:cubic-bezier(0.23,1,0.32,1);--disp:"Sofia Sans Condensed","Arial Narrow",sans-serif}
+/* VOICE work, an institutional fund factsheet: sober, exact, quietly confident
+   IDEA the monthly letter and tear sheet a fund sends its LPs
+   PICTURE cumulative P/L line over a faint area, with an underwater drawdown panel beneath, range toggles
+   COLOUR pure white or graphite night, ink, one sober blue for the strategy line, green and red only for P/L
+   TYPE Source Serif 4 for titles + Inter with tabular figures for everything numeric
+   LAYOUT laptop: title and two headline figures, chart panel with toggles, key-stats row; phone: stacked, chart inside first screen */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1015);--ink:light-dark(#0e131a,#e6eaf0);--mute:light-dark(#5a6472,#8d97a6);--line:light-dark(#e2e6eb,#232a33);--panel:light-dark(#f6f8fa,#131820);--fire:light-dark(#1f4ed8,#7096ff);--on-fire:light-dark(#ffffff,#0d1015);--up:light-dark(#0a7a46,#3cc486);--down:light-dark(#b8233a,#f06a80);--push:light-dark(#8b95a1,#5f6875);--eo:cubic-bezier(0.23,1,0.32,1);--disp:"Source Serif 4",Georgia,serif;--num:"Inter",system-ui,sans-serif}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:64px}
-body{background:var(--bg);color:var(--ink);font:16px/1.55 "Instrument Sans",system-ui,sans-serif;margin:0;overflow-x:clip}
+body{background:var(--bg);color:var(--ink);font:15px/1.6 "Inter",system-ui,sans-serif;font-feature-settings:"cv11","ss01";margin:0;overflow-x:clip}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:30}
 .band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
 .in{max-width:1240px;margin-inline:auto}
@@ -194,6 +194,55 @@ footer p{max-width:90ch}
 @media(max-width:900px){.herohead,.grid2,.sim,.invest,.cal{grid-template-columns:minmax(0,1fr)}.headfigs{justify-self:start}.edge,.steps{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.status span{display:none}.strip>div{border-right:0;border-bottom:1px solid var(--line)}.strip{grid-template-columns:repeat(2,minmax(0,1fr))}.strip>div:nth-child(odd){border-right:1px solid var(--line)}table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 2px}.stack td::before{content:attr(data-l);color:var(--mute);font-size:12px}.bar{grid-template-columns:5.5em minmax(0,1fr) auto}.cell{min-height:50px;padding:4px 5px}.cell .v{font-size:13px}.months .cell{min-height:64px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.intro .mass,.paid i,.bar .t i,.sq{animation:none}.track{animation:none}.ticker{overflow-x:auto}.dot::after,.endring,.live::before{animation:none}.card,.chip,.btn{transition:background-color .15s ease}}
+/* factsheet overrides */
+[hidden]{display:none!important}
+h1,h2,h3{font-weight:600;letter-spacing:-.015em;line-height:1.1}
+h1{font-size:clamp(34px,4.4vw,52px);max-width:16ch}
+h2{font-size:clamp(26px,3vw,36px)}
+h3{font-size:19px}
+.big,.simout .big,.calsum .big,.headfigs .big,.strip .big{font-family:var(--num);font-weight:600;letter-spacing:-.025em;font-variant-numeric:tabular-nums}
+.big{font-size:clamp(26px,2.8vw,34px)}
+.headfigs .big{font-size:clamp(34px,3.8vw,48px)}
+.strip .big{font-size:24px}
+.k{font-size:12px;font-weight:500;color:var(--mute)}
+.brand{font-family:var(--disp);font-weight:600;font-size:20px;letter-spacing:-.01em}
+.brand i{border-radius:2px;width:12px;height:12px;background:var(--fire)}
+nav a{border-radius:0;padding:18px 10px;font-weight:500;color:var(--mute)}
+nav a.on{background:none;color:var(--ink);box-shadow:inset 0 -2px 0 var(--fire)}
+@media(hover:hover) and (pointer:fine){nav a:not(.on):hover{background:none;color:var(--ink)}}
+.chip,.seg button,.btn{border-radius:6px;font-weight:500}
+.seg{border-radius:8px}
+.panel,.card,.live,.cell,.slip,.empty{border-radius:8px}
+.paid,.mini{border-radius:2px}
+.paid{background:color-mix(in srgb,var(--fire) 14%,var(--panel))}
+.res,.sq{border-radius:3px}
+.live::before{display:none}
+.live{border-left:3px solid var(--fire)}
+.chartpanel{border:1px solid var(--line);border-radius:10px;padding:16px 16px 10px;margin-top:22px;background:var(--bg)}
+.chartbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+.chartbar b{font-weight:600;font-size:14px}
+.chartbar .legend i{border-radius:1px;height:3px;width:16px}
+.curvewrap{height:clamp(320px,44vh,440px);margin:0 -4px}
+.ticker{background:var(--bg);border-top:1px solid var(--line)}
+.track>span{font-size:13px;color:var(--mute)}
+.track>span b{color:var(--ink);font-weight:600}
+.simout{background:var(--ink);color:var(--bg);border-radius:10px}
+.simout dt{opacity:.65}
+.join{background:var(--ink);color:var(--bg)}
+.join .lede{color:var(--bg);opacity:.72}
+.join .btn.primary{background:var(--fire);color:#fff}
+.join h2{font-size:clamp(34px,4.6vw,56px)}
+.steps b,.slip .sel,.live .pick,.card header b,.calnav b{font-family:var(--disp);font-weight:600}
+.live .pick{font-size:21px}
+.slip .sel{font-size:22px}
+.slip .won{background:var(--panel);color:var(--ink);border:1px solid var(--line)}
+.slip .won b{color:var(--up);font-family:var(--num);font-size:20px}
+.cell .v{font-family:var(--num);font-weight:600;font-size:14px}
+th{border-bottom:1px solid var(--ink);font-weight:500;font-size:12px}
+td{font-variant-numeric:tabular-nums}
+.factline{display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:16px;font-size:13px;color:var(--mute)}
+.factline b{color:var(--ink);font-weight:600}
+@media(max-width:600px){.headfigs .big{font-size:28px}.chartbar .legend{font-size:12px;gap:10px}.chartpanel{padding:12px 10px 6px}}
 </style>
 </head><body>
 
@@ -211,13 +260,18 @@ footer p{max-width:90ch}
     <div>
       <h1 id="headline">Loading the book.</h1>
       <p class="lede" id="lede" style="margin-top:14px"></p>
+      <div class="factline" id="factline"></div>
     </div>
     <div class="headfigs">
       <div><div class="k">Total profit</div><div class="big num" id="hProfit">$0</div><div class="sub num" id="hProfitU"></div></div>
       <div><div class="k">Record</div><div class="big num" id="hRecord">0–0</div><div class="sub" id="hRate"></div></div>
     </div>
   </div></div>
-  <div class="curvewrap" id="curveWrap" aria-label="Running profit in units, bet by bet"><svg id="curve"></svg><div class="tip" id="tip"></div></div>
+  <div class="band" style="padding-block:0 24px"><div class="in"><div class="chartpanel">
+    <div class="chartbar"><div class="legend"><span><i style="background:var(--fire)"></i><b>Cumulative P/L, units</b></span><span><i style="background:var(--down)"></i>Drawdown from peak</span></div>
+      <div class="seg" role="group" aria-label="Range" id="rangeSeg"><button data-rg="7">7D</button><button data-rg="30">30D</button><button data-rg="0">All</button></div></div>
+    <div class="curvewrap" id="curveWrap" aria-label="Running profit in units, bet by bet, with drawdown"><svg id="curve"></svg><div class="tip" id="tip"></div></div>
+  </div></div></div>
   <div class="ticker" aria-label="Recent results"><div class="track" id="ticker"></div></div>
   <div style="padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))"><div class="in strip" id="strip"></div></div>
 </section>
@@ -286,7 +340,7 @@ footer p{max-width:90ch}
     <div class="chips" style="margin-top:8px" id="simPresets"></div>
     <label for="simFrom">In from bet <span id="simFromV" class="num"></span></label>
     <input type="range" id="simFrom" min="1" value="1">
-    <p class="mute" style="font-size:14px;margin-top:8px">Hypothetical. Real money joins from the next bet after it lands.</p>
+    <p class="mute" style="font-size:14px;margin-top:8px" id="simNote">Hypothetical. Real money joins from the next bet after it lands.</p>
   </div>
   <div class="simout" aria-live="polite">
     <div style="font-weight:700">It would be worth</div>
@@ -391,6 +445,7 @@ const CONFIG = {
   manager: "Ethan",
   tagline: "A friends' pool betting prediction markets on Kalshi and Polymarket.",
   unit: 100,                       // dollars per unit
+  bankroll: 5000,                  // money set aside for the pool; the simulator splits profit against this until investors join
   startDate: "2026-11-01",         // only bets on or after this date count anywhere on the site
   fee: "Not set yet. Every profit figure here is before any fee.",
   email: "erobeson111@gmail.com",
@@ -506,7 +561,9 @@ function countUp(el,to,f){if(!first||RM){el.textContent=f(to);return}const t0=pe
 function renderHero(){
   const up=M.cum>=0;
   txt('brandName',CONFIG.name);document.title=CONFIG.name;
-  txt('headline',`${CONFIG.name} is ${up?'up':'down'} ${fmt(Math.abs(M.cum),1)} units this season.`);
+  txt('headline',`${up?'Up':'Down'} ${fmt(Math.abs(M.cum),1)} units since ${pDate(CONFIG.startDate).toLocaleDateString('en-US',{month:'long'})}.`);
+  const mk=iso(new Date()).slice(0,7),mtd=[...M.days].filter(([k])=>k.startsWith(mk)).reduce((a,[,v])=>a+v,0);
+  set('factline',[['Inception',fDate(CONFIG.startDate)+', '+CONFIG.startDate.slice(0,4)],['Month to date',un(mtd)],['Books','Kalshi, Polymarket'],['Unit',money(CONFIG.unit)]].map(f=>`<span>${f[0]} <b>${esc(f[1])}</b></span>`).join(''));
   txt('lede',`${CONFIG.tagline} Every bet is ${CONFIG.manager}'s pick and every one is public. Tracked since ${fDate(CONFIG.startDate)}, through bet #${M.last?M.last.id:0}${M.last?', '+fDate(M.last.date):''}, with a $${CONFIG.unit} unit.`);
   const hp=$('#hProfit');hp.className='big num '+tone(M.cum);countUp(hp,M.cum*M.unit,v=>usd(v));
   txt('hProfitU',`${un(M.cum)} on ${fmt(M.stakedU,1)}u risked`);
@@ -518,33 +575,42 @@ function renderHero(){
   set('ticker',t+t);
 }
 
-let pts=[];
+let pts=[],C=[],range=0;
 function drawCurve(){
   const wrap=$('#curveWrap'),s=$('#curve'),W=wrap.clientWidth,H=wrap.clientHeight;if(!W||!M)return;
-  const c=M.curve,N=c.length-1,top=58,bot=34,pl=Math.max(16,W*.05),pr=Math.max(104,W*.07);
-  const vals=c.map(p=>p.v),lo=Math.min(0,...vals),hi=Math.max(1,...vals)*1.08;
-  const X=i=>pl+(W-pl-pr)*i/Math.max(1,N),Y=v=>top+(H-top-bot)*(hi-v)/((hi-lo)||1);
-  pts=c.map((p,i)=>[X(i),Y(p.v)]);
+  document.querySelectorAll('#rangeSeg button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.rg===range));
+  const cut=range?iso(addD(todayD(),-range)):'';
+  C=M.curve.filter((p,i)=>!cut||i===0&&!M.curve.some(q=>q.b&&q.b.date>=cut)||(p.b&&p.b.date>=cut));
+  if(cut){const firstI=M.curve.findIndex(p=>p.b&&p.b.date>=cut);if(firstI>0)C=[{v:M.curve[firstI-1].v,start:true},...M.curve.slice(firstI)]}
+  if(C.length<2)C=[M.curve[M.curve.length-1]||{v:0},M.curve[M.curve.length-1]||{v:0}];
+  const N=C.length-1,small=W<520,pl=4,pr=small?46:58,top=18,bot=24,gap=26,ddH=Math.round(Math.min(96,H*.24)),mainB=H-bot-ddH-gap;
+  const vals=C.map(p=>p.v),lo0=Math.min(...vals),hi0=Math.max(...vals),padv=Math.max(.5,(hi0-lo0)*.08),lo=Math.min(lo0-padv,cut?lo0-padv:0),hi=hi0+padv;
+  const X=i=>pl+(W-pl-pr)*i/Math.max(1,N),Y=v=>top+(mainB-top)*(hi-v)/((hi-lo)||1);
+  let peak=-1e9;const dd=C.map(p=>{peak=Math.max(peak,p.v);return p.v-peak});const ddMin=Math.min(-1,...dd);
+  const YD=d=>mainB+gap+ddH*(d/ddMin);
+  pts=C.map((p,i)=>[X(i),Y(p.v)]);
   const line=pts.map((p,i)=>(i?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1)).join('');
   const last=pts[pts.length-1];
-  const area=`M0 ${H}L0 ${pts[0][1].toFixed(1)}`+line.replace(/^M/,'L')+`L${W} ${last[1].toFixed(1)}L${W} ${H}Z`;
-  const step=[1,2,5,10,20,25,50][[1,2,5,10,20,25,50].findIndex(k=>(hi-lo)/k<=5)]||100;
-  let grid='';for(let v=Math.ceil(lo/step)*step;v<=hi;v+=step){const y=Y(v);grid+=`<line x1="0" x2="${W}" y1="${y}" y2="${y}" stroke="var(--bg)" stroke-width="${v===0?2:1}" ${v===0?'':'stroke-dasharray="2 5"'}/><text x="${pl}" y="${y-6}" fill="var(--mute)" font-size="13">${v>0?'+':''}${v}u</text>`}
-  const tk=W<520?20:10;let ticks='';for(let i=tk;i<N;i+=tk)ticks+=`<text x="${X(i)}" y="${H-12}" text-anchor="middle" font-size="13" class="onmass">Bet ${c[i].b?c[i].b.id:i}</text>`;
-  let note='';
-  if(M.ddAt&&M.dd<-0.5){const p=pts[M.ddAt],lx=Math.min(Math.max(p[0],90),W-pr-90);note=`<line x1="${p[0]}" y1="${p[1]+4}" x2="${lx}" y2="${p[1]+26}" stroke="var(--on-fire)" stroke-width="1"/><text x="${lx}" y="${p[1]+42}" text-anchor="middle" font-size="14" font-weight="600" class="onmass" style="opacity:.9">Worst dip ${un(M.dd)}</text>`}
-  s.innerHTML=`<g class="mass"><path d="${area}" fill="var(--fire)"/>${grid}${ticks}<path d="${line}" fill="none" stroke="var(--ink)" stroke-width="2.5" stroke-linejoin="round"/></g>${note}
-  <circle class="endring" cx="${last[0]}" cy="${last[1]}" r="6" fill="var(--ink)"/><circle cx="${last[0]}" cy="${last[1]}" r="6" fill="var(--ink)" stroke="var(--bg)" stroke-width="2"/>
-  <text x="${last[0]+8}" y="${last[1]-16}" text-anchor="end" font-family="Sofia Sans Condensed,Arial Narrow,sans-serif" font-weight="800" font-size="${W<520?22:30}" fill="var(--ink)">${un(M.cum)}</text>
-  <line id="scrub" x1="0" x2="0" y1="${top-20}" y2="${H}" stroke="var(--ink)" stroke-width="1" opacity="0"/>`;
+  const area=line+`L${last[0].toFixed(1)} ${mainB}L${pts[0][0].toFixed(1)} ${mainB}Z`;
+  const ddLine=dd.map((d,i)=>(i?'L':'M')+X(i).toFixed(1)+' '+YD(d).toFixed(1)).join('');
+  const ddArea=ddLine+`L${X(N).toFixed(1)} ${YD(0)}L${X(0).toFixed(1)} ${YD(0)}Z`;
+  const span=hi-lo,step=[.5,1,2,2.5,5,10,20,25,50].find(k=>span/k<=5)||100;
+  let grid='';for(let v=Math.ceil(lo/step)*step;v<=hi;v+=step){const y=Y(v),z=Math.abs(v)<1e-9;grid+=`<line x1="${pl}" x2="${W-pr}" y1="${y}" y2="${y}" stroke="${z?'var(--mute)':'var(--line)'}" stroke-width="1"/><text x="${W-pr+8}" y="${y+4}" fill="var(--mute)" font-size="12">${v>0?'+':''}${+v.toFixed(1)}</text>`}
+  grid+=`<line x1="${pl}" x2="${W-pr}" y1="${YD(0)}" y2="${YD(0)}" stroke="var(--line)"/><text x="${W-pr+8}" y="${YD(ddMin)+4}" fill="var(--mute)" font-size="12">${+ddMin.toFixed(1)}</text><text x="${pl}" y="${mainB+gap-8}" fill="var(--mute)" font-size="12">Drawdown</text>`;
+  const tk=Math.max(1,Math.round(N/(small?3:6)));let ticks='',seenD=new Set();for(let i=tk;i<N;i+=tk){const b=C[i].b;if(b&&!seenD.has(b.date)&&seenD.add(b.date))ticks+=`<text x="${X(i)}" y="${H-6}" text-anchor="middle" font-size="12" fill="var(--mute)">${esc(fDate(b.date))}</text>`}
+  const chg=C[N].v-C[0].v;
+  s.innerHTML=`${grid}${ticks}<g class="mass"><path d="${area}" fill="color-mix(in srgb,var(--fire) 9%,transparent)"/><path d="${line}" fill="none" stroke="var(--fire)" stroke-width="2" stroke-linejoin="round"/><path d="${ddArea}" fill="color-mix(in srgb,var(--down) 18%,transparent)"/><path d="${ddLine}" fill="none" stroke="var(--down)" stroke-width="1.25"/></g>
+  <circle cx="${last[0]}" cy="${last[1]}" r="4" fill="var(--fire)" stroke="var(--bg)" stroke-width="2"/>
+  <text x="${last[0]-8}" y="${last[1]-12}" text-anchor="end" font-weight="600" font-size="${small?15:17}" fill="var(--ink)">${un(C[N].v)}${range?` (${un(chg)} in ${range}D)`:''}</text>
+  <line id="scrub" x1="0" x2="0" y1="${top}" y2="${H-bot}" stroke="var(--ink)" stroke-width="1" opacity="0"/>`;
   if(first&&!RM)s.classList.add('intro');else s.classList.remove('intro');
 }
 function scrub(e){
   if(!pts.length)return;const wrap=$('#curveWrap'),r=wrap.getBoundingClientRect(),x=e.clientX-r.left;
   let i=0,bd=1e9;pts.forEach((p,j)=>{const d=Math.abs(p[0]-x);if(d<bd){bd=d;i=j}});
-  const p=M.curve[i],tip=$('#tip'),ln=$('#scrub');if(!ln)return;
-  ln.setAttribute('x1',pts[i][0]);ln.setAttribute('x2',pts[i][0]);ln.setAttribute('opacity',.6);
-  tip.innerHTML=p.b?`Bet #${p.b.id}, ${esc(fDate(p.b.date))}<br><b>${esc(pick(p.b))}</b> ${esc(odd(p.b.odds))}<br><span class="res ${p.b.result}" style="width:18px;height:18px">${p.b.result}</span> ${un(p.b.pl)}, running ${un(p.v)}`:'Season start<br><b>0.00u</b>';
+  const p=C[i],tip=$('#tip'),ln=$('#scrub');if(!ln||!p)return;
+  ln.setAttribute('x1',pts[i][0]);ln.setAttribute('x2',pts[i][0]);ln.setAttribute('opacity',.35);
+  tip.innerHTML=p.b?`Bet #${p.b.id}, ${esc(fDate(p.b.date))}<br><b>${esc(pick(p.b))}</b> ${esc(odd(p.b.odds))}<br><span class="res ${p.b.result}" style="width:18px;height:18px">${p.b.result}</span> ${un(p.b.pl)}, running ${un(p.v)}`:(p.start?'Start of range<br><b>'+un(p.v)+'</b>':'Season start<br><b>0.00u</b>');
   const w=tip.offsetWidth;tip.style.left=Math.min(Math.max(pts[i][0]-w/2,8),r.width-w-8)+'px';tip.style.opacity=1;
 }
 
@@ -598,13 +664,14 @@ function renderSim(){
   const r=$('#simFrom');r.max=Math.max(1,M.settled.length?M.settled[M.settled.length-1].id:1);
   const amt=Math.max(0,n($('#simAmt').value)),from=+r.value;txt('simFromV','#'+from);
   let pl=0,st=0,run=[0];
-  for(const b of M.settled){if(b.id<from)continue;const cap=M.inv.filter(x=>isIn(x,b)).reduce((a,x)=>a+x.committed,0);const sh=amt/(cap+amt||1);pl+=sh*b.pl*M.unit;st+=sh*b.stake*M.unit;run.push(pl)}
+  for(const b of M.settled){if(b.id<from)continue;const cap=M.inv.filter(x=>isIn(x,b)).reduce((a,x)=>a+x.committed,0)||CONFIG.bankroll;const sh=amt/(cap+amt||1);pl+=sh*b.pl*M.unit;st+=sh*b.stake*M.unit;run.push(pl)}
   txt('simWorth',money(amt+pl));
+  txt('simNote',`Hypothetical. Your share is your buy-in against ${M.inv.length?'the money investors had in':'a '+money(CONFIG.bankroll)+' pool'} at each bet. Real money joins from the next bet after it lands.`);
   set('simDl',`<dt>Profit</dt><dd>${usd(pl)}</dd><dt>Return</dt><dd>${pct(amt?pl/amt:0)}</dd><dt>Bets ridden</dt><dd>${run.length-1}</dd><dt>Share of bets</dt><dd>${money(st)}</dd>`);
   const s=$('#simSpark'),W=s.clientWidth||300,H=s.clientHeight||90,lo=Math.min(0,...run),hi=Math.max(1,...run);
   const P=run.map((v,i)=>[(W-4)*i/Math.max(1,run.length-1)+2,4+(H-8)*(hi-v)/(hi-lo||1)]);
   const y0=4+(H-8)*hi/(hi-lo||1);
-  s.innerHTML=`<line x1="0" x2="${W}" y1="${y0}" y2="${y0}" stroke="var(--on-fire)" opacity=".35" stroke-dasharray="3 4"/><path d="${P.map((p,i)=>(i?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1)).join('')}" fill="none" stroke="var(--on-fire)" stroke-width="2.5" stroke-linejoin="round"/>`;
+  s.innerHTML=`<line x1="0" x2="${W}" y1="${y0}" y2="${y0}" stroke="currentColor" opacity=".35" stroke-dasharray="3 4"/><path d="${P.map((p,i)=>(i?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1)).join('')}" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>`;
 }
 
 function table(id,rows,cols){set(id,`<thead><tr>${cols.map(c=>`<th class="${c.r?'r':''}">${c.h}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${cols.map(c=>`<td data-l="${c.h}" class="${c.r?'r num ':''}${c.c?c.c(r):''}">${c.f(r)}</td>`).join('')}</tr>`).join('')}</tbody>`)}
@@ -724,6 +791,7 @@ const ro=new ResizeObserver(()=>{drawCurve();if(M)renderSim()});ro.observe($('#c
 const cw=$('#curveWrap');cw.addEventListener('pointermove',scrub);cw.addEventListener('pointerdown',scrub);cw.addEventListener('pointerleave',()=>{$('#tip').style.opacity=0;const l=$('#scrub');if(l)l.setAttribute('opacity',0)});
 document.addEventListener('click',e=>{
   const b=e.target.closest('[data-b]'),a=e.target.closest('[data-amt]'),cm=e.target.closest('[data-cm]'),cd=e.target.closest('[data-cd]'),cmo=e.target.closest('[data-cmo]');
+  const rg=e.target.closest('[data-rg]');if(rg){range=+rg.dataset.rg;drawCurve()}
   if(cm){calMode=cm.dataset.cm;clampCal();renderCal()}
   if(cd){calDate=pDate(cd.dataset.cd);if(calMode!=='week')calMode='day';renderCal()}
   if(cmo){calDate=pDate(cmo.dataset.cmo);calMode='month';clampCal();renderCal()}

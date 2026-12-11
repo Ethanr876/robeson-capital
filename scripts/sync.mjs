@@ -37,10 +37,26 @@ try { prev = JSON.parse(fs.readFileSync(OUT, 'utf8')); } catch {}
 const prevByKey = new Map((prev.bets || []).map(b => [b.key, b]));
 
 /* ---------- Kalshi ---------- */
+// Accepts the key however it got pasted: a normal PEM file, a PEM squashed onto one line,
+// one with literal \n, or a bare base64 key (Ed25519 seed or DER).
+function kalshiKey(input) {
+  const txt = String(input).replace(/\\n/g, '\n').replace(/\r/g, '').trim();
+  const m = txt.match(/-----BEGIN ([A-Z0-9 ]+)-----([\s\S]*?)-----END \1-----/);
+  if (m) {
+    const body = m[2].replace(/[^A-Za-z0-9+/=]/g, '');
+    const pem = `-----BEGIN ${m[1]}-----\n${body.match(/.{1,64}/g).join('\n')}\n-----END ${m[1]}-----\n`;
+    return crypto.createPrivateKey(pem);
+  }
+  const der = Buffer.from(txt.replace(/[^A-Za-z0-9+/=_-]/g, '').replace(/-/g, '+').replace(/_/g, '/'), 'base64');
+  if (der.length === 32 || der.length === 64)
+    return crypto.createPrivateKey({ key: Buffer.concat([Buffer.from('302e020100300506032b657004220420', 'hex'), der.subarray(0, 32)]), format: 'der', type: 'pkcs8' });
+  for (const type of ['pkcs8', 'pkcs1', 'sec1']) { try { return crypto.createPrivateKey({ key: der, format: 'der', type }); } catch {} }
+  throw new Error(`KALSHI_PRIVATE_KEY couldn't be read (${txt.length} characters, ${m ? 'has' : 'no'} BEGIN line). Paste the whole key file Kalshi downloaded, BEGIN and END lines included.`);
+}
 async function kalshi() {
   const KEY = process.env.KALSHI_KEY_ID?.trim(), PEM = process.env.KALSHI_PRIVATE_KEY;
   if (!KEY || !PEM) return null;
-  const key = crypto.createPrivateKey(PEM.replace(/\\n/g, '\n').trim());
+  const key = kalshiKey(PEM);
   const sign = msg => key.asymmetricKeyType === 'ed25519'
     ? crypto.sign(null, Buffer.from(msg), key)
     : crypto.sign('sha256', Buffer.from(msg), { key, padding: crypto.constants.RSA_PKCS1_PSS_PADDING, saltLength: crypto.constants.RSA_PSS_SALTLEN_DIGEST });
@@ -123,9 +139,10 @@ async function polymarket() {
     const sig = crypto.sign(null, Buffer.from(ts + 'GET' + path), key).toString('base64');
     return call('https://api.polymarket.us' + path + (query ? '?' + query : ''), { 'X-PM-Access-Key': KEY, 'X-PM-Timestamp': ts, 'X-PM-Signature': sig, 'Content-Type': 'application/json' });
   };
-  const entries = []; let cursor = '';
+  const entries = []; let cursor = '', firstPage = null;
   for (let i = 0; i < 50; i++) {
     const page = await get('/v1/portfolio/positions', cursor ? 'cursor=' + encodeURIComponent(cursor) : '');
+    firstPage ??= page;
     const box = page.positions ?? page.data ?? page.items ?? page;
     if (Array.isArray(box)) box.forEach(p => entries.push([p.marketSlug ?? p.slug ?? p.market ?? '', p]));
     else if (box && typeof box === 'object') Object.entries(box).forEach(([slug, p]) => { if (p && typeof p === 'object') entries.push([slug, p]); });
@@ -133,6 +150,11 @@ async function polymarket() {
     if (!cursor || page.eof) break;
   }
   if (entries.length) console.log('Polymarket raw sample (send to Claude if a bet looks off):', JSON.stringify(entries[0]).slice(0, 600));
+  else console.log('Polymarket positions response:', JSON.stringify(firstPage).slice(0, 600));
+  try {
+    const act = await get('/v1/portfolio/activities', 'limit=3');
+    console.log('Polymarket activity sample:', JSON.stringify(act).slice(0, 1200));
+  } catch (e) { console.log('Polymarket activities:', e.message); }
   const bets = [];
   for (const [slug, p] of entries) {
     const meta = p.marketMetadata ?? p.market_metadata ?? {};

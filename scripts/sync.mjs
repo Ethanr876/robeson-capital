@@ -185,7 +185,7 @@ async function polymarket() {
   const meta = (slug, legsRaw, metaObj) => {
     const legs = (legsRaw || []).map(legText);
     if (!legs.length && /^crossd/.test(slug)) return { title: 'Parlay', team: 'Parlay', kind: 'Parlay', legs: [] };
-    if (legs.length > 1) return { title: `${legs.length}-leg parlay`, team: legs.join(' & '), kind: 'Parlay', legs };
+    if (legs.length > 1) return { title: `${legs.length}-leg parlay`, team: legs.join(' & '), kind: 'Parlay', legs, legSlugs: legsRaw.map(l => l.slug || '') };
     const t = legs[0] || first(metaObj, ['title']) || slug.replace(/-/g, ' ');
     return { title: (legsRaw?.[0]?.title) || t, team: t, kind: /\d\+ /.test(t) ? 'Player prop' : kindOf(t), legs: [t] };
   };
@@ -197,7 +197,7 @@ async function polymarket() {
     resolved.add(slug);
     const fees = num(b.fees), stake = num(b.cost) || num(b.baseCost) + fees, pl = num(af.realized) - fees;
     const contracts = num(b.netPositionDecimal ?? b.netPosition), price = num(b.avgPx) || (contracts ? stake / contracts : 0);
-    bets.push({ key: 'Polymarket:' + slug, book: 'Polymarket', date, side: /SHORT/.test(r.side) ? 'No' : 'Yes', ...meta(slug, r.comboLegDetails || b.comboLegDetails, b.marketMetadata),
+    bets.push({ key: 'Polymarket:' + slug, book: 'Polymarket', date, side: /^crossd/.test(slug) || !/SHORT/.test(r.side) ? 'Yes' : 'No', ...meta(slug, r.comboLegDetails || b.comboLegDetails, b.marketMetadata),
       contracts, price: +price.toFixed(4), odds: pl > 0.005 ? american(stake / (stake + pl)) : american(price), stakeUsd: +stake.toFixed(2), plUsd: +pl.toFixed(2), result: resultOf(pl) });
   }
   // Positions sold before the market resolved: add up our own fills per market.
@@ -217,7 +217,7 @@ async function polymarket() {
     const date = nyDate(g.last); if (!date || date < START || g.bought < 0.01 || Math.abs(g.bought - g.sold) > 0.01) continue;
     if (bets.some(x => x.key === 'Polymarket:' + slug)) continue;
     const pl = g.back - g.cost, price = g.cost / g.bought;
-    bets.push({ key: 'Polymarket:' + slug, book: 'Polymarket', date, side: /NO/.test(g.side || '') ? 'No' : 'Yes', ...meta(slug, g.legs, null),
+    bets.push({ key: 'Polymarket:' + slug, book: 'Polymarket', date, side: /^crossd/.test(slug) || !/NO/.test(g.side || '') ? 'Yes' : 'No', ...meta(slug, g.legs, null),
       contracts: +g.bought.toFixed(2), price: +price.toFixed(4), odds: pl > 0.005 ? american(g.cost / (g.cost + pl)) : american(price), stakeUsd: +g.cost.toFixed(2), plUsd: +pl.toFixed(2), result: resultOf(pl), soldEarly: true });
   }
 

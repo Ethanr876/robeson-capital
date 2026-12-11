@@ -1,6 +1,6 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Robeson Capital</title>
-<meta name="claude:search" content="A betting pool dashboard for a friends' fund that bets mid-major college basketball. Visitors scrub the season's profit curve, check the record, every bet, live bets, investor totals, a day/week/month/year profit calendar, betting patterns and Polymarket and Kalshi positions, simulate what a buy-in would be worth, and email to become an investor. Bold vermilion-and-black fund report look, like a sportsbook P&L tracker or investor dashboard.">
+<meta name="claude:search" content="A betting pool dashboard for a friends' fund that bets mid-major college basketball. Visitors scrub the season's profit curve, check the record, every bet, live bets, investor totals, a day/week/month/year profit calendar, betting patterns and Polymarket and Kalshi positions, simulate what a buy-in would be worth, and email to become an investor. Bets sync automatically from Kalshi and Polymarket. Bold vermilion-and-black fund report look, like a sportsbook P&L tracker or investor dashboard.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Sofia+Sans+Condensed:wght@600;800&display=swap" rel="stylesheet">
@@ -200,7 +200,7 @@ footer p{max-width:90ch}
 <header class="top"><div class="topin">
   <a class="brand" href="#overview"><i></i><span id="brandName">Robeson Capital</span></a>
   <nav id="nav">
-    <a href="#overview">Overview</a><a href="#live">Live</a><a href="#calendar">Calendar</a><a href="#money">Money</a><a href="#investors">Invest</a><a href="#simulator">Simulator</a><a href="#patterns">Patterns</a><a href="#bets">Bets</a><a href="#futures">Futures</a><a href="#edge">The edge</a><a href="#history">History</a><a href="#join">Join</a>
+    <a href="#overview">Overview</a><a href="#live">Live</a><a href="#calendar">Calendar</a><a href="#money">Money</a><a href="#investors">Invest</a><a href="#simulator">Simulator</a><a href="#patterns">Patterns</a><a href="#bets">Bets</a><a href="#edge">The edge</a><a href="#history">History</a><a href="#join">Join</a>
   </nav>
   <div class="status" id="status"><i class="dot"></i><span id="statusText">Loading</span></div>
 </div></header>
@@ -223,7 +223,8 @@ footer p{max-width:90ch}
 </section>
 
 <section id="live" class="band"><div class="in">
-  <div class="sechead"><div><h2 id="liveTitle">Riding right now</h2><p class="mute">Placed, not settled. Scores refresh from ESPN's scoreboard while the page is open.</p></div></div>
+  <div class="sechead"><div><h2 id="liveTitle">Riding right now</h2><p class="mute">Open positions on Kalshi and Polymarket. The sync checks every 15 minutes and settles them here on its own.</p></div></div>
+  <div class="figs" id="liveFigs"></div>
   <div class="lives" id="lives"></div>
 </div></section>
 
@@ -326,30 +327,24 @@ footer p{max-width:90ch}
   <div class="rail" id="rail" tabindex="0" aria-label="Biggest wins"></div>
 </div></section>
 
-<section id="futures" class="band"><div class="in">
-  <h2 id="futTitle">Futures</h2>
-  <p class="mute"><span id="futNote"></span> Average price is the chance you paid; each contract pays $1 if it hits.</p>
-  <div class="figs" id="futFigs"></div>
-  <div class="scroll"><table class="stack" id="tFut"></table></div>
-</div></section>
 
 <section id="edge" class="band"><div class="in">
   <h2>Why this works</h2>
-  <p class="lede">Mid-major games get a fraction of the attention, so the prices are softer. The job is finding where the line is lazy.</p>
+  <p class="lede">Kalshi and Polymarket price every outcome as a probability. The job is finding where that price is wrong.</p>
   <div class="edge">
-    <div class="panel"><h3>Our own number</h3><p>Every game gets a price before the market's is checked. Injuries, rotations and who's actually playing go into it. When the two disagree, that's the bet.</p></div>
-    <div class="panel"><h3>Home court moves</h3><p>The market treats it like a constant. Travel, crowd and matchup change what it's worth game to game, and the line usually doesn't.</p></div>
-    <div class="panel"><h3>Beat the close</h3><p>Each bet logs the closing price too. Getting a better number than the close is the most reliable sign the edge is real, win or lose.</p></div>
+    <div class="panel"><h3>Our own number</h3><p>Every market gets a price of our own before the market's is checked. When the two disagree by enough, that's the bet.</p></div>
+    <div class="panel"><h3>Price is the odds</h3><p>A contract at 40¢ pays $1 if it hits, so the market is calling it a 40% chance. In sportsbook terms that's +150.</p></div>
+    <div class="panel"><h3>Sell before the buzzer</h3><p>Positions can be sold before a game ends to lock in profit or cut a loss. Early exits land in the log just like settled bets.</p></div>
   </div>
   <div class="grid2" style="margin-top:28px">
     <div>
       <h3>How it works</h3>
-      <details><summary>Spread</summary><p>A bet on the margin. At +8.5 a team can lose by 8 and still cover; at −8.5 it has to win by 9.</p></details>
-      <details><summary>Odds</summary><p>+120 means $100 wins $120. −110 means $110 wins $100. Plus is the underdog, minus the favorite.</p></details>
+      <details><summary>Contract</summary><p>Pays $1 if the outcome happens and nothing if it doesn't. Its price is the market's chance it happens.</p></details>
+      <details><summary>Odds</summary><p>Prices are converted to sportsbook odds so every bet reads the same. +120 means $100 wins $120; −110 means $110 wins $100.</p></details>
       <details><summary>Unit</summary><p id="gUnit"></p></details>
-      <details><summary>Closing line value</summary><p>How much better our price was than the final one before tip-off, in implied probability. Positive means we beat the market.</p></details>
+      <details><summary>Yes and No</summary><p>Buying Yes bets it happens. Buying No bets it doesn't. "Against" in the log means a No position.</p></details>
       <details><summary>Period</summary><p>A stretch of bets where the same people had the same money in. A new one starts whenever someone joins or adds money.</p></details>
-      <details><summary>Push</summary><p>A tie. The stake comes back and it counts as neither a win nor a loss.</p></details>
+      <details><summary>Push</summary><p>A bet that comes back for exactly what it cost. It counts as neither a win nor a loss.</p></details>
     </div>
     <div>
       <h3>Questions people ask</h3>
@@ -394,19 +389,17 @@ footer p{max-width:90ch}
 const CONFIG = {
   name: "Robeson Capital",
   manager: "Ethan",
-  tagline: "A friends' pool betting mid-major college basketball.",
+  tagline: "A friends' pool betting prediction markets on Kalshi and Polymarket.",
   unit: 200,                       // dollars per unit
   startDate: "2026-11-01",         // only bets on or after this date count anywhere on the site
   fee: "Not set yet. Every profit figure here is before any fee.",
   email: "erobeson111@gmail.com",
   priorSeasons: [],                // e.g. [{ label: "2025–26", units: 21.4 }]
-  sheets: {                        // File → Share → Publish to web → pick the tab → CSV → paste link
-    bets: "",
-    investors: "",
-    futures: "",
-    ledger: ""
+  files: {                        // all live in this repo; the sync writes bets.json every 15 minutes
+    bets: "data/bets.json",
+    investors: "data/investors.csv",
+    ledger: "data/ledger.csv"
   },
-  positionsFile: "data/positions.json",   // Polymarket + Kalshi positions, written by the GitHub Action every 15 minutes
   refreshSeconds: 60
 };
 /* ============================= */
@@ -426,59 +419,48 @@ const pDate=s=>{const [y,m,d]=String(s).split('-').map(Number);return new Date(y
 const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 const fDate=s=>s?pDate(s).toLocaleDateString('en-US',{month:'short',day:'numeric'}):'';
 const winAmt=(o,s)=>o>0?s*o/100:s*100/-o;
-const plU=b=>b.result==='W'?winAmt(b.odds,b.stake):b.result==='L'?-b.stake:0;
+const plU=b=>b.plUsd!=null&&b.result?b.plUsd/CONFIG.unit:b.result==='W'?winAmt(b.odds,b.stake):b.result==='L'?-b.stake:0;
 const imp=o=>o<0?-o/(-o+100):100/(o+100);
 const toAm=p=>p>=.5?-Math.round(p/(1-p)*100):Math.round((1-p)/p*100);
-const pick=b=>b.team+' '+b.type+(b.line?' '+b.line:'');
+const pick=b=>b.side?(b.side==='No'?'Against ':'')+b.team+(b.type&&b.type!=='Winner'?' '+b.type.toLowerCase():''):b.team+' '+b.type+(b.line?' '+b.line:'');
 
 function csv(t){const rows=[];let r=[],f='',q=false;for(let i=0;i<t.length;i++){const c=t[i];if(q){if(c==='"'){if(t[i+1]==='"'){f+='"';i++}else q=false}else f+=c}else if(c==='"')q=true;else if(c===','){r.push(f);f=''}else if(c==='\n'){r.push(f);rows.push(r);r=[];f=''}else if(c!=='\r')f+=c}if(f||r.length){r.push(f);rows.push(r)}const h=(rows.shift()||[]).map(s=>s.trim().toLowerCase());return rows.filter(x=>x.some(v=>v.trim())).map(x=>Object.fromEntries(h.map((k,j)=>[k,(x[j]||'').trim()])))}
 const n=v=>{const x=parseFloat(String(v).replace(/[$,+\s]/g,'').replace('−','-'));return isFinite(x)?x:0};
 const normD=v=>{v=String(v||'').trim();const m=v.match(/^(\d{1,2})\/(\d{1,2})\/(\d{2,4})/);if(m){const y=m[3].length===2?'20'+m[3]:m[3];return y+'-'+m[1].padStart(2,'0')+'-'+m[2].padStart(2,'0')}return v.slice(0,10)};
 const normBet=r=>({id:n(r.id),date:normD(r.date),game:r.game,team:r.team,type:r.bet||r.type,line:r.line,odds:n(r.odds),stake:n(r.stake_u||r.stake),result:(r.result||'').toUpperCase().charAt(0).replace(/[^WLP]/,''),book:r.book,close:n(r.close_odds)||null});
-const normInv=r=>({name:r.name,committed:n(r.committed),paid:n(r.paid),joined:n(r.joined_bet)||1});
+const normInv=r=>{const j=r.joined||r.joined_date||'';return {name:r.name,committed:n(r.committed),paid:n(r.paid),joined:n(r.joined_bet)||1,joinedDate:/[-\/]/.test(j)?normD(j):''}};
+const isIn=(x,b)=>x.joinedDate?b.date>=x.joinedDate:x.joined<=b.id;
+const normSync=b=>({id:n(b.id),key:b.key,date:normD(b.date),game:b.title||'',team:b.team||b.title||'',side:b.side||'',type:b.kind||'Winner',line:'',odds:n(b.odds),stake:n(b.stakeUsd)/CONFIG.unit,plUsd:b.plUsd==null?null:n(b.plUsd),result:b.result||'',book:b.book||'',close:null,contracts:n(b.contracts),price:n(b.price)});
 const normFut=r=>({book:r.book||'Kalshi',placed:normD(r.placed),market:r.market,side:r.side||'Yes',price:n(r.price),contracts:n(r.contracts),status:r.status||'Open'});
-const normPoly=j=>(j&&Array.isArray(j.positions))?j.positions.map(p=>({book:p.book||'Polymarket',placed:p.placed||'',market:p.title||p.market,side:p.side||'Yes',price:n(p.avgPrice),contracts:n(p.contracts),status:p.expired?'Settled':'Open',realized:n(p.realized)})):null;
-async function poly(){try{const r=await fetch(CONFIG.positionsFile+'?t='+Date.now());if(!r.ok)return null;const j=await r.json();const f=normPoly(j);const bal=j.balances&&Object.values(j.balances).filter(v=>v!=null);return f?{futures:f,polyAt:j.updated,polyBal:bal&&bal.length?bal.reduce((a,v)=>a+v,0):null}:null}catch(e){return null}}
 const normLed=r=>({date:normD(r.date),who:r.who,amount:n(r.amount),note:r.note});
 
 function demo(){
   let s=20261211;const R=()=>(s=s*16807%2147483647)/2147483647;const pk=a=>a[Math.floor(R()*a.length)];
   const games=[["Penn","Lafayette"],["Princeton","Rider"],["Yale","Quinnipiac"],["Cornell","Colgate"],["Boston University","Holy Cross"],["Northeastern","Hofstra"],["Vermont","UMass Lowell"],["Bryant","Maine"],["Cleveland State","Oakland"],["Wright State","Youngstown State"],["Drake","Belmont"],["Akron","Kent State"],["Towson","Drexel"],["Navy","Army"],["Lehigh","Bucknell"],["Penn","Harvard"],["Iona","Fairfield"],["Penn","Navy"]];
-  const types=["Moneyline","Moneyline","Moneyline","Spread","Spread","1H Moneyline","1H Spread","Live ML","Total"];
-  const books=["FanDuel","FanDuel","DraftKings","DraftKings","Polymarket"];
+  const kinds=["Winner","Winner","Winner","Spread","Spread","1st half","Total"];
+  const books=["Kalshi","Kalshi","Polymarket","Polymarket","Polymarket"];
   const bets=[],N=46,end=new Date(2026,11,10);let day=new Date(2026,10,6);
   for(let i=1;i<=N;i++){
     if(i>1&&R()<.74)day=new Date(day.getFullYear(),day.getMonth(),day.getDate()+1);
     if(day>end)day=end;
-    const g=pk(games),team=R()<.72?g[0]:g[1],type=pk(types);let odds=-110,line='';
-    if(/Moneyline|Live/.test(type))odds=pk(type==='Live ML'?[110,125,140,165,180]:[-155,-135,-120,-112,105,118,130,150]);
-    if(/Spread/.test(type))line=(R()<.5?'+':'−')+pk([1.5,2.5,3.5,4.5,6.5,7.5,8.5]);
-    if(type==='Total')line=(R()<.5?'Over ':'Under ')+pk([132.5,136.5,139.5,142.5,145.5]);
-    const stake=pk([.5,1,1,1.5,2,2,2.5,3]),live=i>N-4,r=R();
-    const result=live?'':r<.035?'P':r<.575?'W':'L';
-    const close=toAm(Math.min(.92,Math.max(.08,imp(odds)+(R()-.3)*.07)));
-    bets.push({id:i,date:live?iso(new Date()):iso(day),game:g[0]+' vs '+g[1],team,type,line,odds,stake,result,book:type==='Live ML'?'DraftKings':pk(books),close});
+    const g=pk(games),type=pk(kinds),side=R()<.8?'Yes':'No',team=type==='Total'?g[0]+'/'+g[1]:(R()<.72?g[0]:g[1]);
+    const price=pk([.32,.38,.44,.48,.52,.55,.58,.62,.66]),odds=toAm(price),stake=pk([.5,1,1,1.5,2,2,2.5,3]),live=i>N-4,r=R();
+    const result=live?'':r<.03?'P':r<.6?'W':'L';
+    bets.push({id:i,date:live?iso(new Date()):iso(day),game:g[0]+' vs '+g[1],team,side,type,line:'',odds,stake,result,book:pk(books),close:null,price,contracts:Math.round(stake*CONFIG.unit/price)});
   }
   const investors=[["Ethan",6000,6000,1],["Marcus",3000,3000,1],["Jalen",2000,2000,1],["Theo",2000,1000,8],["Priya",1500,1500,12],["Owen",1000,0,20],["Luca",1000,1000,26],["Sam",500,500,34],["Ava",2000,0,40]].map(([name,committed,paid,joined])=>({name,committed,paid,joined}));
-  const futures=[["Kalshi","2026-11-12","Penn to win the Ivy tournament","Yes",.18,150],["Polymarket","2026-11-19","Vermont to win America East","Yes",.34,90],["Polymarket","2026-11-26","Duke to win the national title","No",.79,60],["Kalshi","2026-12-02","Cleveland State to win the Horizon","Yes",.12,200],["Polymarket","2026-12-08","Bryant to make the NCAA tournament","Yes",.27,100]].map(([book,placed,market,side,price,contracts])=>({book,placed,market,side,price,contracts,status:'Open'}));
   const ledger=[{date:'2026-12-01',who:'Ethan',amount:-500,note:'Withdrawal'}];
-  return {bets,investors,futures,ledger};
+  return {bets,investors,ledger};
 }
 
 async function load(){
-  const S=CONFIG.sheets;
-  const P=await poly();
-  if(!S.bets)return {...demo(),...(P||{}),src:'demo'};
-  try{
-    const get=async u=>{if(!u)return [];const r=await fetch(u+(u.includes('?')?'&':'?')+'t='+Date.now());if(!r.ok)throw 0;return csv(await r.text())};
-    const [b,i,f,l]=await Promise.all([get(S.bets),get(S.investors),get(S.futures),get(S.ledger)]);
-    const D={bets:b.map(normBet).filter(x=>x.id),investors:i.map(normInv).filter(x=>x.name),futures:f.map(normFut).filter(x=>x.market),ledger:l.map(normLed).filter(x=>x.date),src:'live',at:Date.now(),...(P||{})};
-    try{localStorage.setItem('poolSnap',JSON.stringify(D))}catch(e){}
-    return D;
-  }catch(e){
-    try{const s=JSON.parse(localStorage.getItem('poolSnap'));if(s)return {...s,src:'snapshot'}}catch(_){}
-    return {...demo(),src:'demo'};
-  }
+  const F=CONFIG.files,t='?t='+Date.now();
+  const j=async u=>{try{const r=await fetch(u+t);return r.ok?await r.json():null}catch(e){return null}};
+  const c=async u=>{try{const r=await fetch(u+t);return r.ok?csv(await r.text()):[]}catch(e){return []}};
+  const [bj,inv,led]=await Promise.all([j(F.bets),c(F.investors),c(F.ledger)]);
+  if(!bj||!Array.isArray(bj.bets))return {...demo(),src:'demo'};
+  const bal=Object.values(bj.balances||{}).filter(v=>v!=null);
+  return {bets:bj.bets.map(normSync),investors:inv.map(normInv).filter(x=>x.name),ledger:led.map(normLed).filter(x=>x.date),src:'live',at:bj.updated?Date.parse(bj.updated):Date.now(),bal:bal.length?bal.reduce((x,y)=>x+y,0):null};
 }
 
 function model(D){
@@ -494,7 +476,7 @@ function model(D){
     b.pl=plU(b);cum+=b.pl;curve.push({v:cum,b});
     if(cum>peak){peak=cum;peakAt=curve.length-1}
     if(cum-peak<dd){dd=cum-peak;ddAt=curve.length-1}
-    const act=inv.filter(x=>x.joined<=b.id),cap=act.reduce((a,x)=>a+x.committed,0);
+    const act=inv.filter(x=>isIn(x,b)),cap=act.reduce((a,x)=>a+x.committed,0);
     for(const x of act){const sh=cap?x.committed/cap:0;x.pl+=sh*b.pl*unit;x.staked+=sh*b.stake*unit}
     const k=act.map(x=>x.name).join('|');
     if(k!==key){periods.push({from:b.id,to:b.id,n:act.length,cap,pl:0,bets:0,date:b.date,who:act.filter(x=>x.joined>(periods.length?periods[periods.length-1].from:0)).map(x=>x.name)});key=k}
@@ -510,8 +492,9 @@ function model(D){
   const clv=withClose.length?withClose.reduce((a,b)=>a+imp(b.close)-imp(b.odds),0)/withClose.length:null;
   const beat=withClose.filter(b=>imp(b.close)>imp(b.odds)).length;
   const group=f=>{const m=new Map();for(const b of settled){const k=f(b)||'Other';const g=m.get(k)||{k,n:0,W:0,L:0,P:0,pl:0,st:0};g.n++;g[b.result]++;g.pl+=b.pl;g.st+=b.stake;m.set(k,g)}return [...m.values()].sort((a,b)=>b.n-a.n||b.pl-a.pl)};
+  const avgP=settled.length?settled.reduce((a,b)=>a+(b.price||imp(b.odds)),0)/settled.length:0;
   const days=new Map();for(const b of settled)days.set(b.date,(days.get(b.date)||0)+b.pl);
-  return {unit,bets,settled,live,inv,bankroll,paid,owed:bankroll-paid,cum,curve,peak,peakAt,dd,ddAt,periods,W,L,P,stakedU,roi:stakedU?cum/stakedU:0,cur,curR,best,clv,beat,nClose:withClose.length,byTeam:group(b=>b.team),byType:group(b=>b.type),byBook:group(b=>b.book),days,last:settled[settled.length-1]};
+  return {avgP,unit,bets,settled,live,inv,bankroll,paid,owed:bankroll-paid,cum,curve,peak,peakAt,dd,ddAt,periods,W,L,P,stakedU,roi:stakedU?cum/stakedU:0,cur,curR,best,clv,beat,nClose:withClose.length,byTeam:group(b=>b.team),byType:group(b=>b.type),byBook:group(b=>b.book),days,last:settled[settled.length-1]};
 }
 
 let M,D,first=true,betF='all',allBets=false,calMode='month',calDate=null;
@@ -529,7 +512,7 @@ function renderHero(){
   txt('hProfitU',`${un(M.cum)} on ${fmt(M.stakedU,1)}u risked`);
   txt('hRecord',`${M.W}–${M.L}${M.P?'–'+M.P:''}`);
   txt('hRate',`${M.W+M.L?fmt(M.W/(M.W+M.L)*100,1):'0'}% of decided bets won`);
-  const S=[['Bankroll',money(M.bankroll),'committed, paid or not'],['Total staked',money(M.stakedU*M.unit),fmt(M.stakedU,1)+'u across '+M.settled.length+' bets'],['ROI',pct(M.roi),'profit ÷ staked',tone(M.roi)],['Beat the close',M.clv==null?'n/a':pct(M.clv,1),M.nClose?`${M.beat} of ${M.nClose} bets`:'log closing odds',tone(M.clv||0)],['Worst dip',un(M.dd),'peak to trough','down'],['Unit',money(M.unit),fmt(M.unit/M.bankroll*100||0,1)+'% of bankroll']];
+  const S=[['Bankroll',money(M.bankroll),'committed, paid or not'],['Total staked',money(M.stakedU*M.unit),fmt(M.stakedU,1)+'u across '+M.settled.length+' bets'],['ROI',pct(M.roi),'profit ÷ staked',tone(M.roi)],M.clv==null?['Avg price paid',Math.round(M.avgP*100)+'¢','the market\'s chance per bet']:['Beat the close',pct(M.clv,1),`${M.beat} of ${M.nClose} bets`,tone(M.clv)],['Worst dip',un(M.dd),'peak to trough','down'],['Unit',money(M.unit),fmt(M.bankroll?M.unit/M.bankroll*100:0,1)+'% of bankroll']];
   set('strip',S.map(s=>`<div><div class="k">${s[0]}</div><div class="big num ${s[3]||''}">${esc(s[1])}</div><div class="sub">${esc(s[2])}</div></div>`).join(''));
   const t=M.settled.slice(-14).reverse().map(b=>`<span><b>${esc(b.team)}</b> ${esc(b.type)} ${esc(odd(b.odds))} <span class="res ${b.result}" style="width:20px;height:20px">${b.result}</span> <b class="${tone(b.pl)}">${un(b.pl)}</b></span>`).join('');
   set('ticker',t+t);
@@ -568,8 +551,11 @@ function scrub(e){
 function renderLive(){
   txt('liveTitle',M.live.length?`${M.live.length} riding right now`:'Nothing riding right now');
   set('lives',M.live.length?M.live.map(b=>`<div class="live"><div class="k">${esc(b.game)}</div><div class="pick">${esc(pick(b))}</div>
-   <div class="row"><span>Odds <b class="num">${esc(odd(b.odds))}</b></span><span>Stake <b class="num">${fmt(b.stake,1)}u</b></span><span>To win <b class="num up">${money(winAmt(b.odds,b.stake)*M.unit)}</b></span></div>
-   <div class="row mute"><span>Bet #${b.id}</span><span>${esc(b.book)}</span></div><div class="score" data-team="${esc(b.team)}">Checking the score…</div></div>`).join(''):`<div class="empty">No open bets. The next one shows up here the moment it's logged.</div>`);
+   <div class="row"><span>Odds <b class="num">${esc(odd(b.odds))}</b></span><span>Stake <b class="num">${fmt(b.stake,1)}u</b></span><span>To win <b class="num up">${money(b.contracts&&b.price?b.contracts*(1-b.price):winAmt(b.odds,b.stake)*M.unit)}</b></span></div>
+   <div class="row mute"><span>Bet #${b.id}</span><span>${esc(b.book)}</span></div><div class="score" data-team="${esc(b.team)}" hidden></div></div>`).join(''):`<div class="empty">No open bets. The next one shows up here the moment it's logged.</div>`);
+  const cost=M.live.reduce((a,b)=>a+b.stake*M.unit,0),pay=M.live.reduce((a,b)=>a+(b.contracts||b.stake*M.unit+winAmt(b.odds,b.stake)*M.unit),0);
+  const lf=M.live.length?[['At risk',money(cost)],['Max payout',money(pay)],['Profit if all hit',usd(pay-cost,0)]]:[];if(D.bal!=null)lf.push(['Cash on the books',money(D.bal)]);
+  set('liveFigs',lf.map(f=>`<div><div class="k">${f[0]}</div><div class="big num">${f[1]}</div></div>`).join(''));
   if(M.live.length)scores();
 }
 async function scores(){
@@ -581,14 +567,14 @@ async function scores(){
     for(const el of els){
       const team=el.dataset.team.toLowerCase();
       const ev=(j.events||[]).find(e=>e.competitions[0].competitors.some(c=>[c.team.location,c.team.shortDisplayName,c.team.displayName].some(nm=>String(nm||'').toLowerCase()===team)));
-      if(!ev){el.textContent='Not on today\'s scoreboard yet';continue}
+      if(!ev)continue;el.hidden=false;
       const cs=ev.competitions[0].competitors;el.textContent=cs.map(c=>`${c.team.shortDisplayName} ${c.score??''}`).join('  ')+'  ·  '+ev.status.type.shortDetail;
     }
-  }catch(e){els.forEach(el=>el.textContent='Live score unavailable here; it loads on the hosted site.')}
+  }catch(e){}
 }
 
 function renderMoney(){
-  txt('moneyLede',`${M.inv.length} people are staked in the pool. ${money(M.paid)} has landed and ${money(M.owed)} is still to come.`);
+  txt('moneyLede',M.inv.length?`${M.inv.length} ${M.inv.length>1?'people are':'person is'} staked in the pool. ${money(M.paid)} has landed and ${money(M.owed)} is still to come.`:'No investors logged yet. Add them to data/investors.csv in the repo.');
   set('moneyFigs',[['Bankroll',money(M.bankroll)],['Cash in hand',money(M.paid)],['Still to come',money(M.owed)]].map(f=>`<div><div class="k">${f[0]}</div><div class="big num">${f[1]}</div></div>`).join(''));
   const p=M.bankroll?M.paid/M.bankroll:0;
   set('paidBar',`<i style="width:${(p*100).toFixed(1)}%"></i>`);
@@ -596,7 +582,7 @@ function renderMoney(){
   const ow=M.inv.filter(x=>x.committed>x.paid);
   txt('owedList',ow.length?`${ow.length} investor${ow.length>1?'s':''} still owe${ow.length>1?'':'s'} ${money(M.owed)} between them.`:'Everyone has paid in full.');
   const share=M.inv.reduce((a,x)=>a+x.pl,0),st=M.inv.reduce((a,x)=>a+x.staked,0);
-  set('checks',[[Math.abs(share-M.cum*M.unit)<1,'Profit adds up',`everyone's shares total ${usd(share)}`],[Math.abs(st-M.stakedU*M.unit)<1,'Betting adds up',`shares of bets total ${money(st)} wagered`],[true,'Cash adds up',`money actually paid in totals ${money(M.paid)}`]].map(c=>`<li><b>${c[0]?'✓':'✗'}</b> <strong>${c[1]}:</strong> ${esc(c[2])}</li>`).join(''));
+  if(!M.inv.length){set('checks','<li>Checks run once investors are added.</li>')}else set('checks',[[Math.abs(share-M.cum*M.unit)<1,'Profit adds up',`everyone's shares total ${usd(share)}`],[Math.abs(st-M.stakedU*M.unit)<1,'Betting adds up',`shares of bets total ${money(st)} wagered`],[true,'Cash adds up',`money actually paid in totals ${money(M.paid)}`]].map(c=>`<li><b>${c[0]?'✓':'✗'}</b> <strong>${c[1]}:</strong> ${esc(c[2])}</li>`).join(''));
 }
 
 function renderInvestors(){
@@ -610,7 +596,7 @@ function renderSim(){
   const r=$('#simFrom');r.max=Math.max(1,M.settled.length?M.settled[M.settled.length-1].id:1);
   const amt=Math.max(0,n($('#simAmt').value)),from=+r.value;txt('simFromV','#'+from);
   let pl=0,st=0,run=[0];
-  for(const b of M.settled){if(b.id<from)continue;const cap=M.inv.filter(x=>x.joined<=b.id).reduce((a,x)=>a+x.committed,0);const sh=amt/(cap+amt||1);pl+=sh*b.pl*M.unit;st+=sh*b.stake*M.unit;run.push(pl)}
+  for(const b of M.settled){if(b.id<from)continue;const cap=M.inv.filter(x=>isIn(x,b)).reduce((a,x)=>a+x.committed,0);const sh=amt/(cap+amt||1);pl+=sh*b.pl*M.unit;st+=sh*b.stake*M.unit;run.push(pl)}
   txt('simWorth',money(amt+pl));
   set('simDl',`<dt>Profit</dt><dd>${usd(pl)}</dd><dt>Return</dt><dd>${pct(amt?pl/amt:0)}</dd><dt>Bets ridden</dt><dd>${run.length-1}</dd><dt>Share of bets</dt><dd>${money(st)}</dd>`);
   const s=$('#simSpark'),W=s.clientWidth||300,H=s.clientHeight||90,lo=Math.min(0,...run),hi=Math.max(1,...run);
@@ -642,7 +628,7 @@ function renderBets(){
   const q=$('#betSearch').value.trim().toLowerCase();
   const rows=M.bets.slice().reverse().filter(b=>(betF==='all'||(b.result||'X')===betF)&&(!bk.value||b.book===bk.value)&&(!q||(b.game+' '+b.team+' '+b.type).toLowerCase().includes(q)));
   const shown=allBets?rows:rows.slice(0,15);const more=$('#moreBets');more.hidden=rows.length<=15;more.textContent=allBets?'Show fewer':`Show all ${rows.length} bets`;
-  table('tBets',shown,[{h:'#',f:b=>b.id},{h:'Date',f:b=>esc(fDate(b.date)),c:()=>'num'},{h:'Game',f:b=>esc(b.game)},{h:'Pick',f:b=>`<b>${esc(pick(b))}</b>`},{h:'Odds',r:1,f:b=>esc(odd(b.odds))},{h:'Close',r:1,f:b=>b.close?esc(odd(b.close)):'',c:b=>b.close?tone(imp(b.close)-imp(b.odds)):''},{h:'Stake',r:1,f:b=>fmt(b.stake,1)+'u'},{h:'Result',f:b=>`<span class="res ${b.result||'X'}">${b.result||'•'}</span>`},{h:'P/L',r:1,f:b=>b.result?un(b.pl):'',c:b=>tone(b.pl||0)},{h:'P/L $',r:1,f:b=>b.result?usd(b.pl*M.unit):'',c:b=>tone(b.pl||0)},{h:'Book',f:b=>esc(b.book)}]);
+  table('tBets',shown,[{h:'#',f:b=>b.id},{h:'Date',f:b=>esc(fDate(b.date)),c:()=>'num'},{h:'Game',f:b=>esc(b.game)},{h:'Pick',f:b=>`<b>${esc(pick(b))}</b>`},{h:'Odds',r:1,f:b=>esc(odd(b.odds))},{h:'Close',r:1,f:b=>b.close?esc(odd(b.close)):'',c:b=>b.close?tone(imp(b.close)-imp(b.odds)):''},{h:'Stake',r:1,f:b=>fmt(b.stake,1)+'u'},{h:'Result',f:b=>`<span class="res ${b.result||'X'}">${b.result||'•'}</span>`},{h:'P/L',r:1,f:b=>b.result?un(b.pl):'',c:b=>tone(b.pl||0)},{h:'P/L $',r:1,f:b=>b.result?usd(b.pl*M.unit):'',c:b=>tone(b.pl||0)},{h:'Book',f:b=>esc(b.book)}].filter(c=>c.h!=='Close'||M.nClose));
   if(!rows.length)set('tBets','<tbody><tr><td class="empty">No bets match.</td></tr></tbody>');
 }
 
@@ -652,19 +638,6 @@ function renderReceipts(){
    <div class="sel">${esc(pick(b))}</div><div class="mute">${esc(b.game)}</div><hr>
    <dl><dt>Odds</dt><dd>${esc(odd(b.odds))}</dd><dt>Wager</dt><dd>${money(w)}</dd><dt>Profit</dt><dd class="up">${usd(p)}</dd></dl>
    <div class="won"><span>Paid out</span><b class="num">${usd(w+p).replace('+','')}</b></div></article>`}).join('')||'<div class="empty">The first big win lands here.</div>');
-}
-
-function renderFutures(){
-  const F=(D.futures||[]).map(f=>({...f,cost:f.price*f.contracts,pay:f.contracts}));
-  const open=F.filter(f=>f.status!=='Settled'),cost=open.reduce((a,f)=>a+f.cost,0),pay=open.reduce((a,f)=>a+f.pay,0);
-  const bks=[...new Set(open.map(f=>f.book))].join(' and ');
-  txt('futTitle',open.length?`${open.length} position${open.length>1?'s':''} open on ${bks}`:'No positions open');
-  const figs=[['Cost',money(cost)],['Max payout',money(pay)],['Profit if all hit',usd(pay-cost,0)],['Staked',fmt(cost/M.unit)+'u']];
-  if(D.polyBal!=null)figs.push(['Cash on the books',money(D.polyBal)]);
-  set('futFigs',figs.map(f=>`<div><div class="k">${f[0]}</div><div class="big num">${f[1]}</div></div>`).join(''));
-  table('tFut',F,[{h:'Market',f:f=>`<b>${esc(f.market)}</b>`},{h:'Book',f:f=>esc(f.book)},{h:'Side',f:f=>esc(f.side)},{h:'Avg price',r:1,f:f=>Math.round(f.price*100)+'¢'},{h:'Contracts',r:1,f:f=>fmt(f.contracts,0)},{h:'Cost',r:1,f:f=>money(f.cost)},{h:'Max payout',r:1,f:f=>money(f.pay)},{h:'Status',f:f=>esc(f.status)}]);
-  if(!F.length)set('tFut','<tbody><tr><td class="empty">Positions show up here within 15 minutes of buying them.</td></tr></tbody>');
-  txt('futNote',D.polyAt?`Pulled from your Polymarket and Kalshi accounts, last change ${new Date(D.polyAt).toLocaleString([], {month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})}.`:'Sample positions until the sync runs.');
 }
 
 const day0=d=>new Date(d.getFullYear(),d.getMonth(),d.getDate());
@@ -716,11 +689,11 @@ function renderHistory(){
   set('seasonFigs',[...CONFIG.priorSeasons.map(s=>[s.label,un(s.units)]),['This season',un(M.cum)],['All time',un(prior+M.cum)]].map(f=>`<div><div class="k">${esc(f[0])}</div><div class="big num ${tone(n(f[1]))}">${esc(f[1])}</div></div>`).join(''));
   table('tPer',M.periods,[{h:'Bets',f:p=>`#${p.from}–${p.to}`},{h:'People',r:1,f:p=>p.n},{h:'Capital',r:1,f:p=>money(p.cap)},{h:'P/L',r:1,f:p=>usd(p.pl,0),c:p=>tone(p.pl)}]);
   const ev=[];const byId=new Map(M.bets.map(b=>[b.id,b.date]));
-  for(const x of M.inv)ev.push({date:byId.get(x.joined)||(M.last?M.last.date:''),who:'New investor',amt:x.committed,note:'in from bet #'+x.joined});
+  for(const x of M.inv)ev.push({date:x.joinedDate||byId.get(x.joined)||(M.last?M.last.date:''),who:'New investor',amt:x.committed,note:x.joinedDate?'in from '+fDate(x.joinedDate):'in from bet #'+x.joined});
   for(const l of D.ledger||[])ev.push({date:l.date,who:l.amount<0?'Withdrawal':'Added money',amt:l.amount,note:l.note&&!/^withdrawal$/i.test(l.note)?l.note:''});
   ev.sort((a,b)=>String(a.date).localeCompare(String(b.date)));let bal=0;ev.forEach(e=>{bal+=e.amt;e.bal=bal});
   table('tTime',ev,[{h:'Date',f:e=>esc(fDate(e.date))},{h:'Move',f:e=>`<b>${esc(e.who)}</b> <span class="mute">${esc(e.note)}</span>`},{h:'Amount',r:1,f:e=>usd(e.amt,0),c:e=>tone(e.amt)},{h:'Bankroll',r:1,f:e=>money(e.bal)}]);
-  set('gUnit',`The pool's standard bet, ${money(M.unit)} right now, about ${fmt(M.unit/M.bankroll*100||0,1)}% of the ${money(M.bankroll)} bankroll. Units let you compare bets across seasons even when the dollar size changes.`);
+  set('gUnit',`The pool's standard bet, ${money(M.unit)} right now, about ${fmt(M.bankroll?M.unit/M.bankroll*100:0,1)}% of the ${money(M.bankroll)} bankroll. Units let you compare bets across seasons even when the dollar size changes.`);
   txt('gFee',CONFIG.fee);
   txt('joinLede',`${CONFIG.manager} picks every bet. You get a slice of every one placed after your money lands, sized by how much you put in.`);
   const mail='mailto:'+CONFIG.email+'?subject='+encodeURIComponent('I want in on '+CONFIG.name);
@@ -729,19 +702,19 @@ function renderHistory(){
 }
 
 function renderStatus(){
-  const st=$('#status'),t=D.src==='live'?`Live from the sheet, ${new Date(D.at).toLocaleTimeString([], {hour:'numeric',minute:'2-digit'})}`:D.src==='snapshot'?'Sheet unreachable, last snapshot':'Demo data';
+  const st=$('#status'),t=D.src==='live'?`Synced from Kalshi and Polymarket, ${new Date(D.at).toLocaleTimeString([], {hour:'numeric',minute:'2-digit'})}`:D.src==='snapshot'?'Sheet unreachable, last snapshot':'Demo data';
   st.classList.toggle('demo',D.src!=='live');txt('statusText',t);
-  txt('footSrc',D.src==='demo'?'Showing sample bets and investors. Connect the Google Sheet in CONFIG and this page fills itself with the real book on every load.':`Figures pull from the pool's Google Sheet every time the page loads and every ${CONFIG.refreshSeconds} seconds after. If the sheet can't be reached, the last good snapshot shows instead.`);
+  txt('footSrc',D.src==='demo'?'Showing sample bets and investors until the first sync from Kalshi and Polymarket runs.':`Every bet is pulled from the pool's Kalshi and Polymarket accounts about every 15 minutes, counted from ${fDate(CONFIG.startDate)}. Nothing is typed in by hand.`);
 }
 
-function renderAll(){renderStatus();renderHero();drawCurve();renderLive();renderCal();renderMoney();renderInvestors();renderSim();renderPatterns();renderBets();renderReceipts();renderFutures();renderHistory();first=false}
+function renderAll(){renderStatus();renderHero();drawCurve();renderLive();renderCal();renderMoney();renderInvestors();renderSim();renderPatterns();renderBets();renderReceipts();renderHistory();first=false}
 
 async function start(){
   D=track(await load());M=model(D);
   const r=$('#simFrom');r.value=1;
   set('simPresets',[250,500,1000,2500].map(v=>`<button class="chip" data-amt="${v}">${money(v)}</button>`).join(''));
   renderAll();
-  if(CONFIG.sheets.bets)setInterval(async()=>{D=track(await load());M=model(D);renderAll()},CONFIG.refreshSeconds*1000);
+  if(D.src==='live')setInterval(async()=>{D=track(await load());M=model(D);renderAll()},CONFIG.refreshSeconds*1000);
 }
 
 const ro=new ResizeObserver(()=>{drawCurve();if(M)renderSim()});ro.observe($('#curveWrap'));

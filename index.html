@@ -359,7 +359,7 @@ footer p{max-width:90ch}
 <section id="history" class="band"><div class="in">
   <h2 id="histTitle">The track record</h2>
   <div class="figs" id="seasonFigs"></div>
-  <div class="grid2" style="margin-top:12px">
+  <div class="grid2" style="margin-top:12px" id="histGrid">
     <div><h3>Period by period</h3><p class="mute" style="font-size:14px">Each time money joined, the split changed and a new period began.</p><div class="scroll"><table id="tPer"></table></div></div>
     <div><h3>The timetable</h3><p class="mute" style="font-size:14px">Every time money moved, and the bankroll after.</p><div class="scroll"><table id="tTime"></table></div></div>
   </div>
@@ -390,7 +390,7 @@ const CONFIG = {
   name: "Robeson Capital",
   manager: "Ethan",
   tagline: "A friends' pool betting prediction markets on Kalshi and Polymarket.",
-  unit: 200,                       // dollars per unit
+  unit: 100,                       // dollars per unit
   startDate: "2026-11-01",         // only bets on or after this date count anywhere on the site
   fee: "Not set yet. Every profit figure here is before any fee.",
   email: "erobeson111@gmail.com",
@@ -471,7 +471,7 @@ function model(D){
   const moved=(D.ledger||[]).reduce((a,l)=>a+l.amount,0);
   const bankroll=inv.reduce((a,x)=>a+x.committed,0)+moved;
   const paid=inv.reduce((a,x)=>a+Math.min(x.paid,x.committed),0)+moved;
-  let cum=0,peak=0,dd=0,ddAt=0,peakAt=0,key='';const curve=[{v:0}],periods=[];
+  let cum=0,peak=0,dd=0,ddAt=0,peakAt=0,key=null;const curve=[{v:0}],periods=[];
   for(const b of settled){
     b.pl=plU(b);cum+=b.pl;curve.push({v:cum,b});
     if(cum>peak){peak=cum;peakAt=curve.length-1}
@@ -512,7 +512,7 @@ function renderHero(){
   txt('hProfitU',`${un(M.cum)} on ${fmt(M.stakedU,1)}u risked`);
   txt('hRecord',`${M.W}–${M.L}${M.P?'–'+M.P:''}`);
   txt('hRate',`${M.W+M.L?fmt(M.W/(M.W+M.L)*100,1):'0'}% of decided bets won`);
-  const S=[['Bankroll',money(M.bankroll),'committed, paid or not'],['Total staked',money(M.stakedU*M.unit),fmt(M.stakedU,1)+'u across '+M.settled.length+' bets'],['ROI',pct(M.roi),'profit ÷ staked',tone(M.roi)],M.clv==null?['Avg price paid',Math.round(M.avgP*100)+'¢','the market\'s chance per bet']:['Beat the close',pct(M.clv,1),`${M.beat} of ${M.nClose} bets`,tone(M.clv)],['Worst dip',un(M.dd),'peak to trough','down'],['Unit',money(M.unit),fmt(M.bankroll?M.unit/M.bankroll*100:0,1)+'% of bankroll']];
+  const S=[...(M.bankroll?[['Bankroll',money(M.bankroll),'committed, paid or not']]:[]),['Total staked',money(M.stakedU*M.unit),fmt(M.stakedU,1)+'u across '+M.settled.length+' bets'],['ROI',pct(M.roi),'profit ÷ staked',tone(M.roi)],M.clv==null?['Avg price paid',Math.round(M.avgP*100)+'¢','the market\'s chance per bet']:['Beat the close',pct(M.clv,1),`${M.beat} of ${M.nClose} bets`,tone(M.clv)],['Worst dip',un(M.dd),'peak to trough','down'],['Unit',money(M.unit),M.bankroll?fmt(M.unit/M.bankroll*100,1)+'% of bankroll':'standard bet size']];
   set('strip',S.map(s=>`<div><div class="k">${s[0]}</div><div class="big num ${s[3]||''}">${esc(s[1])}</div><div class="sub">${esc(s[2])}</div></div>`).join(''));
   const t=M.settled.slice(-14).reverse().map(b=>`<span><b>${esc(b.team)}</b> ${esc(b.type)} ${esc(odd(b.odds))} <span class="res ${b.result}" style="width:20px;height:20px">${b.result}</span> <b class="${tone(b.pl)}">${un(b.pl)}</b></span>`).join('');
   set('ticker',t+t);
@@ -574,7 +574,8 @@ async function scores(){
 }
 
 function renderMoney(){
-  txt('moneyLede',M.inv.length?`${M.inv.length} ${M.inv.length>1?'people are':'person is'} staked in the pool. ${money(M.paid)} has landed and ${money(M.owed)} is still to come.`:'No investors logged yet. Add them to data/investors.csv in the repo.');
+  const solo=!M.inv.length;$('#money').hidden=solo;document.querySelector('#nav a[href="#money"]').hidden=solo;
+  txt('moneyLede',M.inv.length?`${M.inv.length} ${M.inv.length>1?'people are':'person is'} staked in the pool. ${money(M.paid)} has landed and ${money(M.owed)} is still to come.`:`Every dollar in the pool is ${CONFIG.manager}'s for now. The first outside investor rides from the next bet after their money lands.`);
   set('moneyFigs',[['Bankroll',money(M.bankroll)],['Cash in hand',money(M.paid)],['Still to come',money(M.owed)]].map(f=>`<div><div class="k">${f[0]}</div><div class="big num">${f[1]}</div></div>`).join(''));
   const p=M.bankroll?M.paid/M.bankroll:0;
   set('paidBar',`<i style="width:${(p*100).toFixed(1)}%"></i>`);
@@ -582,13 +583,14 @@ function renderMoney(){
   const ow=M.inv.filter(x=>x.committed>x.paid);
   txt('owedList',ow.length?`${ow.length} investor${ow.length>1?'s':''} still owe${ow.length>1?'':'s'} ${money(M.owed)} between them.`:'Everyone has paid in full.');
   const share=M.inv.reduce((a,x)=>a+x.pl,0),st=M.inv.reduce((a,x)=>a+x.staked,0);
-  if(!M.inv.length){set('checks','<li>Checks run once investors are added.</li>')}else set('checks',[[Math.abs(share-M.cum*M.unit)<1,'Profit adds up',`everyone's shares total ${usd(share)}`],[Math.abs(st-M.stakedU*M.unit)<1,'Betting adds up',`shares of bets total ${money(st)} wagered`],[true,'Cash adds up',`money actually paid in totals ${money(M.paid)}`]].map(c=>`<li><b>${c[0]?'✓':'✗'}</b> <strong>${c[1]}:</strong> ${esc(c[2])}</li>`).join(''));
+  if(!M.inv.length){set('checks',`<li>Nothing owed. It's all ${esc(CONFIG.manager)}'s money for now.</li>`);$('#owedList').hidden=true}else set('checks',[[Math.abs(share-M.cum*M.unit)<1,'Profit adds up',`everyone's shares total ${usd(share)}`],[Math.abs(st-M.stakedU*M.unit)<1,'Betting adds up',`shares of bets total ${money(st)} wagered`],[true,'Cash adds up',`money actually paid in totals ${money(M.paid)}`]].map(c=>`<li><b>${c[0]?'✓':'✗'}</b> <strong>${c[1]}:</strong> ${esc(c[2])}</li>`).join(''));
 }
 
 function renderInvestors(){
   const N=M.inv.length,share=M.inv.reduce((a,x)=>a+x.pl,0),cap=M.inv.reduce((a,x)=>a+x.committed,0),upN=M.inv.filter(x=>x.pl>0.005).length;
   txt('invTitle',N?`${upN} of ${N} investors are in profit`:'Be the first investor');
-  txt('invSub','Every share is sized by what that person put in and counts only from the bet they joined. Who\'s in stays private.');
+  $('#invFigs').hidden=!N;
+  txt('invSub',N?'Every share is sized by what that person put in and counts only from the bet they joined. Who\'s in stays private.':`Right now it's just ${CONFIG.manager}. Get in early and your share starts with the next bet placed after your money lands.`);
   set('invFigs',[['Investors',String(N),''],['Capital committed',money(cap),''],['Profit shared',usd(share),tone(share)],['Average return',pct(cap?share/cap:0),tone(share)]].map(f=>`<div><div class="k">${f[0]}</div><div class="big num ${f[2]}">${esc(f[1])}</div></div>`).join(''));
 }
 
@@ -684,6 +686,7 @@ function renderCal(){
 }
 
 function renderHistory(){
+  $('#histGrid').hidden=!M.inv.length;
   const prior=CONFIG.priorSeasons.reduce((a,s)=>a+s.units,0);
   txt('histTitle',CONFIG.priorSeasons.length?`${un(prior+M.cum)} all time`:'Season one, every bet on the record');
   set('seasonFigs',[...CONFIG.priorSeasons.map(s=>[s.label,un(s.units)]),['This season',un(M.cum)],['All time',un(prior+M.cum)]].map(f=>`<div><div class="k">${esc(f[0])}</div><div class="big num ${tone(n(f[1]))}">${esc(f[1])}</div></div>`).join(''));
@@ -693,7 +696,7 @@ function renderHistory(){
   for(const l of D.ledger||[])ev.push({date:l.date,who:l.amount<0?'Withdrawal':'Added money',amt:l.amount,note:l.note&&!/^withdrawal$/i.test(l.note)?l.note:''});
   ev.sort((a,b)=>String(a.date).localeCompare(String(b.date)));let bal=0;ev.forEach(e=>{bal+=e.amt;e.bal=bal});
   table('tTime',ev,[{h:'Date',f:e=>esc(fDate(e.date))},{h:'Move',f:e=>`<b>${esc(e.who)}</b> <span class="mute">${esc(e.note)}</span>`},{h:'Amount',r:1,f:e=>usd(e.amt,0),c:e=>tone(e.amt)},{h:'Bankroll',r:1,f:e=>money(e.bal)}]);
-  set('gUnit',`The pool's standard bet, ${money(M.unit)} right now, about ${fmt(M.bankroll?M.unit/M.bankroll*100:0,1)}% of the ${money(M.bankroll)} bankroll. Units let you compare bets across seasons even when the dollar size changes.`);
+  set('gUnit',`The pool's standard bet, ${money(M.unit)} right now${M.bankroll?`, about ${fmt(M.unit/M.bankroll*100,1)}% of the ${money(M.bankroll)} bankroll`:''}. Units let you compare bets across seasons even when the dollar size changes.`);
   txt('gFee',CONFIG.fee);
   txt('joinLede',`${CONFIG.manager} picks every bet. You get a slice of every one placed after your money lands, sized by how much you put in.`);
   const mail='mailto:'+CONFIG.email+'?subject='+encodeURIComponent('I want in on '+CONFIG.name);

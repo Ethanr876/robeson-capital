@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-12T03:56:09.618Z",
+ "updated": "2026-12-12T19:29:28.656Z",
  "start": "2026-11-01",
  "bets": [
   {
@@ -1371,10 +1371,10 @@
    "date": "2026-12-02",
    "side": "Yes",
    "title": "2-leg parlay",
-   "team": "Luka Doncic 30+ pts & Walker Kessler 10+ reb",
+   "team": "Luka Dončić 30+ pts & Walker Kessler 10+ reb",
    "kind": "Parlay",
    "legs": [
-    "Luka Doncic 30+ pts",
+    "Luka Dončić 30+ pts",
     "Walker Kessler 10+ reb"
    ],
    "legSlugs": [
@@ -1395,11 +1395,11 @@
    "date": "2026-12-03",
    "side": "Yes",
    "title": "2-leg parlay",
-   "team": "Trae Young 6+ ast & KC Chiefs (KC Chiefs vs. LA Rams)",
+   "team": "Trae Young 6+ ast & Patrick Mahomes 225+ pass yds",
    "kind": "Parlay",
    "legs": [
     "Trae Young 6+ ast",
-    "KC Chiefs (KC Chiefs vs. LA Rams)"
+    "Patrick Mahomes 225+ pass yds"
    ],
    "legSlugs": [
     "astatc-nba-was-mia-2026-12-03-ast-trayou-gte6",
@@ -1420,11 +1420,11 @@
    "date": "2026-12-05",
    "side": "Yes",
    "title": "2-leg parlay",
-   "team": "Celtics (BOS Celtics vs. DET Pistons) & Celtics (BOS Celtics vs. DET Pistons)",
+   "team": "Jayson Tatum 20+ pts & Celtics win Q1",
    "kind": "Parlay",
    "legs": [
-    "Celtics (BOS Celtics vs. DET Pistons)",
-    "Celtics (BOS Celtics vs. DET Pistons)"
+    "Jayson Tatum 20+ pts",
+    "Celtics win Q1"
    ],
    "legSlugs": [
     "astatc-nba-bos-det-2026-12-05-pts-jaytat-gte20",
@@ -1468,11 +1468,11 @@
    "date": "2026-12-05",
    "side": "Yes",
    "title": "2-leg parlay",
-   "team": "Celtics (BOS Celtics vs. DET Pistons) & Celtics (BOS Celtics vs. DET Pistons)",
+   "team": "Celtics win & Jayson Tatum 25+ pts",
    "kind": "Parlay",
    "legs": [
-    "Celtics (BOS Celtics vs. DET Pistons)",
-    "Celtics (BOS Celtics vs. DET Pistons)"
+    "Celtics win",
+    "Jayson Tatum 25+ pts"
    ],
    "legSlugs": [
     "aec-nba-bos-det-2026-12-05",
@@ -1492,11 +1492,11 @@
    "date": "2026-12-06",
    "side": "Yes",
    "title": "2-leg parlay",
-   "team": "Lakers (LA Lakers vs. OKC Thunder) & Luka Doncic 25+ pts",
+   "team": "Lakers win & Luka Dončić 25+ pts",
    "kind": "Parlay",
    "legs": [
-    "Lakers (LA Lakers vs. OKC Thunder)",
-    "Luka Doncic 25+ pts"
+    "Lakers win",
+    "Luka Dončić 25+ pts"
    ],
    "legSlugs": [
     "aec-nba-lal-okc-2026-12-06",
@@ -1516,11 +1516,11 @@
    "date": "2026-12-06",
    "side": "Yes",
    "title": "2-leg parlay",
-   "team": "Luka Doncic 25+ pts & Lakers (LA Lakers vs. OKC Thunder)",
+   "team": "Luka Dončić 25+ pts & Lakers win Q1",
    "kind": "Parlay",
    "legs": [
-    "Luka Doncic 25+ pts",
-    "Lakers (LA Lakers vs. OKC Thunder)"
+    "Luka Dončić 25+ pts",
+    "Lakers win Q1"
    ],
    "legSlugs": [
     "astatc-nba-lal-okc-2026-12-06-pts-lukdon-gte25",
@@ -1540,11 +1540,11 @@
    "date": "2026-12-06",
    "side": "Yes",
    "title": "2-leg parlay",
-   "team": "SF 49ers (SF 49ers vs. NY Giants) & SF 49ers (SF 49ers vs. NY Giants)",
+   "team": "Brock Purdy 2+ pass TDs & Brock Purdy 225+ pass yds",
    "kind": "Parlay",
    "legs": [
-    "SF 49ers (SF 49ers vs. NY Giants)",
-    "SF 49ers (SF 49ers vs. NY Giants)"
+    "Brock Purdy 2+ pass TDs",
+    "Brock Purdy 225+ pass yds"
    ],
    "legSlugs": [
     "astatc-nfl-sf-nyg-2026-12-06-ptd-bropur-gte2",
@@ -1564,11 +1564,11 @@
    "date": "2026-12-07",
    "side": "Yes",
    "title": "2-leg parlay",
-   "team": "SEA Seahawks (DAL Cowboys vs. SEA Seahawks) & SEA Seahawks (DAL Cowboys vs. SEA Seahawks)",
+   "team": "Jaxon Smith-Njigba 90+ rec yds & Jaxon Smith-Njigba 1+ TD",
    "kind": "Parlay",
    "legs": [
-    "SEA Seahawks (DAL Cowboys vs. SEA Seahawks)",
-    "SEA Seahawks (DAL Cowboys vs. SEA Seahawks)"
+    "Jaxon Smith-Njigba 90+ rec yds",
+    "Jaxon Smith-Njigba 1+ TD"
    ],
    "legSlugs": [
     "astatc-nfl-dal-sea-2026-12-07-recyd-jaxnji-gte90",
@@ -1588,10 +1588,10 @@
    "date": "2026-12-08",
    "side": "Yes",
    "title": "2-leg parlay",
-   "team": "Celtics (BOS Celtics vs. ATL Hawks) & Victor Wembanyama 10+ reb",
+   "team": "Jayson Tatum 40+ pts+reb+ast & Victor Wembanyama 10+ reb",
    "kind": "Parlay",
    "legs": [
-    "Celtics (BOS Celtics vs. ATL Hawks)",
+    "Jayson Tatum 40+ pts+reb+ast",
     "Victor Wembanyama 10+ reb"
    ],
    "legSlugs": [
@@ -1613,11 +1613,11 @@
    "date": "2026-12-10",
    "side": "Yes",
    "title": "2-leg parlay",
-   "team": "Giannis Antetokounmpo 10+ reb & Karl Anthony Towns 10+ reb",
+   "team": "Giannis Antetokounmpo 10+ reb & Karl-Anthony Towns 10+ reb",
    "kind": "Parlay",
    "legs": [
     "Giannis Antetokounmpo 10+ reb",
-    "Karl Anthony Towns 10+ reb"
+    "Karl-Anthony Towns 10+ reb"
    ],
    "legSlugs": [
     "astatc-nba-cle-mia-2026-12-10-reb-giaant-gte10",
@@ -1637,11 +1637,11 @@
    "date": "2026-12-10",
    "side": "Yes",
    "title": "2-leg parlay",
-   "team": "Trae Young 6+ ast & MIN Vikings (MIN Vikings vs. NE Patriots)",
+   "team": "Trae Young 6+ ast & Justin Jefferson 70+ rec yds",
    "kind": "Parlay",
    "legs": [
     "Trae Young 6+ ast",
-    "MIN Vikings (MIN Vikings vs. NE Patriots)"
+    "Justin Jefferson 70+ rec yds"
    ],
    "legSlugs": [
     "astatc-nba-ind-was-2026-12-10-ast-trayou-gte6",
@@ -1686,10 +1686,10 @@
    "date": "2026-12-11",
    "side": "Yes",
    "title": "2-leg parlay",
-   "team": "Celtics (SA Spurs vs. BOS Celtics) & Victor Wembanyama 10+ reb",
+   "team": "Jayson Tatum 6+ ast & Victor Wembanyama 10+ reb",
    "kind": "Parlay",
    "legs": [
-    "Celtics (SA Spurs vs. BOS Celtics)",
+    "Jayson Tatum 6+ ast",
     "Victor Wembanyama 10+ reb"
    ],
    "legSlugs": [

@@ -226,7 +226,7 @@ nav a.on{background:none;color:#8a8a92}
 .rule{border:0;border-top:1px solid #3a3a42;margin:26px 0 0}
 .in[data-label]{position:relative}
 @media(min-width:1000px){.in[data-label]{padding-left:clamp(200px,24%,320px)}.in[data-label]::before{position:absolute;left:0;top:.45em}}
-.grid2[data-label]::before,.invest[data-label]::before,.sim[data-label]::before{grid-column:1/-1}
+@media(max-width:999px){.grid2[data-label]::before,.invest[data-label]::before,.sim[data-label]::before{grid-column:1/-1}}
 .in[data-label]::before{content:"\27F6\00a0\00a0" attr(data-label);font-size:13px;color:var(--ink);white-space:nowrap;display:block;margin-bottom:14px}
 .tag,.eyebrowpill{display:inline-flex;align-items:center;gap:8px;background:var(--pill);color:#fff;border:0;border-radius:99px;font-size:13px;font-weight:500;padding:5px 13px;margin-bottom:18px}
 .eyebrowpill .dot{background:#9df5dc}
@@ -396,7 +396,7 @@ footer{color:var(--mute)}
     <p class="mute" style="font-size:14px;margin-top:8px" id="simNote">Hypothetical. Real money joins from the next bet after it lands.</p>
   </div>
   <div class="simout" aria-live="polite">
-    <div style="font-weight:700">It would be worth</div>
+    <div style="font-weight:700">It would be worth, after 2 and 20</div>
     <div class="big num" id="simWorth">$0</div>
     <div class="simspark"><svg id="simSpark"></svg></div>
     <dl id="simDl"></dl>
@@ -505,7 +505,9 @@ const CONFIG = {
   unit: 100,                       // dollars per unit
   bankroll: 5000,                  // money set aside for the pool; the simulator splits profit against this until investors join
   startDate: "2026-11-01",         // only bets on or after this date count anywhere on the site
-  fee: "Not set yet. Every profit figure here is before any fee.",
+  fee: "2 and 20: a 2% yearly management fee on the money you have in, charged for the time it's in, plus 20% of any profit. No profit, no performance fee. The pool's stats are shown before fees; the simulator shows your money after them.",
+  mgmtFee: 0.02,                   // 2% of assets per year, prorated by days in
+  perfFee: 0.20,                   // 20% of profit after the management fee
   email: "erobeson111@gmail.com",
   priorSeasons: [],                // e.g. [{ label: "2025–26", units: 21.4 }]
   files: {                        // all live in this repo; the sync writes bets.json every 15 minutes
@@ -723,9 +725,11 @@ function renderSim(){
   const amt=Math.max(0,n($('#simAmt').value)),from=+r.value;txt('simFromV','#'+from);
   let pl=0,st=0,run=[0];
   for(const b of M.settled){if(b.id<from)continue;const cap=M.inv.filter(x=>isIn(x,b)).reduce((a,x)=>a+x.committed,0)||CONFIG.bankroll;const sh=amt/(cap+amt||1);pl+=sh*b.pl*M.unit;st+=sh*b.stake*M.unit;run.push(pl)}
-  txt('simWorth',money(amt+pl));
+  const firstBet=M.settled.find(b=>b.id>=from),days=firstBet?Math.max(1,Math.round((todayD()-pDate(firstBet.date))/864e5)+1):0;
+  const mgmt=amt*CONFIG.mgmtFee*days/365,perf=Math.max(0,pl-mgmt)*CONFIG.perfFee,net=pl-mgmt-perf;
+  txt('simWorth',money(amt+net));
   txt('simNote',`Hypothetical. Your share is your buy-in against ${M.inv.length?'the money investors had in':'a '+money(CONFIG.bankroll)+' pool'} at each bet. Real money joins from the next bet after it lands.`);
-  set('simDl',`<dt>Profit</dt><dd>${usd(pl)}</dd><dt>Return</dt><dd>${pct(amt?pl/amt:0)}</dd><dt>Bets ridden</dt><dd>${run.length-1}</dd><dt>Share of bets</dt><dd>${money(st)}</dd>`);
+  set('simDl',`<dt>Profit before fees</dt><dd>${usd(pl)}</dd><dt>Management fee (${fmt(CONFIG.mgmtFee*100,0)}%/yr, ${days} days)</dt><dd>${usd(-mgmt)}</dd><dt>Performance fee (${fmt(CONFIG.perfFee*100,0)}% of profit)</dt><dd>${usd(-perf)}</dd><dt><b>Your profit after fees</b></dt><dd><b>${usd(net)}</b></dd><dt>Return after fees</dt><dd>${pct(amt?net/amt:0)}</dd><dt>Bets ridden</dt><dd>${run.length-1}</dd>`);
   const s=$('#simSpark'),W=s.clientWidth||300,H=s.clientHeight||90,lo=Math.min(0,...run),hi=Math.max(1,...run);
   const P=run.map((v,i)=>[(W-4)*i/Math.max(1,run.length-1)+2,4+(H-8)*(hi-v)/(hi-lo||1)]);
   const y0=4+(H-8)*hi/(hi-lo||1);

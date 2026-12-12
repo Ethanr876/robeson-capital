@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-11T11:50:40.311Z",
+ "updated": "2026-12-12T03:56:09.618Z",
  "start": "2026-11-01",
  "bets": [
   {
@@ -1377,6 +1377,10 @@
     "Luka Doncic 30+ pts",
     "Walker Kessler 10+ reb"
    ],
+   "legSlugs": [
+    "astatc-nba-lal-no-2026-12-02-pts-lukdon-gte30",
+    "astatc-nba-lal-no-2026-12-02-reb-walkes-gte10"
+   ],
    "contracts": 202.93,
    "price": 0.4631,
    "odds": 103,
@@ -1397,6 +1401,10 @@
     "Trae Young 6+ ast",
     "KC Chiefs (KC Chiefs vs. LA Rams)"
    ],
+   "legSlugs": [
+    "astatc-nba-was-mia-2026-12-03-ast-trayou-gte6",
+    "astatc-nfl-kc-lar-2026-12-03-pyd-patmah-gte225"
+   ],
    "contracts": 190.03,
    "price": 0.5262,
    "odds": -111,
@@ -1410,13 +1418,17 @@
    "key": "Polymarket:crossd-859d620b1e5f3618",
    "book": "Polymarket",
    "date": "2026-12-05",
-   "side": "No",
+   "side": "Yes",
    "title": "2-leg parlay",
    "team": "Celtics (BOS Celtics vs. DET Pistons) & Celtics (BOS Celtics vs. DET Pistons)",
    "kind": "Parlay",
    "legs": [
     "Celtics (BOS Celtics vs. DET Pistons)",
     "Celtics (BOS Celtics vs. DET Pistons)"
+   ],
+   "legSlugs": [
+    "astatc-nba-bos-det-2026-12-05-pts-jaytat-gte20",
+    "atc-nba-bos-det-2026-12-05-q1-bos"
    ],
    "contracts": 207.77,
    "price": 0.4516,
@@ -1430,13 +1442,17 @@
    "key": "Polymarket:crossd-8a0c686888689509",
    "book": "Polymarket",
    "date": "2026-12-05",
-   "side": "No",
+   "side": "Yes",
    "title": "2-leg parlay",
    "team": "Tyrese Maxey 4+ ast & Victor Wembanyama 12+ reb",
    "kind": "Parlay",
    "legs": [
     "Tyrese Maxey 4+ ast",
     "Victor Wembanyama 12+ reb"
+   ],
+   "legSlugs": [
+    "astatc-nba-phi-atl-2026-12-04-ast-tyrmax-gte4",
+    "astatc-nba-sa-dal-2026-12-04-reb-vicwem-gte12"
    ],
    "contracts": 210.49,
    "price": 0.4931,
@@ -1458,6 +1474,10 @@
     "Celtics (BOS Celtics vs. DET Pistons)",
     "Celtics (BOS Celtics vs. DET Pistons)"
    ],
+   "legSlugs": [
+    "aec-nba-bos-det-2026-12-05",
+    "astatc-nba-bos-det-2026-12-05-pts-jaytat-gte25"
+   ],
    "contracts": 311.22,
    "price": 0.2941,
    "odds": 211,
@@ -1478,6 +1498,10 @@
     "Lakers (LA Lakers vs. OKC Thunder)",
     "Luka Doncic 25+ pts"
    ],
+   "legSlugs": [
+    "aec-nba-lal-okc-2026-12-06",
+    "astatc-nba-lal-okc-2026-12-06-pts-lukdon-gte25"
+   ],
    "contracts": 299.18,
    "price": 0.3066,
    "odds": 199,
@@ -1490,13 +1514,17 @@
    "key": "Polymarket:crossd-9989602c45bd88ab",
    "book": "Polymarket",
    "date": "2026-12-06",
-   "side": "No",
+   "side": "Yes",
    "title": "2-leg parlay",
    "team": "Luka Doncic 25+ pts & Lakers (LA Lakers vs. OKC Thunder)",
    "kind": "Parlay",
    "legs": [
     "Luka Doncic 25+ pts",
     "Lakers (LA Lakers vs. OKC Thunder)"
+   ],
+   "legSlugs": [
+    "astatc-nba-lal-okc-2026-12-06-pts-lukdon-gte25",
+    "atc-nba-lal-okc-2026-12-06-q1-lal"
    ],
    "contracts": 228.78,
    "price": 0.4075,
@@ -1518,6 +1546,10 @@
     "SF 49ers (SF 49ers vs. NY Giants)",
     "SF 49ers (SF 49ers vs. NY Giants)"
    ],
+   "legSlugs": [
+    "astatc-nfl-sf-nyg-2026-12-06-ptd-bropur-gte2",
+    "astatc-nfl-sf-nyg-2026-12-06-pyd-bropur-gte225"
+   ],
    "contracts": 206.19,
    "price": 0.4553,
    "odds": 106,
@@ -1530,13 +1562,17 @@
    "key": "Polymarket:crossd-3c7dcf198c627ac7",
    "book": "Polymarket",
    "date": "2026-12-07",
-   "side": "No",
+   "side": "Yes",
    "title": "2-leg parlay",
    "team": "SEA Seahawks (DAL Cowboys vs. SEA Seahawks) & SEA Seahawks (DAL Cowboys vs. SEA Seahawks)",
    "kind": "Parlay",
    "legs": [
     "SEA Seahawks (DAL Cowboys vs. SEA Seahawks)",
     "SEA Seahawks (DAL Cowboys vs. SEA Seahawks)"
+   ],
+   "legSlugs": [
+    "astatc-nfl-dal-sea-2026-12-07-recyd-jaxnji-gte90",
+    "astatc-nfl-dal-sea-2026-12-07-td-jaxnji-gte1"
    ],
    "contracts": 196.59,
    "price": 0.4791,
@@ -1558,6 +1594,10 @@
     "Celtics (BOS Celtics vs. ATL Hawks)",
     "Victor Wembanyama 10+ reb"
    ],
+   "legSlugs": [
+    "astatc-nba-bos-atl-2026-12-08-pra-jaytat-gte40",
+    "astatc-nba-sa-mem-2026-12-08-reb-vicwem-gte10"
+   ],
    "contracts": 216.64,
    "price": 0.4616,
    "odds": -464,
@@ -1571,13 +1611,17 @@
    "key": "Polymarket:crossd-39507f1a2ca63e3c",
    "book": "Polymarket",
    "date": "2026-12-10",
-   "side": "No",
+   "side": "Yes",
    "title": "2-leg parlay",
    "team": "Giannis Antetokounmpo 10+ reb & Karl Anthony Towns 10+ reb",
    "kind": "Parlay",
    "legs": [
     "Giannis Antetokounmpo 10+ reb",
     "Karl Anthony Towns 10+ reb"
+   ],
+   "legSlugs": [
+    "astatc-nba-cle-mia-2026-12-10-reb-giaant-gte10",
+    "astatc-nba-ny-cha-2026-12-10-reb-kartow-gte10"
    ],
    "contracts": 217.38,
    "price": 0.4764,
@@ -1598,6 +1642,10 @@
    "legs": [
     "Trae Young 6+ ast",
     "MIN Vikings (MIN Vikings vs. NE Patriots)"
+   ],
+   "legSlugs": [
+    "astatc-nba-ind-was-2026-12-10-ast-trayou-gte6",
+    "astatc-nfl-min-ne-2026-12-10-recyd-jusjef-gte70"
    ],
    "contracts": 181.45,
    "price": 0.5511,
@@ -1620,6 +1668,10 @@
     "Stephen Curry 4+ ast",
     "Austin Reaves 4+ ast"
    ],
+   "legSlugs": [
+    "astatc-nba-den-gs-2026-12-10-ast-stecur-gte4",
+    "astatc-nba-uta-lal-2026-12-10-ast-ausrea-gte4"
+   ],
    "contracts": 176.51,
    "price": 0.5377,
    "odds": -131,
@@ -1627,6 +1679,30 @@
    "plUsd": 76.51,
    "result": "W",
    "id": 72
+  },
+  {
+   "key": "Polymarket:crossd-63731c5c7afac2dc",
+   "book": "Polymarket",
+   "date": "2026-12-11",
+   "side": "Yes",
+   "title": "2-leg parlay",
+   "team": "Celtics (SA Spurs vs. BOS Celtics) & Victor Wembanyama 10+ reb",
+   "kind": "Parlay",
+   "legs": [
+    "Celtics (SA Spurs vs. BOS Celtics)",
+    "Victor Wembanyama 10+ reb"
+   ],
+   "legSlugs": [
+    "astatc-nba-sa-bos-2026-12-11-ast-jaytat-gte6",
+    "astatc-nba-sa-bos-2026-12-11-reb-vicwem-gte10"
+   ],
+   "contracts": 233.5,
+   "price": 0.4337,
+   "odds": 116,
+   "stakeUsd": 108.21,
+   "plUsd": 125.29,
+   "result": "W",
+   "id": 73
   }
  ],
  "balances": {}

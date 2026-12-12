@@ -172,15 +172,35 @@ async function polymarket() {
     acts.push(...(page.activities || []));
     cur = page.nextCursor ?? page.next_cursor ?? ''; if (!cur || page.eof) break;
   }
-  const stat = { ast: 'ast', pts: 'pts', reb: 'reb', pra: 'pts+reb+ast', thr: '3s', '3pm': '3s', stl: 'stl', blk: 'blk', pass: 'pass yds', rush: 'rush yds', rec: 'rec yds', td: 'TD' };
+  // Leg names: Polymarket legs don't always carry a player name, so read it from the leg's
+  // market ID (e.g. astatc-nba-sa-bos-2026-12-11-ast-jaytat-gte6 = Jayson Tatum 6+ assists).
+  const stat = { ast: 'ast', pts: 'pts', reb: 'reb', pra: 'pts+reb+ast', thr: '3s', '3pm': '3s', stl: 'stl', blk: 'blk',
+    pyd: 'pass yds', ptd: 'pass TDs', recyd: 'rec yds', rushyd: 'rush yds', ryd: 'rush yds', rec: 'receptions', td: 'TD', sog: 'shots on goal', gls: 'goals' };
+  const PLAYERS = { jaytat: 'Jayson Tatum', lukdon: 'Luka Dončić', walkes: 'Walker Kessler', trayou: 'Trae Young', patmah: 'Patrick Mahomes',
+    tyrmax: 'Tyrese Maxey', vicwem: 'Victor Wembanyama', bropur: 'Brock Purdy', jaxnji: 'Jaxon Smith-Njigba', giaant: 'Giannis Antetokounmpo',
+    kartow: 'Karl-Anthony Towns', jusjef: 'Justin Jefferson', stecur: 'Stephen Curry', ausrea: 'Austin Reaves', lebjam: 'LeBron James',
+    shagil: 'Shai Gilgeous-Alexander', nikjok: 'Nikola Jokić', antedw: 'Anthony Edwards', jalbru: 'Jalen Brunson', donmit: 'Donovan Mitchell',
+    devboo: 'Devin Booker', kevdur: 'Kevin Durant', joeemb: 'Joel Embiid', jaebro: 'Jaylen Brown', cadcun: 'Cade Cunningham', jamgib: 'Jahmyr Gibbs',
+    joshal: 'Josh Allen', lamjac: 'Lamar Jackson', jaland: "Ja'Marr Chase", zayflo: 'Zay Flowers', ceelam: 'CeeDee Lamb', tyrhil: 'Tyreek Hill',
+    sauba: 'Saquon Barkley', saqbar: 'Saquon Barkley', chrmcc: 'Christian McCaffrey', amosta: 'Amon-Ra St. Brown', jamcha: "Ja'Marr Chase" };
+  const seenNames = new Map((prev.bets || []).flatMap(b => (b.legSlugs || []).map((sl, i) => [sl, b.legs?.[i]])).filter(x => x[1] && !/\(/.test(x[1])));
+  const titleCase = w => w.split('-').map(x => x ? x[0].toUpperCase() + x.slice(1) : x).join(' ');
   const legText = l => {
+    const not = l.outcome === 'No' ? 'Not ' : '';
     const direct = first(l, ['description', 'question', 'marketTitle', 'name']);
-    if (direct) return (l.outcome === 'No' ? 'Not ' : '') + direct;
-    const who = String(l.icon || '').match(/headshots\/([a-z0-9-]+?)-[0-9a-f]{8,}/)?.[1]?.split('-').map(w => w[0].toUpperCase() + w.slice(1)).join(' ');
-    const m = String(l.slug || '').match(/-([a-z0-9]+)-[a-z]+-gte(\d+)(?:pt(\d))?$/);
-    if (who && m) return `${l.outcome === 'No' ? 'Not ' : ''}${who} ${m[2]}${m[3] ? '.' + m[3] : ''}+ ${stat[m[1]] || m[1]}`;
-    const team = l.team?.safeName || l.team?.name;
-    return (l.outcome === 'No' ? 'Not ' : '') + (team ? `${team} (${l.title})` : `${l.outcome || ''} ${l.title || l.slug}`.trim());
+    if (direct) return not + direct;
+    const slug = String(l.slug || '');
+    const m = slug.match(/-([a-z0-9]+)-([a-z]+)-gte(\d+)(?:pt(\d))?$/);
+    if (m) {
+      const face = String(l.icon || '').match(/headshots\/([a-z0-9-]+?)-[0-9a-f]{8,}/)?.[1];
+      const who = PLAYERS[m[2]] || (face && titleCase(face)) || seenNames.get(slug)?.replace(/ \d.*$/, '') || titleCase(m[2]);
+      return `${not}${who} ${m[3]}${m[4] ? '.' + m[4] : ''}+ ${stat[m[1]] || m[1]}`;
+    }
+    const team = l.team?.safeName || l.team?.name || '';
+    const q = slug.match(/-(q[1-4]|h[12])-[a-z]+$/);
+    if (team && q) return `${not}${team} win ${q[1].toUpperCase()}`;
+    if (team && /^aec-/.test(slug)) return `${not}${team} win`;
+    return not + (team ? `${team} (${l.title})` : `${l.outcome || ''} ${l.title || slug}`.trim());
   };
   const meta = (slug, legsRaw, metaObj) => {
     const legs = (legsRaw || []).map(legText);

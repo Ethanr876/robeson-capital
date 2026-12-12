@@ -387,7 +387,7 @@ footer{color:var(--mute)}
 <section id="simulator" class="band"><div class="in sim" data-label="Simulator:">
   <div>
     <h2>What if you'd bought in?</h2>
-    <p class="lede">Pick an amount and a starting bet. The math splits every bet since then exactly the way real investors are split.</p>
+    <p class="lede">Pick an amount and a starting bet. Your money earns what every dollar in the pool earned from that bet on, then 2 and 20 comes off.</p>
     <label for="simAmt">Buy-in</label>
     <input type="number" id="simAmt" min="50" step="50" value="1000" inputmode="numeric" style="width:12em">
     <div class="chips" style="margin-top:8px" id="simPresets"></div>
@@ -724,11 +724,11 @@ function renderSim(){
   const r=$('#simFrom');r.max=Math.max(1,M.settled.length?M.settled[M.settled.length-1].id:1);
   const amt=Math.max(0,n($('#simAmt').value)),from=+r.value;txt('simFromV','#'+from);
   let pl=0,st=0,run=[0];
-  for(const b of M.settled){if(b.id<from)continue;const cap=M.inv.filter(x=>isIn(x,b)).reduce((a,x)=>a+x.committed,0)||CONFIG.bankroll;const sh=amt/(cap+amt||1);pl+=sh*b.pl*M.unit;st+=sh*b.stake*M.unit;run.push(pl)}
+  for(const b of M.settled){if(b.id<from)continue;const cap=M.inv.filter(x=>isIn(x,b)).reduce((a,x)=>a+x.committed,0)||CONFIG.bankroll;const sh=amt/(cap||1);pl+=sh*b.pl*M.unit;st+=sh*b.stake*M.unit;run.push(pl)}
   const firstBet=M.settled.find(b=>b.id>=from),days=firstBet?Math.max(1,Math.round((todayD()-pDate(firstBet.date))/864e5)+1):0;
   const mgmt=amt*CONFIG.mgmtFee*days/365,perf=Math.max(0,pl-mgmt)*CONFIG.perfFee,net=pl-mgmt-perf;
   txt('simWorth',money(amt+net));
-  txt('simNote',`Hypothetical. Your share is your buy-in against ${M.inv.length?'the money investors had in':'a '+money(CONFIG.bankroll)+' pool'} at each bet. Real money joins from the next bet after it lands.`);
+  txt('simNote',`Hypothetical. Your money earns the same return per dollar as the pool's ${M.inv.length?'invested capital':money(CONFIG.bankroll)+' bankroll'}, bet by bet, as if bets were sized up to include it. Real money joins from the next bet after it lands.`);
   set('simDl',`<dt>Profit before fees</dt><dd>${usd(pl)}</dd><dt>Management fee (${fmt(CONFIG.mgmtFee*100,0)}%/yr, ${days} days)</dt><dd>${usd(-mgmt)}</dd><dt>Performance fee (${fmt(CONFIG.perfFee*100,0)}% of profit)</dt><dd>${usd(-perf)}</dd><dt><b>Your profit after fees</b></dt><dd><b>${usd(net)}</b></dd><dt>Return after fees</dt><dd>${pct(amt?net/amt:0)}</dd><dt>Bets ridden</dt><dd>${run.length-1}</dd>`);
   const s=$('#simSpark'),W=s.clientWidth||300,H=s.clientHeight||90,lo=Math.min(0,...run),hi=Math.max(1,...run);
   const P=run.map((v,i)=>[(W-4)*i/Math.max(1,run.length-1)+2,4+(H-8)*(hi-v)/(hi-lo||1)]);

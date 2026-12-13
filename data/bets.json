@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-12T19:29:28.656Z",
+ "updated": "2026-12-13T08:09:24.686Z",
  "start": "2026-11-01",
  "bets": [
   {
@@ -1703,6 +1703,54 @@
    "plUsd": 125.29,
    "result": "W",
    "id": 73
+  },
+  {
+   "key": "Polymarket:crossd-55e5bc994da941d9",
+   "book": "Polymarket",
+   "date": "2026-12-12",
+   "side": "Yes",
+   "title": "2-leg parlay",
+   "team": "Stephen Curry 4+ ast & Karl-Anthony Towns 10+ reb",
+   "kind": "Parlay",
+   "legs": [
+    "Stephen Curry 4+ ast",
+    "Karl-Anthony Towns 10+ reb"
+   ],
+   "legSlugs": [
+    "astatc-nba-gs-cle-2026-12-12-ast-stecur-gte4",
+    "astatc-nba-ny-mia-2026-12-12-reb-kartow-gte10"
+   ],
+   "contracts": 215.69,
+   "price": 0.5179,
+   "odds": -107,
+   "stakeUsd": 117.99,
+   "plUsd": -117.99,
+   "result": "L",
+   "id": 74
+  },
+  {
+   "key": "Polymarket:crossd-5afcef5b1ed6e48b",
+   "book": "Polymarket",
+   "date": "2026-12-12",
+   "side": "Yes",
+   "title": "2-leg parlay",
+   "team": "Charles Oliveira win & Ja Morant 4+ ast",
+   "kind": "Parlay",
+   "legs": [
+    "Charles Oliveira win",
+    "Ja Morant 4+ ast"
+   ],
+   "legSlugs": [
+    "aec-ufc-chaoli-dielop-2026-12-12",
+    "astatc-nba-atl-por-2026-12-12-ast-jamor-gte4"
+   ],
+   "contracts": 181.37,
+   "price": 0.5111,
+   "odds": -105,
+   "stakeUsd": 98,
+   "plUsd": -98,
+   "result": "L",
+   "id": 75
   }
  ],
  "balances": {}

@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-13T23:55:07.907Z",
+ "updated": "2026-12-14T13:52:36.995Z",
  "start": "2026-11-01",
  "bets": [
   {
@@ -1776,6 +1776,54 @@
    "result": "W",
    "soldEarly": true,
    "id": 76
+  },
+  {
+   "key": "Polymarket:crossd-a1f624ed2f6d9dcd",
+   "book": "Polymarket",
+   "date": "2026-12-13",
+   "side": "Yes",
+   "title": "2-leg parlay",
+   "team": "GB Packers win & Jorlov 175+ pass yds",
+   "kind": "Parlay",
+   "legs": [
+    "GB Packers win",
+    "Jorlov 175+ pass yds"
+   ],
+   "legSlugs": [
+    "aec-nfl-buf-gb-2026-12-13",
+    "astatc-nfl-buf-gb-2026-12-13-pyd-jorlov-gte175"
+   ],
+   "contracts": 195.05,
+   "price": 0.477,
+   "odds": 110,
+   "stakeUsd": 98.81,
+   "plUsd": -98.81,
+   "result": "L",
+   "id": 77
+  },
+  {
+   "key": "Polymarket:crossd-083fd5846fe26aaf",
+   "book": "Polymarket",
+   "date": "2026-12-14",
+   "side": "Yes",
+   "title": "2-leg parlay",
+   "team": "Josall 175+ pass yds & Chrwat 50+ rec yds",
+   "kind": "Parlay",
+   "legs": [
+    "Josall 175+ pass yds",
+    "Chrwat 50+ rec yds"
+   ],
+   "legSlugs": [
+    "astatc-nfl-buf-gb-2026-12-13-pyd-josall-gte175",
+    "astatc-nfl-buf-gb-2026-12-13-recyd-chrwat-gte50"
+   ],
+   "contracts": 180.89,
+   "price": 0.5632,
+   "odds": -129,
+   "stakeUsd": 107,
+   "plUsd": -107,
+   "result": "L",
+   "id": 78
   }
  ],
  "balances": {}

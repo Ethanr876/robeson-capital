@@ -387,17 +387,18 @@ footer{color:var(--mute)}
 
 <section id="simulator" class="band"><div class="in sim" data-label="Simulator:">
   <div>
-    <h2>What if you'd bought in?</h2>
-    <p class="lede">Pick an amount and a starting bet. Your money earns what every dollar in the pool earned from that bet on, then 2 and 20 comes off.</p>
+    <h2 id="simTitle">What if you'd bought in?</h2>
+    <p class="lede" id="simLede">Pick an amount and a starting bet. Your money earns what every dollar in the pool earned from that bet on, then 2 and 20 comes off.</p>
+    <div class="seg" role="group" aria-label="Simulator mode" id="simMode" style="margin-top:6px"><button data-sm="year" aria-pressed="true">Full year at this pace</button><button data-sm="actual" aria-pressed="false">So far</button></div>
     <label for="simAmt">Buy-in</label>
     <input type="number" id="simAmt" min="50" step="50" value="1000" inputmode="numeric" style="width:12em">
     <div class="chips" style="margin-top:8px" id="simPresets"></div>
-    <label for="simFrom">In from bet <span id="simFromV" class="num"></span></label>
-    <input type="range" id="simFrom" min="1" value="1">
+    <div id="simFromWrap"><label for="simFrom">In from bet <span id="simFromV" class="num"></span></label>
+    <input type="range" id="simFrom" min="1" value="1"></div>
     <p class="mute" style="font-size:14px;margin-top:8px" id="simNote">Hypothetical. Real money joins from the next bet after it lands.</p>
   </div>
   <div class="simout" aria-live="polite">
-    <div style="font-weight:700">It would be worth, after 2 and 20</div>
+    <div style="font-weight:700" id="simHead">It would be worth, after 2 and 20</div>
     <div class="big num" id="simWorth">$0</div>
     <div class="simspark"><svg id="simSpark"></svg></div>
     <dl id="simDl"></dl>
@@ -720,7 +721,12 @@ function renderInvestors(){
   set('invFigs',[['Investors',String(N),''],['Capital committed',money(cap),''],['Profit shared',usd(share),tone(share)],['Average return',pct(cap?share/cap:0),tone(share)]].map(f=>`<div><div class="k">${f[0]}</div><div class="big num ${f[2]}">${esc(f[1])}</div></div>`).join(''));
 }
 
+let simMode='year';
 function renderSim(){
+  document.querySelectorAll('#simMode button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.sm===simMode));
+  $('#simFromWrap').hidden=simMode==='year';
+  if(simMode==='year')return renderProjection();
+  txt('simTitle',"What if you'd bought in?");txt('simLede','Pick an amount and a starting bet. Your money earns what every dollar in the pool earned from that bet on, then 2 and 20 comes off.');txt('simHead','It would be worth today, after 2 and 20');
   const r=$('#simFrom');r.max=Math.max(1,M.settled.length?M.settled[M.settled.length-1].id:1);
   const amt=Math.max(0,n($('#simAmt').value)),from=+r.value;txt('simFromV','#'+from);
   let pl=0,st=0,run=[0];
@@ -734,6 +740,22 @@ function renderSim(){
   const P=run.map((v,i)=>[(W-4)*i/Math.max(1,run.length-1)+2,4+(H-8)*(hi-v)/(hi-lo||1)]);
   const y0=4+(H-8)*hi/(hi-lo||1);
   s.innerHTML=`<line x1="0" x2="${W}" y1="${y0}" y2="${y0}" stroke="currentColor" opacity=".35" stroke-dasharray="3 4"/><path d="${P.map((p,i)=>(i?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1)).join('')}" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>`;
+}
+
+// Full-year projection: the pool's return per dollar so far, carried at the same daily pace for 365 days.
+// Not compounded: profits are assumed to be withdrawn, not re-bet, which matches how the pool runs.
+function renderProjection(){
+  const amt=Math.max(0,n($('#simAmt').value)),cap=M.inv.reduce((a,x)=>a+x.committed,0)||CONFIG.bankroll;
+  const days=Math.max(1,Math.round((todayD()-startD())/864e5)+1),ret=cap?M.cum*M.unit/cap:0,yr=ret/days*365;
+  const gross=amt*yr,mgmt=amt*CONFIG.mgmtFee,perf=Math.max(0,gross-mgmt)*CONFIG.perfFee,net=gross-mgmt-perf;
+  txt('simTitle','A full year at this pace');
+  txt('simLede',`Every dollar in the pool has made ${pct(ret)} in ${days} days. If that pace held for a full year, here's a buy-in after 2 and 20. It recalculates every time a bet settles.`);
+  txt('simHead','After 12 months at this pace, after 2 and 20');
+  txt('simWorth',money(amt+net));
+  txt('simNote',`Projection, not a promise. It takes the pool's return on ${money(cap)} put in since ${fDate(CONFIG.startDate)} (${pct(ret)} over ${days} days) and repeats it at the same daily rate, without compounding. ${days<120?'A few weeks of results can swing a lot, so the number will move as more bets settle.':''}`);
+  set('simDl',`<dt>Pace so far</dt><dd>${pct(ret)} in ${days} days</dd><dt>12-month return at this pace</dt><dd>${pct(yr,0)}</dd><dt>Profit before fees</dt><dd>${usd(gross,0)}</dd><dt>Management fee (${fmt(CONFIG.mgmtFee*100,0)}% for the year)</dt><dd>${usd(-mgmt,0)}</dd><dt>Performance fee (${fmt(CONFIG.perfFee*100,0)}% of profit)</dt><dd>${usd(-perf,0)}</dd><dt><b>Your profit after fees</b></dt><dd><b>${usd(net,0)}</b></dd><dt>Return after fees</dt><dd>${pct(amt?net/amt:0,0)}</dd>`);
+  const s=$('#simSpark'),W=s.clientWidth||300,H=s.clientHeight||90,top=Math.max(1,net),y=v=>4+(H-8)*(1-v/top),xs=d=>2+(W-4)*d/365,xNow=xs(Math.min(days,365));
+  s.innerHTML=`<line x1="0" x2="${W}" y1="${y(0)}" y2="${y(0)}" stroke="currentColor" opacity=".35" stroke-dasharray="3 4"/><path d="M2 ${y(0)}L${xNow} ${y(net*Math.min(days,365)/365)}" fill="none" stroke="currentColor" stroke-width="2"/><path d="M${xNow} ${y(net*Math.min(days,365)/365)}L${W-2} ${y(net)}" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="5 5" opacity=".7"/><text x="${xNow+6}" y="${H-6}" font-size="11" fill="currentColor" opacity=".6" style="stroke:none">today</text>`;
 }
 
 function table(id,rows,cols){set(id,`<thead><tr>${cols.map(c=>`<th class="${c.r?'r':''}">${c.h}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${cols.map(c=>`<td data-l="${c.h}" class="${c.r?'r num ':''}${c.c?c.c(r):''}">${c.f(r)}</td>`).join('')}</tr>`).join('')}</tbody>`)}
@@ -860,6 +882,7 @@ document.addEventListener('click',e=>{
   if(cmo){calDate=pDate(cmo.dataset.cmo);calMode='month';clampCal();renderCal()}
   if(b){betF=b.dataset.b;renderBets()}
   if(a){$('#simAmt').value=a.dataset.amt;renderSim()}
+  const sm=e.target.closest('[data-sm]');if(sm){simMode=sm.dataset.sm;renderSim()}
 });
 $('#betSearch').oninput=renderBets;$('#moreBets').onclick=()=>{allBets=!allBets;renderBets()};$('#betBook').onchange=renderBets;
 $('#simAmt').oninput=renderSim;$('#simFrom').oninput=renderSim;

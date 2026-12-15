@@ -292,6 +292,7 @@ footer{color:var(--mute)}
 @media(max-width:900px){nav{background:none;padding:0}nav a{color:var(--mute)}nav a.on{color:var(--ink)}}
 @media(max-width:600px){.headfigs .big{font-size:30px}.headfigs>div+div{padding-left:14px}.chartbar .legend{font-size:12px;gap:10px}.chartpanel{padding:12px 10px 6px}.intro{padding-top:34px}.wordmark{font-size:12.4vw}}
 @media(prefers-reduced-motion:reduce){.rise{animation:none}}
+.liveamts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px}.liveamts .big{font-size:30px}
 </style>
 </head><body>
 
@@ -537,7 +538,7 @@ const winAmt=(o,s)=>o>0?s*o/100:s*100/-o;
 const plU=b=>b.plUsd!=null&&b.result?b.plUsd/CONFIG.unit:b.result==='W'?winAmt(b.odds,b.stake):b.result==='L'?-b.stake:0;
 const imp=o=>o<0?-o/(-o+100):100/(o+100);
 const toAm=p=>p>=.5?-Math.round(p/(1-p)*100):Math.round((1-p)/p*100);
-const pick=b=>b.side?(b.side==='No'?'Against ':'')+b.team+(/^(Spread|Total|1st half)$/.test(b.type)?' '+b.type.toLowerCase():''):b.team+' '+b.type+(b.line?' '+b.line:'');
+const pick=b=>!b.result&&b.side!==undefined&&b.book&&b.key!==undefined?'Open position':b.side?(b.side==='No'?'Against ':'')+b.team+(/^(Spread|Total|1st half)$/.test(b.type)?' '+b.type.toLowerCase():''):b.team+' '+b.type+(b.line?' '+b.line:'');
 
 function csv(t){const rows=[];let r=[],f='',q=false;for(let i=0;i<t.length;i++){const c=t[i];if(q){if(c==='"'){if(t[i+1]==='"'){f+='"';i++}else q=false}else f+=c}else if(c==='"')q=true;else if(c===','){r.push(f);f=''}else if(c==='\n'){r.push(f);rows.push(r);r=[];f=''}else if(c!=='\r')f+=c}if(f||r.length){r.push(f);rows.push(r)}const h=(rows.shift()||[]).map(s=>s.trim().toLowerCase());return rows.filter(x=>x.some(v=>v.trim())).map(x=>Object.fromEntries(h.map((k,j)=>[k,(x[j]||'').trim()])))}
 const n=v=>{const x=parseFloat(String(v).replace(/[$,+\s]/g,'').replace('−','-'));return isFinite(x)?x:0};
@@ -676,9 +677,8 @@ function scrub(e){
 
 function renderLive(){
   txt('liveTitle',M.live.length?`${M.live.length} riding right now`:'Nothing riding right now');
-  set('lives',M.live.length?M.live.map(b=>`<div class="live"><div class="k">${esc(b.game)}</div><div class="pick">${esc(pick(b))}</div>
-   <div class="row"><span>Odds <b class="num">${esc(odd(b.odds))}</b></span><span>Stake <b class="num">${fmt(b.stake,1)}u</b></span><span>To win <b class="num up">${money(b.contracts&&b.price?b.contracts*(1-b.price):winAmt(b.odds,b.stake)*M.unit)}</b></span></div>
-   <div class="row mute"><span>Bet #${b.id}</span><span>${esc(b.book)}</span></div><div class="score" data-team="${esc(b.team)}" hidden></div></div>`).join(''):`<div class="empty">No open bets. The next one shows up here the moment it's logged.</div>`);
+  set('lives',M.live.length?M.live.map(b=>{const win=b.contracts&&b.price?b.contracts*(1-b.price):winAmt(b.odds,b.stake)*M.unit;return `<div class="live"><div class="row mute" style="margin:0"><span>${esc(b.book)}</span><span>Bet #${b.id}</span></div>
+   <div class="liveamts"><div><div class="k">Wagering</div><div class="big num">${money(b.stake*M.unit)}</div></div><div><div class="k">To win</div><div class="big num up">${money(win)}</div></div></div></div>`}).join(''):`<div class="empty">No open bets. The next one shows up here the moment it's logged.</div>`);
   const cost=M.live.reduce((a,b)=>a+b.stake*M.unit,0),pay=M.live.reduce((a,b)=>a+(b.contracts||b.stake*M.unit+winAmt(b.odds,b.stake)*M.unit),0);
   const lf=M.live.length?[['At risk',money(cost)],['Max payout',money(pay)],['Profit if all hit',usd(pay-cost,0)]]:[];if(D.bal!=null)lf.push(['Cash on the books',money(D.bal)]);
   set('liveFigs',lf.map(f=>`<div><div class="k">${f[0]}</div><div class="big num">${f[1]}</div></div>`).join(''));
@@ -759,7 +759,7 @@ function renderBets(){
   const q=$('#betSearch').value.trim().toLowerCase();
   const rows=M.bets.slice().reverse().filter(b=>(betF==='all'||(b.result||'X')===betF)&&(!bk.value||b.book===bk.value)&&(!q||(b.game+' '+b.team+' '+b.type).toLowerCase().includes(q)));
   const shown=allBets?rows:rows.slice(0,15);const more=$('#moreBets');more.hidden=rows.length<=15;more.textContent=allBets?'Show fewer':`Show all ${rows.length} bets`;
-  table('tBets',shown,[{h:'#',f:b=>b.id},{h:'Date',f:b=>esc(fDate(b.date)),c:()=>'num'},{h:'Game',f:b=>esc(b.game)},{h:'Pick',f:b=>`<b>${esc(pick(b))}</b>`},{h:'Odds',r:1,f:b=>esc(odd(b.odds))},{h:'Close',r:1,f:b=>b.close?esc(odd(b.close)):'',c:b=>b.close?tone(imp(b.close)-imp(b.odds)):''},{h:'Stake',r:1,f:b=>fmt(b.stake,1)+'u'},{h:'Result',f:b=>`<span class="res ${b.result||'X'}">${b.result||'•'}</span>`},{h:'P/L',r:1,f:b=>b.result?un(b.pl):'',c:b=>tone(b.pl||0)},{h:'P/L $',r:1,f:b=>b.result?usd(b.pl*M.unit):'',c:b=>tone(b.pl||0)},{h:'Book',f:b=>esc(b.book)}].filter(c=>c.h!=='Close'||M.nClose));
+  table('tBets',shown,[{h:'#',f:b=>b.id},{h:'Date',f:b=>esc(fDate(b.date)),c:()=>'num'},{h:'Game',f:b=>b.result||!b.key?esc(b.game):''},{h:'Pick',f:b=>`<b>${esc(pick(b))}</b>`},{h:'Odds',r:1,f:b=>esc(odd(b.odds))},{h:'Close',r:1,f:b=>b.close?esc(odd(b.close)):'',c:b=>b.close?tone(imp(b.close)-imp(b.odds)):''},{h:'Stake',r:1,f:b=>fmt(b.stake,1)+'u'},{h:'Result',f:b=>`<span class="res ${b.result||'X'}">${b.result||'•'}</span>`},{h:'P/L',r:1,f:b=>b.result?un(b.pl):'',c:b=>tone(b.pl||0)},{h:'P/L $',r:1,f:b=>b.result?usd(b.pl*M.unit):'',c:b=>tone(b.pl||0)},{h:'Book',f:b=>esc(b.book)}].filter(c=>c.h!=='Close'||M.nClose));
   if(!rows.length)set('tBets','<tbody><tr><td class="empty">No bets match.</td></tr></tbody>');
 }
 

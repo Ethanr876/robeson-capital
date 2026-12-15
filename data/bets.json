@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-14T13:52:36.995Z",
+ "updated": "2026-12-15T11:21:38.497Z",
  "start": "2026-11-01",
  "bets": [
   {
@@ -1824,6 +1824,54 @@
    "plUsd": -107,
    "result": "L",
    "id": 78
+  },
+  {
+   "key": "Polymarket:crossd-6a92d8685a89b9ba",
+   "book": "Polymarket",
+   "date": "2026-12-14",
+   "side": "Yes",
+   "title": "2-leg parlay",
+   "team": "Stephen Curry 3+ 3s & Stephen Curry 25+ pts",
+   "kind": "Parlay",
+   "legs": [
+    "Stephen Curry 3+ 3s",
+    "Stephen Curry 25+ pts"
+   ],
+   "legSlugs": [
+    "astatc-nba-gs-mem-2026-12-14-3pm-stecur-gte3",
+    "astatc-nba-gs-mem-2026-12-14-pts-stecur-gte25"
+   ],
+   "contracts": 213.2,
+   "price": 0.4769,
+   "odds": -103,
+   "stakeUsd": 108,
+   "plUsd": 105.2,
+   "result": "W",
+   "id": 79
+  },
+  {
+   "key": "Polymarket:crossd-4ce1a9ebcaf36e96",
+   "book": "Polymarket",
+   "date": "2026-12-15",
+   "side": "Yes",
+   "title": "2-leg parlay",
+   "team": "Austin Reaves 6+ ast & Austin Reaves 35+ pts",
+   "kind": "Parlay",
+   "legs": [
+    "Austin Reaves 6+ ast",
+    "Austin Reaves 35+ pts"
+   ],
+   "legSlugs": [
+    "astatc-nba-no-lal-2026-12-14-ast-ausrea-gte6",
+    "astatc-nba-no-lal-2026-12-14-pts-ausrea-gte35"
+   ],
+   "contracts": 228,
+   "price": 0.409,
+   "odds": 144,
+   "stakeUsd": 99.99,
+   "plUsd": -99.99,
+   "result": "L",
+   "id": 80
   }
  ],
  "balances": {}

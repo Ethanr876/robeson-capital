@@ -5,6 +5,9 @@
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 
+// In GitHub Actions, hand over to the loop that syncs every 15 minutes for a whole shift.
+if (process.env.GITHUB_ACTIONS === 'true' && !process.env.LOOP_CHILD && process.env.SYNC_LOOP !== '0') { await import('./loop.mjs'); }
+
 const OUT = 'data/bets.json';
 const START = process.env.START_DATE || '2026-11-01';
 const START_TS = Math.floor(new Date(START + 'T00:00:00-05:00').getTime() / 1000);

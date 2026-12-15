@@ -742,20 +742,20 @@ function renderSim(){
   s.innerHTML=`<line x1="0" x2="${W}" y1="${y0}" y2="${y0}" stroke="currentColor" opacity=".35" stroke-dasharray="3 4"/><path d="${P.map((p,i)=>(i?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1)).join('')}" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>`;
 }
 
-// Full-year projection: the pool's return per dollar so far, carried at the same daily pace for 365 days.
-// Not compounded: profits are assumed to be withdrawn, not re-bet, which matches how the pool runs.
+// Full-year projection: the pool's current ROI (profit / amount bet, all bets since inception) treated
+// as a monthly return and compounded for 12 months, as if profits stay in and bet sizes grow with them.
 function renderProjection(){
-  const amt=Math.max(0,n($('#simAmt').value)),cap=M.inv.reduce((a,x)=>a+x.committed,0)||CONFIG.bankroll;
-  const days=Math.max(1,Math.round((todayD()-startD())/864e5)+1),ret=cap?M.cum*M.unit/cap:0,yr=ret/days*365;
-  const gross=amt*yr,mgmt=amt*CONFIG.mgmtFee,perf=Math.max(0,gross-mgmt)*CONFIG.perfFee,net=gross-mgmt-perf;
+  const amt=Math.max(0,n($('#simAmt').value)),r=M.roi,end=amt*Math.pow(1+r,12),gross=end-amt;
+  const mgmt=(amt+end)/2*CONFIG.mgmtFee,perf=Math.max(0,gross-mgmt)*CONFIG.perfFee,net=gross-mgmt-perf;
   txt('simTitle','A full year at this pace');
-  txt('simLede',`Every dollar in the pool has made ${pct(ret)} in ${days} days. If that pace held for a full year, here's a buy-in after 2 and 20. It recalculates every time a bet settles.`);
+  txt('simLede',`The pool's ROI is ${pct(r)} on every dollar bet since ${fDate(CONFIG.startDate)}. Compounded monthly for 12 months, here's a buy-in after 2 and 20. It recalculates every time a bet settles.`);
   txt('simHead','After 12 months at this pace, after 2 and 20');
   txt('simWorth',money(amt+net));
-  txt('simNote',`Projection, not a promise. It takes the pool's return on ${money(cap)} put in since ${fDate(CONFIG.startDate)} (${pct(ret)} over ${days} days) and repeats it at the same daily rate, without compounding. ${days<120?'A few weeks of results can swing a lot, so the number will move as more bets settle.':''}`);
-  set('simDl',`<dt>Pace so far</dt><dd>${pct(ret)} in ${days} days</dd><dt>12-month return at this pace</dt><dd>${pct(yr,0)}</dd><dt>Profit before fees</dt><dd>${usd(gross,0)}</dd><dt>Management fee (${fmt(CONFIG.mgmtFee*100,0)}% for the year)</dt><dd>${usd(-mgmt,0)}</dd><dt>Performance fee (${fmt(CONFIG.perfFee*100,0)}% of profit)</dt><dd>${usd(-perf,0)}</dd><dt><b>Your profit after fees</b></dt><dd><b>${usd(net,0)}</b></dd><dt>Return after fees</dt><dd>${pct(amt?net/amt:0,0)}</dd>`);
-  const s=$('#simSpark'),W=s.clientWidth||300,H=s.clientHeight||90,top=Math.max(1,net),y=v=>4+(H-8)*(1-v/top),xs=d=>2+(W-4)*d/365,xNow=xs(Math.min(days,365));
-  s.innerHTML=`<line x1="0" x2="${W}" y1="${y(0)}" y2="${y(0)}" stroke="currentColor" opacity=".35" stroke-dasharray="3 4"/><path d="M2 ${y(0)}L${xNow} ${y(net*Math.min(days,365)/365)}" fill="none" stroke="currentColor" stroke-width="2"/><path d="M${xNow} ${y(net*Math.min(days,365)/365)}L${W-2} ${y(net)}" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="5 5" opacity=".7"/><text x="${xNow+6}" y="${H-6}" font-size="11" fill="currentColor" opacity=".6" style="stroke:none">today</text>`;
+  txt('simNote',`Projection, not a promise. Assumes the current ${pct(r)} ROI is earned every month and all profit stays in, so bet sizes grow with the balance (about ${fmt(Math.pow(1+r,12),1)}x by month 12). ROI moves with every result, and this number moves with it.`);
+  const months=[...Array(13)].map((_,i)=>amt*Math.pow(1+r,i));
+  set('simDl',`<dt>Current ROI, used as monthly return</dt><dd>${pct(r)}</dd><dt>Balance after 12 months</dt><dd>${money(end)}</dd><dt>Profit before fees</dt><dd>${usd(gross,0)}</dd><dt>Management fee (${fmt(CONFIG.mgmtFee*100,0)}% of average balance)</dt><dd>${usd(-mgmt,0)}</dd><dt>Performance fee (${fmt(CONFIG.perfFee*100,0)}% of profit)</dt><dd>${usd(-perf,0)}</dd><dt><b>Your profit after fees</b></dt><dd><b>${usd(net,0)}</b></dd><dt>Return after fees</dt><dd>${pct(amt?net/amt:0,0)}</dd>`);
+  const sv=$('#simSpark'),W=sv.clientWidth||300,H=sv.clientHeight||90,lo=Math.min(...months),hi=Math.max(...months),y=v=>4+(H-8)*(1-(v-lo)/((hi-lo)||1)),x=i=>2+(W-4)*i/12;
+  sv.innerHTML=`<path d="${months.map((v,i)=>(i?'L':'M')+x(i).toFixed(1)+' '+y(v).toFixed(1)).join('')}" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="5 5"/>${months.map((v,i)=>i%3?'':`<circle cx="${x(i)}" cy="${y(v)}" r="2.5" fill="currentColor"/>`).join('')}<text x="2" y="${H-2}" font-size="11" fill="currentColor" opacity=".6" style="stroke:none">now</text><text x="${W-2}" y="${H-2}" text-anchor="end" font-size="11" fill="currentColor" opacity=".6" style="stroke:none">12 months</text>`;
 }
 
 function table(id,rows,cols){set(id,`<thead><tr>${cols.map(c=>`<th class="${c.r?'r':''}">${c.h}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${cols.map(c=>`<td data-l="${c.h}" class="${c.r?'r num ':''}${c.c?c.c(r):''}">${c.f(r)}</td>`).join('')}</tr>`).join('')}</tbody>`)}

@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-15T22:39:49.553Z",
+ "updated": "2026-12-16T03:54:49.022Z",
  "start": "2026-11-01",
  "bets": [
   {
@@ -1877,16 +1877,24 @@
    "key": "Polymarket:crossd-4e237f0fc5a4be1d",
    "book": "Polymarket",
    "date": "2026-12-15",
-   "title": "crossd 4e237f0fc5a4be1d",
-   "team": "crossd 4e237f0fc5a4be1d",
    "side": "Yes",
-   "kind": "Winner",
-   "contracts": 230,
-   "price": 0.4922,
+   "title": "2-leg parlay",
+   "team": "Victor Wembanyama 10+ reb & Spurs (SA Spurs vs. CLE Cavaliers)",
+   "kind": "Parlay",
+   "legs": [
+    "Victor Wembanyama 10+ reb",
+    "Spurs (SA Spurs vs. CLE Cavaliers)"
+   ],
+   "legSlugs": [
+    "astatc-nba-sa-cle-2026-12-15-reb-vicwem-gte10",
+    "atc-nba-sa-cle-2026-12-15-fh-sa"
+   ],
+   "contracts": 230.25,
+   "price": 0.462,
    "odds": 103,
    "stakeUsd": 113.21,
-   "plUsd": null,
-   "result": "",
+   "plUsd": 117.04,
+   "result": "W",
    "id": 81
   }
  ],

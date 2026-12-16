@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-16T03:54:49.022Z",
+ "updated": "2026-12-16T22:45:35.702Z",
  "start": "2026-11-01",
  "bets": [
   {
@@ -1896,6 +1896,22 @@
    "plUsd": 117.04,
    "result": "W",
    "id": 81
+  },
+  {
+   "key": "Polymarket:crossd-1f440d20fd93b9b2",
+   "book": "Polymarket",
+   "date": "2026-12-16",
+   "title": "crossd 1f440d20fd93b9b2",
+   "team": "crossd 1f440d20fd93b9b2",
+   "side": "Yes",
+   "kind": "Winner",
+   "contracts": 179,
+   "price": 0.5601,
+   "odds": -127,
+   "stakeUsd": 100.26,
+   "plUsd": null,
+   "result": "",
+   "id": 82
   }
  ],
  "balances": {}

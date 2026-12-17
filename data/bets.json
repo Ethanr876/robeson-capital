@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-17T03:00:20.863Z",
+ "updated": "2026-12-17T05:30:20.945Z",
  "start": "2026-11-01",
  "bets": [
   {
@@ -1924,17 +1924,25 @@
   {
    "key": "Polymarket:crossd-98efc161e3c78d2f",
    "book": "Polymarket",
-   "date": "2026-12-16",
-   "title": "crossd 98efc161e3c78d2f",
-   "team": "crossd 98efc161e3c78d2f",
+   "date": "2026-12-17",
    "side": "Yes",
-   "kind": "Winner",
-   "contracts": 191,
-   "price": 0.5131,
-   "odds": -105,
+   "title": "2-leg parlay",
+   "team": "Luka Dončić 30+ pts & Walker Kessler 8+ reb",
+   "kind": "Parlay",
+   "legs": [
+    "Luka Dončić 30+ pts",
+    "Walker Kessler 8+ reb"
+   ],
+   "legSlugs": [
+    "astatc-nba-lal-min-2026-12-16-pts-lukdon-gte30",
+    "astatc-nba-lal-min-2026-12-16-reb-walkes-gte8"
+   ],
+   "contracts": 190.82,
+   "price": 0.484,
+   "odds": -106,
    "stakeUsd": 98,
-   "plUsd": null,
-   "result": "",
+   "plUsd": 92.82,
+   "result": "W",
    "id": 83
   }
  ],

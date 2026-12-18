@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-17T22:30:21.192Z",
+ "updated": "2026-12-18T05:15:19.183Z",
  "start": "2026-11-01",
  "bets": [
   {
@@ -1948,17 +1948,25 @@
   {
    "key": "Polymarket:crossd-e6408a104d24278e",
    "book": "Polymarket",
-   "date": "2026-12-17",
-   "title": "crossd e6408a104d24278e",
-   "team": "crossd e6408a104d24278e",
+   "date": "2026-12-18",
    "side": "Yes",
-   "kind": "Winner",
-   "contracts": 202,
-   "price": 0.495,
+   "title": "2-leg parlay",
+   "team": "Brock Purdy 2+ pass TDs & Brock Purdy 250+ pass yds",
+   "kind": "Parlay",
+   "legs": [
+    "Brock Purdy 2+ pass TDs",
+    "Brock Purdy 250+ pass yds"
+   ],
+   "legSlugs": [
+    "astatc-nfl-sf-lac-2026-12-17-ptd-bropur-gte2",
+    "astatc-nfl-sf-lac-2026-12-17-pyd-bropur-gte250"
+   ],
+   "contracts": 202.06,
+   "price": 0.4649,
    "odds": 102,
    "stakeUsd": 100,
-   "plUsd": null,
-   "result": "",
+   "plUsd": 102.06,
+   "result": "W",
    "id": 84
   }
  ],

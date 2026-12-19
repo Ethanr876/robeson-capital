@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-19T23:15:17.404Z",
+ "updated": "2026-12-19T23:30:23.117Z",
  "start": "2026-11-01",
  "bets": [
   {
@@ -2072,11 +2072,27 @@
    "plUsd": -98,
    "result": "L",
    "id": 89
+  },
+  {
+   "key": "Polymarket:astatc-nfl-sea-phi-2026-12-19-recyd-jaxnji-gte100",
+   "book": "Polymarket",
+   "date": "2026-12-19",
+   "title": "SEA Seahawks vs. PHI Eagles",
+   "team": "Yes",
+   "side": "Yes",
+   "kind": "Winner",
+   "contracts": 215,
+   "price": 0.4372,
+   "odds": 129,
+   "stakeUsd": 94.01,
+   "plUsd": null,
+   "result": "",
+   "id": 90
   }
  ],
  "balances": {},
  "synced": {
-  "Kalshi": "2026-12-19T23:15:16.447Z",
-  "Polymarket": "2026-12-19T23:15:16.447Z"
+  "Kalshi": "2026-12-19T23:30:21.840Z",
+  "Polymarket": "2026-12-19T23:30:21.840Z"
  }
 }

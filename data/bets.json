@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-19T21:45:18.339Z",
+ "updated": "2026-12-19T22:00:24.375Z",
  "start": "2026-11-01",
  "bets": [
   {
@@ -2048,11 +2048,27 @@
    "plUsd": null,
    "result": "",
    "id": 88
+  },
+  {
+   "key": "Polymarket:crossd-d0732bc3ee382a00",
+   "book": "Polymarket",
+   "date": "2026-12-19",
+   "title": "crossd d0732bc3ee382a00",
+   "team": "crossd d0732bc3ee382a00",
+   "side": "Yes",
+   "kind": "Winner",
+   "contracts": 180,
+   "price": 0.5444,
+   "odds": -120,
+   "stakeUsd": 98,
+   "plUsd": null,
+   "result": "",
+   "id": 89
   }
  ],
  "balances": {},
  "synced": {
-  "Kalshi": "2026-12-19T21:45:17.470Z",
-  "Polymarket": "2026-12-19T21:45:17.470Z"
+  "Kalshi": "2026-12-19T22:00:23.191Z",
+  "Polymarket": "2026-12-19T22:00:23.191Z"
  }
 }

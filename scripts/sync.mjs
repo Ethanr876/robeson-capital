@@ -38,11 +38,20 @@ function describe(rawTitle, rawTeam) {
   return { title, team, kind: prop ? 'Player prop' : kindOf(title + ' ' + team), legs: [team] };
 }
 const resultOf = pl => pl > 0.005 ? 'W' : pl < -0.005 ? 'L' : 'P';
+// Retries hiccups (rate limits, bot-protection pages, server errors, dropped connections) a few
+// times before giving up. Signed requests are rebuilt by the caller, so this only retries the fetch.
+const sleep = ms => new Promise(r => setTimeout(r, ms));
 async function call(url, headers) {
-  const res = await fetch(url, { headers });
-  const text = await res.text();
-  if (!res.ok) throw new Error(`${new URL(url).pathname} returned ${res.status}: ${text.slice(0, 300)}`);
-  return JSON.parse(text);
+  const path = new URL(url).pathname;
+  for (let attempt = 1; ; attempt++) {
+    let res, text;
+    try { res = await fetch(url, { headers: typeof headers === 'function' ? headers() : headers }); text = await res.text(); }
+    catch (e) { if (attempt < 4) { await sleep(attempt * 3000); continue; } const err = new Error(`${path}: ${e.message}`); err.transient = true; throw err; }
+    if (res.ok) return JSON.parse(text);
+    const transient = [403, 408, 425, 429, 500, 502, 503, 504].includes(res.status) && (res.status !== 403 || /<!doctype|<html/i.test(text));
+    if (transient && attempt < 4) { console.log(`${path} returned ${res.status}, retrying (${attempt}/3)…`); await sleep(attempt * 4000); continue; }
+    const err = new Error(`${path} returned ${res.status}: ${text.replace(/\s+/g, ' ').slice(0, 200)}`); err.transient = transient; throw err;
+  }
 }
 
 let prev = { bets: [], balances: {} };
@@ -78,9 +87,8 @@ async function kalshi() {
   const get = async (path, query = '') => {
     const full = '/trade-api/v2' + path, tryHosts = host ? [host] : hosts;
     for (const h of tryHosts) {
-      const ts = String(Date.now());
       try {
-        const j = await call(h + full + (query ? '?' + query : ''), { 'KALSHI-ACCESS-KEY': KEY, 'KALSHI-ACCESS-TIMESTAMP': ts, 'KALSHI-ACCESS-SIGNATURE': sign(ts + 'GET' + full).toString('base64') });
+        const j = await call(h + full + (query ? '?' + query : ''), () => { const ts = String(Date.now()); return { 'KALSHI-ACCESS-KEY': KEY, 'KALSHI-ACCESS-TIMESTAMP': ts, 'KALSHI-ACCESS-SIGNATURE': sign(ts + 'GET' + full).toString('base64') }; });
         host = h; return j;
       } catch (e) { if (h === tryHosts[tryHosts.length - 1]) throw e; console.log(`Kalshi: ${h} failed (${e.message}), trying next host`); }
     }
@@ -150,9 +158,10 @@ async function polymarket() {
   if (raw.length !== 32 && raw.length !== 64) throw new Error(`PM_SECRET_KEY decodes to ${raw.length} bytes; expected 32 or 64. Paste it exactly as Polymarket showed it.`);
   const key = crypto.createPrivateKey({ key: Buffer.concat([Buffer.from('302e020100300506032b657004220420', 'hex'), raw.subarray(0, 32)]), format: 'der', type: 'pkcs8' });
   const get = (path, query = '') => {
-    const ts = String(Date.now());
-    const sig = crypto.sign(null, Buffer.from(ts + 'GET' + path), key).toString('base64');
-    return call('https://api.polymarket.us' + path + (query ? '?' + query : ''), { 'X-PM-Access-Key': KEY, 'X-PM-Timestamp': ts, 'X-PM-Signature': sig, 'Content-Type': 'application/json' });
+    return call('https://api.polymarket.us' + path + (query ? '?' + query : ''), () => {
+      const ts = String(Date.now()), sig = crypto.sign(null, Buffer.from(ts + 'GET' + path), key).toString('base64');
+      return { 'X-PM-Access-Key': KEY, 'X-PM-Timestamp': ts, 'X-PM-Signature': sig, 'Content-Type': 'application/json' };
+    });
   };
   const entries = []; let cursor = '', firstPage = null;
   for (let i = 0; i < 50; i++) {
@@ -280,15 +289,19 @@ async function polymarket() {
 
 /* ---------- merge + write ---------- */
 const fresh = new Map(), balances = {};
-let ran = 0, failed = 0;
+let ran = 0, failed = 0, hardFail = false;
+const lastOk = { ...(prev.synced || {}) }, NOW = Date.now(), GRACE = 6 * 3600e3;
 for (const [book, fn] of [['Kalshi', kalshi], ['Polymarket', polymarket]]) {
   try {
     const r = await fn();
     if (!r) { console.log(`${book}: no secrets set, skipped.`); continue; }
-    ran++; r.bets.forEach(b => fresh.set(b.key, b)); if (r.balance != null) balances[book] = r.balance;
+    ran++; r.bets.forEach(b => fresh.set(b.key, b)); if (r.balance != null) balances[book] = r.balance; lastOk[book] = new Date(NOW).toISOString();
     console.log(`${book}: ${r.bets.filter(b => b.result).length} settled, ${r.bets.filter(b => !b.result).length} open.`);
   } catch (e) {
-    ran++; failed++; console.error(`${book} failed: ${e.message}`);
+    ran++; failed++;
+    const since = lastOk[book] ? NOW - Date.parse(lastOk[book]) : Infinity;
+    if (e.transient && since < GRACE) console.log(`${book} is having a hiccup (${e.message.slice(0, 120)}). Keeping its last data; will try again next run.`);
+    else { hardFail = true; console.error(`${book} failed: ${e.message}`); }
     (prev.bets || []).filter(b => b.book === book).forEach(b => fresh.set(b.key, b)); // keep last known
   }
 }
@@ -302,10 +315,12 @@ for (const b of all) b.id = prevByKey.get(b.key)?.id || ++maxId;
 all.sort((a, b) => a.id - b.id);
 
 const strip = x => JSON.stringify({ bets: x.bets, balances: x.balances });
-const next = { bets: all, balances };
-if (strip(prev) !== strip(next)) {
+const next = { bets: all, balances, synced: lastOk };
+// rewrite when bets change, or every few hours so the "last good sync" times stay current
+const stale = Object.values(prev.synced || {}).some(t => NOW - Date.parse(t) > 3 * 3600e3) || !prev.synced;
+if (strip(prev) !== strip(next) || stale) {
   fs.mkdirSync('data', { recursive: true });
   fs.writeFileSync(OUT, JSON.stringify({ updated: new Date().toISOString(), start: START, ...next }, null, 1) + '\n');
   console.log(`Wrote ${all.length} bets to ${OUT}.`);
 } else console.log('No change.');
-if (failed) process.exit(1);
+if (hardFail) process.exit(1);

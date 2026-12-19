@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-19T00:30:24.532Z",
+ "updated": "2026-12-19T03:15:27.452Z",
  "start": "2026-11-01",
  "bets": [
   {
@@ -1973,32 +1973,48 @@
    "key": "Polymarket:crossd-9b0d993f1d95c912",
    "book": "Polymarket",
    "date": "2026-12-18",
-   "title": "crossd 9b0d993f1d95c912",
-   "team": "crossd 9b0d993f1d95c912",
    "side": "Yes",
-   "kind": "Winner",
-   "contracts": 201,
-   "price": 0.4975,
-   "odds": 101,
+   "title": "2-leg parlay",
+   "team": "Stephen Curry 4+ ast & Stephen Curry 20+ pts",
+   "kind": "Parlay",
+   "legs": [
+    "Stephen Curry 4+ ast",
+    "Stephen Curry 20+ pts"
+   ],
+   "legSlugs": [
+    "astatc-nba-gs-tor-2026-12-18-ast-stecur-gte4",
+    "astatc-nba-gs-tor-2026-12-18-pts-stecur-gte20"
+   ],
+   "contracts": 200.76,
+   "price": 0.4681,
+   "odds": 114,
    "stakeUsd": 100,
-   "plUsd": null,
-   "result": "",
+   "plUsd": -100,
+   "result": "L",
    "id": 85
   },
   {
    "key": "Polymarket:crossd-79ed81b8290b12a5",
    "book": "Polymarket",
    "date": "2026-12-18",
-   "title": "crossd 79ed81b8290b12a5",
-   "team": "crossd 79ed81b8290b12a5",
    "side": "Yes",
-   "kind": "Winner",
-   "contracts": 214,
-   "price": 0.4579,
-   "odds": 118,
+   "title": "2-leg parlay",
+   "team": "Stephen Curry 3+ 3s & Luka Dončić 6+ ast",
+   "kind": "Parlay",
+   "legs": [
+    "Stephen Curry 3+ 3s",
+    "Luka Dončić 6+ ast"
+   ],
+   "legSlugs": [
+    "astatc-nba-gs-tor-2026-12-18-3pm-stecur-gte3",
+    "astatc-nba-lal-min-2026-12-18-ast-lukdon-gte6"
+   ],
+   "contracts": 213.71,
+   "price": 0.4287,
+   "odds": 133,
    "stakeUsd": 98,
-   "plUsd": null,
-   "result": "",
+   "plUsd": -98,
+   "result": "L",
    "id": 86
   }
  ],

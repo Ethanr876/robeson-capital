@@ -547,7 +547,13 @@ const normD=v=>{v=String(v||'').trim();const m=v.match(/^(\d{1,2})\/(\d{1,2})\/(
 const normBet=r=>({id:n(r.id),date:normD(r.date),game:r.game,team:r.team,type:r.bet||r.type,line:r.line,odds:n(r.odds),stake:n(r.stake_u||r.stake),result:(r.result||'').toUpperCase().charAt(0).replace(/[^WLP]/,''),book:r.book,close:n(r.close_odds)||null});
 const normInv=r=>{const j=r.joined||r.joined_date||'';return {name:r.name,committed:n(r.committed),paid:n(r.paid),joined:n(r.joined_bet)||1,joinedDate:/[-\/]/.test(j)?normD(j):''}};
 const isIn=(x,b)=>x.joinedDate?b.date>=x.joinedDate:x.joined<=b.id;
-const normSync=b=>({id:n(b.id),key:b.key,date:normD(b.date),game:b.title||'',team:b.team||b.title||'',side:b.side||'',type:b.kind||'Winner',line:'',odds:n(b.odds),stake:n(b.stakeUsd)/CONFIG.unit,plUsd:b.plUsd==null?null:n(b.plUsd),result:b.result||'',book:b.book||'',close:null,contracts:n(b.contracts),price:n(b.price),legs:Array.isArray(b.legs)?b.legs.map(String):null});
+let ADJ={};
+const normSync0=b=>({id:n(b.id),key:b.key,date:normD(b.date),game:b.title||'',team:b.team||b.title||'',side:b.side||'',type:b.kind||'Winner',line:'',odds:n(b.odds),stake:n(b.stakeUsd)/CONFIG.unit,plUsd:b.plUsd==null?null:n(b.plUsd),result:b.result||'',book:b.book||'',close:null,contracts:n(b.contracts),price:n(b.price),legs:Array.isArray(b.legs)?b.legs.map(String):null});
+// data/adjustments.json: { "<bet key>": { "friendUsd": 100, "bonusUsd": 99.96 } }
+// Friend money is theirs (not counted). Bonus cash is free: a loss costs nothing, a win counts the full payout.
+const normSync=raw=>{const b=normSync0(raw),a=ADJ[raw.key];if(!a)return b;const S=n(raw.stakeUsd);if(!S)return b;
+  const f=Math.min(S,n(a.friendUsd)),bo=Math.min(S-f,n(a.bonusUsd)),own=S-f-bo;b.fullStakeUsd=S;b.stake=own/CONFIG.unit;
+  if(b.result&&b.plUsd!=null){const P=b.plUsd;b.plUsd=P*own/S+(bo&&b.result!=='L'?bo/S*(S+P):0)}b.adjusted=true;return b};
 const normFut=r=>({book:r.book||'Kalshi',placed:normD(r.placed),market:r.market,side:r.side||'Yes',price:n(r.price),contracts:n(r.contracts),status:r.status||'Open'});
 const normLed=r=>({date:normD(r.date),who:r.who,amount:n(r.amount),note:r.note});
 
@@ -574,7 +580,7 @@ async function load(){
   const F=CONFIG.files,t='?t='+Date.now();
   const j=async u=>{try{const r=await fetch(u+t);return r.ok?await r.json():null}catch(e){return null}};
   const c=async u=>{try{const r=await fetch(u+t);return r.ok?csv(await r.text()):[]}catch(e){return []}};
-  const [bj,inv,led]=await Promise.all([j(F.bets),c(F.investors),c(F.ledger)]);
+  const [bj,inv,led,adj]=await Promise.all([j(F.bets),c(F.investors),c(F.ledger),j('data/adjustments.json')]);ADJ=adj&&typeof adj==='object'?adj:{};
   if(!bj||!Array.isArray(bj.bets))return {...demo(),src:'demo'};
   const bal=Object.values(bj.balances||{}).filter(v=>v!=null);
   return {bets:bj.bets.map(normSync),investors:inv.map(normInv).filter(x=>x.name),ledger:led.map(normLed).filter(x=>x.date),src:'live',at:bj.updated?Date.parse(bj.updated):Date.now(),bal:bal.length?bal.reduce((x,y)=>x+y,0):null};
@@ -679,7 +685,7 @@ function scrub(e){
 function renderLive(){
   txt('liveTitle',M.live.length?`${M.live.length} riding right now`:'Nothing riding right now');
   set('lives',M.live.length?M.live.map(b=>{const win=b.contracts&&b.price?b.contracts*(1-b.price):winAmt(b.odds,b.stake)*M.unit;return `<div class="live"><div class="row mute" style="margin:0"><span>${esc(b.book)}</span><span>Bet #${b.id}</span></div>
-   <div class="liveamts"><div><div class="k">Wagering</div><div class="big num">${money(b.stake*M.unit)}</div></div><div><div class="k">To win</div><div class="big num up">${money(win)}</div></div></div></div>`}).join(''):`<div class="empty">No open bets. The next one shows up here the moment it's logged.</div>`);
+   <div class="liveamts"><div><div class="k">Wagering</div><div class="big num">${money(b.fullStakeUsd||b.stake*M.unit)}</div></div><div><div class="k">To win</div><div class="big num up">${money(win)}</div></div></div></div>`}).join(''):`<div class="empty">No open bets. The next one shows up here the moment it's logged.</div>`);
   const cost=M.live.reduce((a,b)=>a+b.stake*M.unit,0),pay=M.live.reduce((a,b)=>a+(b.contracts||b.stake*M.unit+winAmt(b.odds,b.stake)*M.unit),0);
   const lf=M.live.length?[['At risk',money(cost)],['Max payout',money(pay)],['Profit if all hit',usd(pay-cost,0)]]:[];if(D.bal!=null)lf.push(['Cash on the books',money(D.bal)]);
   set('liveFigs',lf.map(f=>`<div><div class="k">${f[0]}</div><div class="big num">${f[1]}</div></div>`).join(''));

@@ -28,4 +28,12 @@ jobs:
           git config user.name "pool-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/ || true
-          git diff --cached --quiet || (git commit -m "Sync bets" && git push)
+          git diff --cached --quiet && exit 0
+          git commit -q -m "Sync bets"
+          # Another run may have saved first. Catch up and retry; if both changed the same
+          # data, drop ours and let the next run (15 min) pick it up fresh.
+          for i in 1 2 3; do
+            if git pull -q --rebase origin main; then git push -q && exit 0; else git rebase --abort || true; git reset -q --hard origin/main; echo "Another run saved first; next run will catch up."; exit 0; fi
+            sleep 5
+          done
+          exit 1

@@ -309,7 +309,11 @@ if (!ran) { console.log('No secrets set yet. Add them in Settings → Secrets an
 // settled bets never disappear, even if a book stops listing them
 for (const b of prev.bets || []) if (b.result && !fresh.has(b.key)) fresh.set(b.key, b);
 
-let maxId = Math.max(0, ...(prev.bets || []).map(b => b.id || 0));
+// Personal bets listed under "exclude" in data/adjustments.json never reach the site.
+let EXCLUDE = new Set();
+try { EXCLUDE = new Set(JSON.parse(fs.readFileSync('data/adjustments.json', 'utf8')).exclude || []); } catch {}
+for (const k of EXCLUDE) fresh.delete(k);
+let maxId = Math.max(0, ...(prev.bets || []).filter(b => !EXCLUDE.has(b.key)).map(b => b.id || 0));
 const all = [...fresh.values()].sort((a, b) => (a.result ? 0 : 1) - (b.result ? 0 : 1) || a.date.localeCompare(b.date) || a.key.localeCompare(b.key));
 for (const b of all) b.id = prevByKey.get(b.key)?.id || ++maxId;
 all.sort((a, b) => a.id - b.id);

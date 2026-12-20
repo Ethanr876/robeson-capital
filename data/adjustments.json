@@ -1,3 +1,10 @@
 {
-  "Polymarket:crossd-286575bd7cff371c": { "note": "Bet #87: $100 from a friend + $99.96 bonus cash", "friendUsd": 100, "bonusUsd": 99.96 }
+ "exclude": [
+  "Polymarket:crossd-286575bd7cff371c",
+  "Polymarket:crossd-c8f0cf798085bc82",
+  "Polymarket:crossd-d0732bc3ee382a00",
+  "Polymarket:astatc-nfl-sea-phi-2026-12-19-recyd-jaxnji-gte100",
+  "Kalshi:KXMVECROSSCATEGORY-S2026VN7XQE2IZ5EKYVMJ-S77ZL36BN"
+ ],
+ "_note": "exclude: personal bets kept off the site (added Dec 19: bets 87-91). Other keys: per-bet friendUsd / bonusUsd adjustments."
 }

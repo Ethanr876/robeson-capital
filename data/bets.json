@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-20T21:30:22.298Z",
+ "updated": "2026-12-20T23:00:27.701Z",
  "start": "2026-11-01",
  "bets": [
   {
@@ -2039,11 +2039,33 @@
    "result": "W",
    "soldEarly": false,
    "id": 87
+  },
+  {
+   "key": "Kalshi:KXMVECROSSCATEGORY-S2026MT3KW6WKDHIGFAAM-G6WGCBGZV",
+   "book": "Kalshi",
+   "date": "2026-12-20",
+   "rawTitle": "yes Jahmyr Gibbs: 60+,yes Jahmyr Gibbs: 1+",
+   "rawTeam": "yes Jahmyr Gibbs: 60+,yes Jahmyr Gibbs: 1+",
+   "title": "2-leg parlay",
+   "team": "Jahmyr Gibbs 60+ & Jahmyr Gibbs 1+",
+   "kind": "Parlay",
+   "legs": [
+    "Jahmyr Gibbs 60+",
+    "Jahmyr Gibbs 1+"
+   ],
+   "side": "Yes",
+   "contracts": 191.02,
+   "price": 0.506,
+   "odds": -102,
+   "stakeUsd": 96.66,
+   "plUsd": null,
+   "result": "",
+   "id": 88
   }
  ],
  "balances": {},
  "synced": {
-  "Kalshi": "2026-12-20T21:30:21.093Z",
-  "Polymarket": "2026-12-20T21:30:21.093Z"
+  "Kalshi": "2026-12-20T23:00:26.207Z",
+  "Polymarket": "2026-12-20T23:00:26.207Z"
  }
 }

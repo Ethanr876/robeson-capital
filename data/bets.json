@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-20T01:15:20.389Z",
+ "updated": "2026-12-20T01:23:43.539Z",
  "start": "2026-11-01",
  "bets": [
   {
@@ -2021,32 +2021,48 @@
    "key": "Polymarket:crossd-286575bd7cff371c",
    "book": "Polymarket",
    "date": "2026-12-19",
-   "title": "crossd 286575bd7cff371c",
-   "team": "crossd 286575bd7cff371c",
    "side": "Yes",
-   "kind": "Winner",
-   "contracts": 405,
-   "price": 0.4937,
-   "odds": 103,
+   "title": "2-leg parlay",
+   "team": "Jaxon Smith-Njigba 70+ rec yds & Jaxon Smith-Njigba 1+ TD",
+   "kind": "Parlay",
+   "legs": [
+    "Jaxon Smith-Njigba 70+ rec yds",
+    "Jaxon Smith-Njigba 1+ TD"
+   ],
+   "legSlugs": [
+    "astatc-nfl-sea-phi-2026-12-19-recyd-jaxnji-gte70",
+    "astatc-nfl-sea-phi-2026-12-19-td-jaxnji-gte1"
+   ],
+   "contracts": 404.78,
+   "price": 0.464,
+   "odds": 116,
    "stakeUsd": 199.96,
-   "plUsd": null,
-   "result": "",
+   "plUsd": -199.96,
+   "result": "L",
    "id": 87
   },
   {
    "key": "Polymarket:crossd-c8f0cf798085bc82",
    "book": "Polymarket",
    "date": "2026-12-19",
-   "title": "crossd c8f0cf798085bc82",
-   "team": "crossd c8f0cf798085bc82",
    "side": "Yes",
-   "kind": "Winner",
-   "contracts": 205,
-   "price": 0.4878,
-   "odds": 105,
+   "title": "2-leg parlay",
+   "team": "Luka Dončić 30+ pts & Jaxon Smith-Njigba 80+ rec yds",
+   "kind": "Parlay",
+   "legs": [
+    "Luka Dončić 30+ pts",
+    "Jaxon Smith-Njigba 80+ rec yds"
+   ],
+   "legSlugs": [
+    "astatc-nba-lal-den-2026-12-19-pts-lukdon-gte30",
+    "astatc-nfl-sea-phi-2026-12-19-recyd-jaxnji-gte80"
+   ],
+   "contracts": 204.93,
+   "price": 0.458,
+   "odds": 118,
    "stakeUsd": 100,
-   "plUsd": null,
-   "result": "",
+   "plUsd": -100,
+   "result": "L",
    "id": 88
   },
   {
@@ -2091,11 +2107,33 @@
    "plUsd": -97.95,
    "result": "L",
    "id": 90
+  },
+  {
+   "key": "Kalshi:KXMVECROSSCATEGORY-S2026VN7XQE2IZ5EKYVMJ-S77ZL36BN",
+   "book": "Kalshi",
+   "date": "2026-12-19",
+   "rawTitle": "yes Caleb Williams: 2+,yes Caleb Williams: 225+",
+   "rawTeam": "yes Caleb Williams: 2+,yes Caleb Williams: 225+",
+   "title": "2-leg parlay",
+   "team": "Caleb Williams 2+ & Caleb Williams 225+",
+   "kind": "Parlay",
+   "legs": [
+    "Caleb Williams 2+",
+    "Caleb Williams 225+"
+   ],
+   "side": "Yes",
+   "contracts": 187.44,
+   "price": 0.5051,
+   "odds": -102,
+   "stakeUsd": 94.67,
+   "plUsd": null,
+   "result": "",
+   "id": 91
   }
  ],
  "balances": {},
  "synced": {
-  "Kalshi": "2026-12-20T01:15:19.109Z",
-  "Polymarket": "2026-12-20T01:15:19.109Z"
+  "Kalshi": "2026-12-20T01:23:42.434Z",
+  "Polymarket": "2026-12-20T01:23:42.434Z"
  }
 }

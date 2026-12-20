@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-20T17:15:18.755Z",
+ "updated": "2026-12-20T17:30:23.424Z",
  "start": "2026-11-01",
  "bets": [
   {
@@ -2016,11 +2016,33 @@
    "plUsd": -98,
    "result": "L",
    "id": 86
+  },
+  {
+   "key": "Kalshi:KXMVECROSSCATEGORY-S2026QMVNCBRG2MD2IOFJ-R6ADHVODY",
+   "book": "Kalshi",
+   "date": "2026-12-20",
+   "rawTitle": "yes Chuba Hubbard: 70+,yes Chuba Hubbard: 1+",
+   "rawTeam": "yes Chuba Hubbard: 70+,yes Chuba Hubbard: 1+",
+   "title": "2-leg parlay",
+   "team": "Chuba Hubbard 70+ & Chuba Hubbard 1+",
+   "kind": "Parlay",
+   "legs": [
+    "Chuba Hubbard 70+",
+    "Chuba Hubbard 1+"
+   ],
+   "side": "Yes",
+   "contracts": 201,
+   "price": 0.48,
+   "odds": 108,
+   "stakeUsd": 96.48,
+   "plUsd": null,
+   "result": "",
+   "id": 87
   }
  ],
  "balances": {},
  "synced": {
-  "Kalshi": "2026-12-20T17:15:17.896Z",
-  "Polymarket": "2026-12-20T17:15:17.896Z"
+  "Kalshi": "2026-12-20T17:30:22.114Z",
+  "Polymarket": "2026-12-20T17:30:22.114Z"
  }
 }

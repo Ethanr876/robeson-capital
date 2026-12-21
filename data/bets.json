@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-21T17:15:24.618Z",
+ "updated": "2026-12-21T19:45:27.143Z",
  "start": "2026-11-01",
  "bets": [
   {
@@ -2084,11 +2084,33 @@
    "result": "L",
    "soldEarly": false,
    "id": 89
+  },
+  {
+   "key": "Kalshi:KXMVECROSSCATEGORY-S2026G4DZYF5VUVGTSINF-Y6ZHA4G4Y",
+   "book": "Kalshi",
+   "date": "2026-12-21",
+   "rawTitle": "yes Luka Dončić: 30+,yes Kenneth Walker III: 70+",
+   "rawTeam": "yes Luka Dončić: 30+,yes Kenneth Walker III: 70+",
+   "title": "2-leg parlay",
+   "team": "Luka Dončić 30+ & Kenneth Walker III 70+",
+   "kind": "Parlay",
+   "legs": [
+    "Luka Dončić 30+",
+    "Kenneth Walker III 70+"
+   ],
+   "side": "Yes",
+   "contracts": 209.03,
+   "price": 0.461,
+   "odds": 117,
+   "stakeUsd": 96.36,
+   "plUsd": null,
+   "result": "",
+   "id": 90
   }
  ],
  "balances": {},
  "synced": {
-  "Kalshi": "2026-12-21T17:15:22.645Z",
-  "Polymarket": "2026-12-21T17:15:22.645Z"
+  "Kalshi": "2026-12-21T19:45:26.370Z",
+  "Polymarket": "2026-12-21T19:45:26.370Z"
  }
 }

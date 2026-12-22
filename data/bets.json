@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-22T20:00:28.393Z",
+ "updated": "2026-12-22T20:30:22.356Z",
  "start": "2026-11-01",
  "bets": [
   {
@@ -2087,31 +2087,31 @@
    "id": 89
   },
   {
-   "key": "Kalshi:KXMVECROSSCATEGORY-S2026ZYW3OAI7VV7OFZ4O-P5BCVPYUP",
+   "key": "Kalshi:KXMVECROSSCATEGORY-S2026OKF7RSYX35F677WR-RM6OURX4Q",
    "book": "Kalshi",
    "date": "2026-12-22",
-   "rawTitle": "yes Stephen Curry: 3+,yes Shai Gilgeous-Alexander: 30+",
-   "rawTeam": "yes Stephen Curry: 3+,yes Shai Gilgeous-Alexander: 30+",
+   "rawTitle": "yes Trae Young: 6+,yes Shai Gilgeous-Alexander: 30+",
+   "rawTeam": "yes Trae Young: 6+,yes Shai Gilgeous-Alexander: 30+",
    "title": "2-leg parlay",
-   "team": "Stephen Curry 3+ & Shai Gilgeous-Alexander 30+",
+   "team": "Trae Young 6+ & Shai Gilgeous-Alexander 30+",
    "kind": "Parlay",
    "legs": [
-    "Stephen Curry 3+",
+    "Trae Young 6+",
     "Shai Gilgeous-Alexander 30+"
    ],
    "side": "Yes",
-   "contracts": 199.4,
-   "price": 0.4839,
-   "odds": 107,
-   "stakeUsd": 96.5,
+   "contracts": 228.51,
+   "price": 0.4846,
+   "odds": 106,
+   "stakeUsd": 110.73,
    "plUsd": null,
    "result": "",
-   "id": 90
+   "id": 91
   }
  ],
  "balances": {},
  "synced": {
-  "Kalshi": "2026-12-22T20:00:27.438Z",
-  "Polymarket": "2026-12-22T20:00:27.438Z"
+  "Kalshi": "2026-12-22T20:30:21.381Z",
+  "Polymarket": "2026-12-22T20:30:21.381Z"
  }
 }

@@ -9,7 +9,7 @@
  ],
  "_note": "exclude: personal bets kept off the site (added Dec 19: bets 87-91). Other keys: per-bet friendUsd / bonusUsd adjustments. Dec 21: NFC East standings bet.",
  "Polymarket:crossd-206990c0f046d5c2": {
-  "note": "Dec 23: $100 of this bet was bonus cash",
-  "bonusUsd": 100
+  "note": "Dec 23: $100 own money, $33.06 bonus cash",
+  "bonusUsd": 33.06
  }
 }

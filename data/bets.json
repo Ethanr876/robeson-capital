@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24T04:15:22.281Z",
+ "updated": "2026-12-24T05:45:42.501Z",
  "start": "2026-11-01",
  "bets": [
   {
@@ -2135,23 +2135,31 @@
   {
    "key": "Polymarket:crossd-206990c0f046d5c2",
    "book": "Polymarket",
-   "date": "2026-12-23",
-   "title": "crossd 206990c0f046d5c2",
-   "team": "crossd 206990c0f046d5c2",
+   "date": "2026-12-24",
    "side": "Yes",
-   "kind": "Winner",
-   "contracts": 260,
-   "price": 0.5118,
-   "odds": -105,
+   "title": "2-leg parlay",
+   "team": "Luka Dončić 30+ pts & Kevin Durant 4+ reb",
+   "kind": "Parlay",
+   "legs": [
+    "Luka Dončić 30+ pts",
+    "Kevin Durant 4+ reb"
+   ],
+   "legSlugs": [
+    "astatc-nba-den-lal-2026-12-23-pts-lukdon-gte30",
+    "astatc-nba-hou-phi-2026-12-23-reb-kevdur-gte4"
+   ],
+   "contracts": 260.3,
+   "price": 0.4812,
+   "odds": 108,
    "stakeUsd": 133.06,
-   "plUsd": null,
-   "result": "",
+   "plUsd": -133.06,
+   "result": "L",
    "id": 92
   }
  ],
  "balances": {},
  "synced": {
-  "Kalshi": "2026-12-24T04:15:20.729Z",
-  "Polymarket": "2026-12-24T04:15:20.729Z"
+  "Kalshi": "2026-12-24T05:45:40.984Z",
+  "Polymarket": "2026-12-24T05:45:40.984Z"
  }
 }

@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-25T17:30:23.887Z",
+ "updated": "2026-12-25T20:00:43.090Z",
  "start": "2026-11-01",
  "bets": [
   {
@@ -2160,22 +2160,30 @@
    "key": "Polymarket:crossd-a03e18b85b60b48b",
    "book": "Polymarket",
    "date": "2026-12-25",
-   "title": "crossd a03e18b85b60b48b",
-   "team": "crossd a03e18b85b60b48b",
    "side": "Yes",
-   "kind": "Winner",
-   "contracts": 352,
-   "price": 0.446,
+   "title": "2-leg parlay",
+   "team": "Victor Wembanyama 30+ pts & Victor Wembanyama 10+ reb",
+   "kind": "Parlay",
+   "legs": [
+    "Victor Wembanyama 30+ pts",
+    "Victor Wembanyama 10+ reb"
+   ],
+   "legSlugs": [
+    "astatc-nba-sa-ny-2026-12-25-pts-vicwem-gte30",
+    "astatc-nba-sa-ny-2026-12-25-reb-vicwem-gte10"
+   ],
+   "contracts": 351.73,
+   "price": 0.4167,
    "odds": 124,
    "stakeUsd": 157,
-   "plUsd": null,
-   "result": "",
+   "plUsd": 194.73,
+   "result": "W",
    "id": 93
   }
  ],
  "balances": {},
  "synced": {
-  "Kalshi": "2026-12-25T17:30:23.088Z",
-  "Polymarket": "2026-12-25T17:30:23.088Z"
+  "Kalshi": "2026-12-25T20:00:41.649Z",
+  "Polymarket": "2026-12-25T20:00:41.649Z"
  }
 }

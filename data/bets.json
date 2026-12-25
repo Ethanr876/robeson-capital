@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-25T15:00:24.032Z",
+ "updated": "2026-12-25T17:30:23.887Z",
  "start": "2026-11-01",
  "bets": [
   {
@@ -2164,10 +2164,10 @@
    "team": "crossd a03e18b85b60b48b",
    "side": "Yes",
    "kind": "Winner",
-   "contracts": 226,
-   "price": 0.4779,
-   "odds": 109,
-   "stakeUsd": 108,
+   "contracts": 352,
+   "price": 0.446,
+   "odds": 124,
+   "stakeUsd": 157,
    "plUsd": null,
    "result": "",
    "id": 93
@@ -2175,7 +2175,7 @@
  ],
  "balances": {},
  "synced": {
-  "Kalshi": "2026-12-25T15:00:23.054Z",
-  "Polymarket": "2026-12-25T15:00:23.054Z"
+  "Kalshi": "2026-12-25T17:30:23.088Z",
+  "Polymarket": "2026-12-25T17:30:23.088Z"
  }
 }

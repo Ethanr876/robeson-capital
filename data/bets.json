@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-25T22:30:29.250Z",
+ "updated": "2026-12-26T01:00:30.186Z",
  "start": "2026-11-01",
  "bets": [
   {
@@ -2184,22 +2184,31 @@
    "key": "Polymarket:crossd-f963f7310ffd812f",
    "book": "Polymarket",
    "date": "2026-12-25",
-   "title": "crossd f963f7310ffd812f",
-   "team": "crossd f963f7310ffd812f",
    "side": "Yes",
-   "kind": "Winner",
-   "contracts": 330,
-   "price": 0.4818,
-   "odds": 108,
+   "title": "2-leg parlay",
+   "team": "LeBron James 6+ ast & Austin Reaves 25+ pts",
+   "kind": "Parlay",
+   "legs": [
+    "LeBron James 6+ ast",
+    "Austin Reaves 25+ pts"
+   ],
+   "legSlugs": [
+    "astatc-nba-phi-lal-2026-12-25-ast-lebjam-gte6",
+    "astatc-nba-phi-lal-2026-12-25-pts-ausrea-gte25"
+   ],
+   "contracts": 329.94,
+   "price": 0.4819,
+   "odds": 107,
    "stakeUsd": 158.99,
-   "plUsd": null,
-   "result": "",
+   "plUsd": 170.83,
+   "result": "W",
+   "soldEarly": true,
    "id": 94
   }
  ],
  "balances": {},
  "synced": {
-  "Kalshi": "2026-12-25T22:30:27.790Z",
-  "Polymarket": "2026-12-25T22:30:27.790Z"
+  "Kalshi": "2026-12-26T01:00:28.805Z",
+  "Polymarket": "2026-12-26T01:00:28.805Z"
  }
 }

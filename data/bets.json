@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-26T05:00:27.342Z",
+ "updated": "2026-12-26T06:15:18.810Z",
  "start": "2026-11-01",
  "bets": [
   {
@@ -2208,23 +2208,31 @@
   {
    "key": "Polymarket:crossd-b4811c1e4b68bcfd",
    "book": "Polymarket",
-   "date": "2026-12-25",
-   "title": "crossd b4811c1e4b68bcfd",
-   "team": "crossd b4811c1e4b68bcfd",
+   "date": "2026-12-26",
    "side": "Yes",
-   "kind": "Winner",
-   "contracts": 341,
-   "price": 0.4661,
-   "odds": 115,
+   "title": "2-leg parlay",
+   "team": "Stephen Curry 4+ ast & Stephen Curry 20+ pts",
+   "kind": "Parlay",
+   "legs": [
+    "Stephen Curry 4+ ast",
+    "Stephen Curry 20+ pts"
+   ],
+   "legSlugs": [
+    "astatc-nba-den-gs-2026-12-25-ast-stecur-gte4",
+    "astatc-nba-den-gs-2026-12-25-pts-stecur-gte20"
+   ],
+   "contracts": 341.03,
+   "price": 0.437,
+   "odds": 129,
    "stakeUsd": 158.95,
-   "plUsd": null,
-   "result": "",
+   "plUsd": -158.95,
+   "result": "L",
    "id": 95
   }
  ],
  "balances": {},
  "synced": {
-  "Kalshi": "2026-12-26T05:00:25.896Z",
-  "Polymarket": "2026-12-26T05:00:25.896Z"
+  "Kalshi": "2026-12-26T06:15:17.836Z",
+  "Polymarket": "2026-12-26T06:15:17.836Z"
  }
 }

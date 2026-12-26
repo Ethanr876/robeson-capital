@@ -11,5 +11,9 @@
  "Polymarket:crossd-206990c0f046d5c2": {
   "note": "Dec 23: $100 own money, $33.06 bonus cash",
   "bonusUsd": 33.06
+ },
+ "Polymarket:crossd-b4811c1e4b68bcfd": {
+  "note": "Dec 25: $10 of this bet was bonus cash",
+  "bonusUsd": 10
  }
 }

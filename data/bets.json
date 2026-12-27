@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-27T18:15:24.320Z",
+ "updated": "2026-12-27T21:30:24.579Z",
  "start": "2026-11-01",
  "bets": [
   {
@@ -2281,22 +2281,47 @@
    "key": "Polymarket:crossd-76bb36626ea6f3d5",
    "book": "Polymarket",
    "date": "2026-12-27",
-   "title": "crossd 76bb36626ea6f3d5",
-   "team": "crossd 76bb36626ea6f3d5",
    "side": "Yes",
-   "kind": "Winner",
-   "contracts": 209,
-   "price": 0.5262,
+   "title": "2-leg parlay",
+   "team": "Chuhub 60+ rush yds & Chuhub 1+ TD",
+   "kind": "Parlay",
+   "legs": [
+    "Chuhub 60+ rush yds",
+    "Chuhub 1+ TD"
+   ],
+   "legSlugs": [
+    "astatc-nfl-car-pit-2026-12-27-ryd-chuhub-gte60",
+    "astatc-nfl-car-pit-2026-12-27-td-chuhub-gte1"
+   ],
+   "contracts": 209.03,
+   "price": 0.5261,
    "odds": -111,
    "stakeUsd": 109.97,
+   "plUsd": 98.99,
+   "result": "W",
+   "soldEarly": true,
+   "id": 98
+  },
+  {
+   "key": "Polymarket:crossd-54f1aa612fa04d3b",
+   "book": "Polymarket",
+   "date": "2026-12-27",
+   "title": "crossd 54f1aa612fa04d3b",
+   "team": "crossd 54f1aa612fa04d3b",
+   "side": "Yes",
+   "kind": "Winner",
+   "contracts": 397,
+   "price": 0.5263,
+   "odds": -111,
+   "stakeUsd": 208.96,
    "plUsd": null,
    "result": "",
-   "id": 98
+   "id": 99
   }
  ],
  "balances": {},
  "synced": {
-  "Kalshi": "2026-12-27T18:15:22.624Z",
-  "Polymarket": "2026-12-27T18:15:22.624Z"
+  "Kalshi": "2026-12-27T21:30:23.343Z",
+  "Polymarket": "2026-12-27T21:30:23.343Z"
  }
 }

@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-27T04:00:28.842Z",
+ "updated": "2026-12-27T04:45:22.011Z",
  "start": "2026-11-01",
  "bets": [
   {
@@ -2257,22 +2257,30 @@
    "key": "Polymarket:crossd-1c3bf21eb465924c",
    "book": "Polymarket",
    "date": "2026-12-26",
-   "title": "crossd 1c3bf21eb465924c",
-   "team": "crossd 1c3bf21eb465924c",
    "side": "Yes",
-   "kind": "Winner",
-   "contracts": 188,
-   "price": 0.5213,
-   "odds": -109,
+   "title": "2-leg parlay",
+   "team": "Kircou 2+ pass TDs & Kircou 200+ pass yds",
+   "kind": "Parlay",
+   "legs": [
+    "Kircou 2+ pass TDs",
+    "Kircou 200+ pass yds"
+   ],
+   "legSlugs": [
+    "astatc-nfl-was-min-2026-12-26-ptd-kircou-gte2",
+    "astatc-nfl-was-min-2026-12-26-pyd-kircou-gte200"
+   ],
+   "contracts": 187.57,
+   "price": 0.4925,
+   "odds": 103,
    "stakeUsd": 98,
-   "plUsd": null,
-   "result": "",
+   "plUsd": -98,
+   "result": "L",
    "id": 97
   }
  ],
  "balances": {},
  "synced": {
-  "Kalshi": "2026-12-27T04:00:27.419Z",
-  "Polymarket": "2026-12-27T04:00:27.419Z"
+  "Kalshi": "2026-12-27T04:45:20.627Z",
+  "Polymarket": "2026-12-27T04:45:20.627Z"
  }
 }

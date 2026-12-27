@@ -191,7 +191,7 @@ async function polymarket() {
     shagil: 'Shai Gilgeous-Alexander', nikjok: 'Nikola Jokić', antedw: 'Anthony Edwards', jalbru: 'Jalen Brunson', donmit: 'Donovan Mitchell',
     devboo: 'Devin Booker', kevdur: 'Kevin Durant', joeemb: 'Joel Embiid', jaebro: 'Jaylen Brown', cadcun: 'Cade Cunningham', jamgib: 'Jahmyr Gibbs',
     joshal: 'Josh Allen', lamjac: 'Lamar Jackson', jaland: "Ja'Marr Chase", zayflo: 'Zay Flowers', ceelam: 'CeeDee Lamb', tyrhil: 'Tyreek Hill',
-    sauba: 'Saquon Barkley', saqbar: 'Saquon Barkley', chrmcc: 'Christian McCaffrey', amosta: 'Amon-Ra St. Brown', jamcha: "Ja'Marr Chase" };
+    sauba: 'Saquon Barkley', saqbar: 'Saquon Barkley', chrmcc: 'Christian McCaffrey', jacha: "Ja'Marr Chase", kircou: 'Kirk Cousins', chuhub: 'Chuba Hubbard', amosta: 'Amon-Ra St. Brown', jamcha: "Ja'Marr Chase" };
   const seenNames = new Map((prev.bets || []).flatMap(b => (b.legSlugs || []).map((sl, i) => [sl, b.legs?.[i]])).filter(x => x[1] && !/\(/.test(x[1])));
   const titleCase = w => w.split('-').map(x => x ? x[0].toUpperCase() + x.slice(1) : x).join(' ');
   const legText = l => {

@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-27T00:00:28.534Z",
+ "updated": "2026-12-27T01:00:25.217Z",
  "start": "2026-11-01",
  "bets": [
   {
@@ -2233,16 +2233,24 @@
    "key": "Polymarket:crossd-7cd82146a11b0196",
    "book": "Polymarket",
    "date": "2026-12-26",
-   "title": "crossd 7cd82146a11b0196",
-   "team": "crossd 7cd82146a11b0196",
    "side": "Yes",
-   "kind": "Winner",
-   "contracts": 203,
-   "price": 0.532,
-   "odds": -114,
+   "title": "2-leg parlay",
+   "team": "Jacha 70+ rec yds & Jacha 1+ TD",
+   "kind": "Parlay",
+   "legs": [
+    "Jacha 70+ rec yds",
+    "Jacha 1+ TD"
+   ],
+   "legSlugs": [
+    "astatc-nfl-cin-ind-2026-12-26-recyd-jacha-gte70",
+    "astatc-nfl-cin-ind-2026-12-26-td-jacha-gte1"
+   ],
+   "contracts": 203.09,
+   "price": 0.5018,
+   "odds": -101,
    "stakeUsd": 108,
-   "plUsd": null,
-   "result": "",
+   "plUsd": -108,
+   "result": "L",
    "id": 96
   },
   {
@@ -2264,7 +2272,7 @@
  ],
  "balances": {},
  "synced": {
-  "Kalshi": "2026-12-27T00:00:27.100Z",
-  "Polymarket": "2026-12-27T00:00:27.100Z"
+  "Kalshi": "2026-12-27T01:00:24.340Z",
+  "Polymarket": "2026-12-27T01:00:24.340Z"
  }
 }

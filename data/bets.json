@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-27T23:45:27.012Z",
+ "updated": "2026-12-28T00:15:18.175Z",
  "start": "2026-11-01",
  "bets": [
   {
@@ -2301,11 +2301,33 @@
    "result": "W",
    "soldEarly": true,
    "id": 98
+  },
+  {
+   "key": "Kalshi:KXMVECROSSCATEGORY-S20267MSXLGYB6UKP4SLO-MM7TRBAW5",
+   "book": "Kalshi",
+   "date": "2026-12-27",
+   "rawTitle": "yes Stephen Curry: 4+,yes Stephen Curry: 20+",
+   "rawTeam": "yes Stephen Curry: 4+,yes Stephen Curry: 20+",
+   "title": "2-leg parlay",
+   "team": "Stephen Curry 4+ & Stephen Curry 20+",
+   "kind": "Parlay",
+   "legs": [
+    "Stephen Curry 4+",
+    "Stephen Curry 20+"
+   ],
+   "side": "Yes",
+   "contracts": 198.6,
+   "price": 0.486,
+   "odds": 106,
+   "stakeUsd": 96.52,
+   "plUsd": null,
+   "result": "",
+   "id": 99
   }
  ],
  "balances": {},
  "synced": {
-  "Kalshi": "2026-12-27T23:45:25.498Z",
-  "Polymarket": "2026-12-27T23:45:25.498Z"
+  "Kalshi": "2026-12-28T00:15:17.073Z",
+  "Polymarket": "2026-12-28T00:15:17.073Z"
  }
 }

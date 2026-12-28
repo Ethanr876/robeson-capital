@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28T00:15:18.175Z",
+ "updated": "2026-12-28T02:15:27.925Z",
  "start": "2026-11-01",
  "bets": [
   {
@@ -2316,10 +2316,10 @@
     "Stephen Curry 20+"
    ],
    "side": "Yes",
-   "contracts": 198.6,
-   "price": 0.486,
-   "odds": 106,
-   "stakeUsd": 96.52,
+   "contracts": 348.66,
+   "price": 0.4137,
+   "odds": 142,
+   "stakeUsd": 144.24,
    "plUsd": null,
    "result": "",
    "id": 99
@@ -2327,7 +2327,7 @@
  ],
  "balances": {},
  "synced": {
-  "Kalshi": "2026-12-28T00:15:17.073Z",
-  "Polymarket": "2026-12-28T00:15:17.073Z"
+  "Kalshi": "2026-12-28T02:15:26.584Z",
+  "Polymarket": "2026-12-28T02:15:26.584Z"
  }
 }

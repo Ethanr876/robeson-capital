@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29T15:30:22.905Z",
+ "updated": "2026-12-29T17:45:18.228Z",
  "start": "2026-11-01",
  "bets": [
   {
@@ -2347,11 +2347,33 @@
    "result": "L",
    "soldEarly": false,
    "id": 100
+  },
+  {
+   "key": "Kalshi:KXMVECROSSCATEGORY-S2026TC3L3IA2FR27ODL4-GL6T4JI2P",
+   "book": "Kalshi",
+   "date": "2026-12-29",
+   "rawTitle": "yes Luka Dončić: 30+,yes Cooper Flagg: 25+",
+   "rawTeam": "yes Luka Dončić: 30+,yes Cooper Flagg: 25+",
+   "title": "2-leg parlay",
+   "team": "Luka Dončić 30+ & Cooper Flagg 25+",
+   "kind": "Parlay",
+   "legs": [
+    "Luka Dončić 30+",
+    "Cooper Flagg 25+"
+   ],
+   "side": "Yes",
+   "contracts": 342.01,
+   "price": 0.4636,
+   "odds": 116,
+   "stakeUsd": 158.56,
+   "plUsd": null,
+   "result": "",
+   "id": 101
   }
  ],
  "balances": {},
  "synced": {
-  "Kalshi": "2026-12-29T15:30:21.477Z",
-  "Polymarket": "2026-12-29T15:30:21.477Z"
+  "Kalshi": "2026-12-29T17:45:17.445Z",
+  "Polymarket": "2026-12-29T17:45:17.445Z"
  }
 }

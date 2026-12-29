@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29T03:45:38.790Z",
+ "updated": "2026-12-29T06:15:19.290Z",
  "start": "2026-11-01",
  "bets": [
   {
@@ -2328,7 +2328,7 @@
   {
    "key": "Kalshi:KXMVECROSSCATEGORY-S20264B5L75VJ4KPAD2YC-YFCJTL2GN",
    "book": "Kalshi",
-   "date": "2026-12-28",
+   "date": "2026-12-29",
    "rawTitle": "yes Nikola Jokić: 10+,yes Jahmyr Gibbs: 1+",
    "rawTeam": "yes Nikola Jokić: 10+,yes Jahmyr Gibbs: 1+",
    "title": "2-leg parlay",
@@ -2343,14 +2343,15 @@
    "price": 0.4906,
    "odds": 104,
    "stakeUsd": 158.85,
-   "plUsd": null,
-   "result": "",
+   "plUsd": -164.51,
+   "result": "L",
+   "soldEarly": false,
    "id": 100
   }
  ],
  "balances": {},
  "synced": {
-  "Kalshi": "2026-12-29T03:45:36.666Z",
-  "Polymarket": "2026-12-29T03:45:36.666Z"
+  "Kalshi": "2026-12-29T06:15:18.204Z",
+  "Polymarket": "2026-12-29T06:15:18.204Z"
  }
 }

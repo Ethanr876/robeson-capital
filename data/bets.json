@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T06:00:24.502Z",
+ "updated": "2026-12-30T06:15:19.924Z",
  "start": "2026-11-01",
  "bets": [
   {
@@ -2374,7 +2374,7 @@
   {
    "key": "Kalshi:KXMVECROSSCATEGORY-S2026C65ILNTWUAEBHHSA-CDMM224F4",
    "book": "Kalshi",
-   "date": "2026-12-29",
+   "date": "2026-12-30",
    "rawTitle": "yes Luka Dončić: 2+,yes Luka Dončić: 35+",
    "rawTeam": "yes Luka Dončić: 2+,yes Luka Dončić: 35+",
    "title": "2-leg parlay",
@@ -2387,16 +2387,17 @@
    "side": "Yes",
    "contracts": 243.42,
    "price": 0.394,
-   "odds": 154,
+   "odds": 150,
    "stakeUsd": 95.91,
-   "plUsd": null,
-   "result": "",
+   "plUsd": 143.44,
+   "result": "W",
+   "soldEarly": false,
    "id": 102
   }
  ],
  "balances": {},
  "synced": {
-  "Kalshi": "2026-12-30T06:00:23.654Z",
-  "Polymarket": "2026-12-30T06:00:23.654Z"
+  "Kalshi": "2026-12-30T06:15:19.082Z",
+  "Polymarket": "2026-12-30T06:15:19.082Z"
  }
 }

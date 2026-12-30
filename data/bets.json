@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T06:15:19.924Z",
+ "updated": "2026-12-30T06:30:25.727Z",
  "start": "2026-11-01",
  "bets": [
   {
@@ -2393,11 +2393,33 @@
    "result": "W",
    "soldEarly": false,
    "id": 102
+  },
+  {
+   "key": "Kalshi:KXNBAPTS-26DEC29HOULAL-HOUASENGUN28-30",
+   "book": "Kalshi",
+   "date": "2026-12-30",
+   "rawTitle": "Alperen Sengun: 30+ points",
+   "rawTeam": "Alperen Sengun: 30+",
+   "title": "Alperen Sengun 30+ points",
+   "team": "Alperen Sengun 30+",
+   "kind": "Player prop",
+   "legs": [
+    "Alperen Sengun 30+"
+   ],
+   "side": "Yes",
+   "contracts": 576.26,
+   "price": 0.7659,
+   "odds": -327,
+   "stakeUsd": 441.33,
+   "plUsd": -158.59,
+   "result": "L",
+   "soldEarly": false,
+   "id": 103
   }
  ],
  "balances": {},
  "synced": {
-  "Kalshi": "2026-12-30T06:15:19.082Z",
-  "Polymarket": "2026-12-30T06:15:19.082Z"
+  "Kalshi": "2026-12-30T06:30:24.065Z",
+  "Polymarket": "2026-12-30T06:30:24.065Z"
  }
 }

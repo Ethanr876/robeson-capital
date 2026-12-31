@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T13:30:22.470Z",
+ "updated": "2026-12-31T16:30:23.819Z",
  "start": "2026-11-01",
  "bets": [
   {
@@ -2393,11 +2393,33 @@
    "result": "W",
    "soldEarly": false,
    "id": 102
+  },
+  {
+   "key": "Kalshi:KXMVECROSSCATEGORY-S20265EEI4ODTXA5SICKK-OG4US23GH",
+   "book": "Kalshi",
+   "date": "2026-12-31",
+   "rawTitle": "yes Victor Wembanyama: 25+,yes Victor Wembanyama: 10+",
+   "rawTeam": "yes Victor Wembanyama: 25+,yes Victor Wembanyama: 10+",
+   "title": "2-leg parlay",
+   "team": "Victor Wembanyama 25+ & Victor Wembanyama 10+",
+   "kind": "Parlay",
+   "legs": [
+    "Victor Wembanyama 25+",
+    "Victor Wembanyama 10+"
+   ],
+   "side": "Yes",
+   "contracts": 316.53,
+   "price": 0.505,
+   "odds": -102,
+   "stakeUsd": 159.85,
+   "plUsd": null,
+   "result": "",
+   "id": 103
   }
  ],
  "balances": {},
  "synced": {
-  "Kalshi": "2026-12-31T13:30:21.555Z",
-  "Polymarket": "2026-12-31T13:30:21.555Z"
+  "Kalshi": "2026-12-31T16:30:22.262Z",
+  "Polymarket": "2026-12-31T16:30:22.262Z"
  }
 }

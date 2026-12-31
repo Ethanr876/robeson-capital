@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T16:30:23.819Z",
+ "updated": "2026-12-31T16:45:14.763Z",
  "start": "2026-11-01",
  "bets": [
   {
@@ -2408,10 +2408,10 @@
     "Victor Wembanyama 10+"
    ],
    "side": "Yes",
-   "contracts": 316.53,
-   "price": 0.505,
+   "contracts": 320.97,
+   "price": 0.5049,
    "odds": -102,
-   "stakeUsd": 159.85,
+   "stakeUsd": 162.05,
    "plUsd": null,
    "result": "",
    "id": 103
@@ -2419,7 +2419,7 @@
  ],
  "balances": {},
  "synced": {
-  "Kalshi": "2026-12-31T16:30:22.262Z",
-  "Polymarket": "2026-12-31T16:30:22.262Z"
+  "Kalshi": "2026-12-31T16:45:13.906Z",
+  "Polymarket": "2026-12-31T16:45:13.906Z"
  }
 }

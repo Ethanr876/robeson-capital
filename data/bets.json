@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T20:30:20.905Z",
+ "updated": "2026-12-31T22:30:19.187Z",
  "start": "2026-11-01",
  "bets": [
   {
@@ -2416,11 +2416,33 @@
    "result": "W",
    "soldEarly": false,
    "id": 103
+  },
+  {
+   "key": "Kalshi:KXMVECROSSCATEGORY-S2026X2XVWDO6NJQAD5JJ-C6CF4Q4XD",
+   "book": "Kalshi",
+   "date": "2026-12-31",
+   "rawTitle": "yes Shai Gilgeous-Alexander: 35+,yes Luka Dončić: 30+",
+   "rawTeam": "yes Shai Gilgeous-Alexander: 35+,yes Luka Dončić: 30+",
+   "title": "2-leg parlay",
+   "team": "Shai Gilgeous-Alexander 35+ & Luka Dončić 30+",
+   "kind": "Parlay",
+   "legs": [
+    "Shai Gilgeous-Alexander 35+",
+    "Luka Dončić 30+"
+   ],
+   "side": "Yes",
+   "contracts": 311.06,
+   "price": 0.505,
+   "odds": -102,
+   "stakeUsd": 157.09,
+   "plUsd": null,
+   "result": "",
+   "id": 104
   }
  ],
  "balances": {},
  "synced": {
-  "Kalshi": "2026-12-31T20:30:20.093Z",
-  "Polymarket": "2026-12-31T20:30:20.093Z"
+  "Kalshi": "2026-12-31T22:30:17.559Z",
+  "Polymarket": "2026-12-31T22:30:17.559Z"
  }
 }

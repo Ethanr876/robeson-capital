@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01T01:45:20.113Z",
+ "updated": "2027-01-01T03:30:46.129Z",
  "start": "2026-11-01",
  "bets": [
   {
@@ -2433,16 +2433,17 @@
    "side": "Yes",
    "contracts": 311.06,
    "price": 0.505,
-   "odds": -102,
+   "odds": -106,
    "stakeUsd": 157.09,
-   "plUsd": null,
-   "result": "",
+   "plUsd": 148.53,
+   "result": "W",
+   "soldEarly": false,
    "id": 104
   }
  ],
  "balances": {},
  "synced": {
-  "Kalshi": "2027-01-01T01:45:19.249Z",
-  "Polymarket": "2027-01-01T01:45:19.249Z"
+  "Kalshi": "2027-01-01T03:30:44.356Z",
+  "Polymarket": "2027-01-01T03:30:44.356Z"
  }
 }

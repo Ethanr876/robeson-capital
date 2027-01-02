@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-02T01:15:15.148Z",
+ "updated": "2027-01-02T01:30:17.483Z",
  "start": "2026-11-01",
  "bets": [
   {
@@ -2439,11 +2439,33 @@
    "result": "W",
    "soldEarly": false,
    "id": 104
+  },
+  {
+   "key": "Kalshi:KXMVECROSSCATEGORY-S2026Z4DLMATRCMPMDGDT-Z7WA7NXAV",
+   "book": "Kalshi",
+   "date": "2027-01-01",
+   "rawTitle": "yes Kevin Durant: 20+,yes Alperen Sengun: 6+",
+   "rawTeam": "yes Kevin Durant: 20+,yes Alperen Sengun: 6+",
+   "title": "2-leg parlay",
+   "team": "Kevin Durant 20+ & Alperen Sengun 6+",
+   "kind": "Parlay",
+   "legs": [
+    "Kevin Durant 20+",
+    "Alperen Sengun 6+"
+   ],
+   "side": "Yes",
+   "contracts": 319.05,
+   "price": 0.492,
+   "odds": 103,
+   "stakeUsd": 156.97,
+   "plUsd": null,
+   "result": "",
+   "id": 105
   }
  ],
  "balances": {},
  "synced": {
-  "Kalshi": "2027-01-02T01:15:14.309Z",
-  "Polymarket": "2027-01-02T01:15:14.309Z"
+  "Kalshi": "2027-01-02T01:30:16.305Z",
+  "Polymarket": "2027-01-02T01:30:16.305Z"
  }
 }

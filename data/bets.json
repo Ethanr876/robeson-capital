@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-02T04:30:19.595Z",
+ "updated": "2027-01-02T04:45:15.629Z",
  "start": "2026-11-01",
  "bets": [
   {
@@ -2462,11 +2462,33 @@
    "result": "L",
    "soldEarly": false,
    "id": 105
+  },
+  {
+   "key": "Kalshi:KXMVECROSSCATEGORY-S2026RJU6BBXBUFAY2SGI-4ATXLIHAO",
+   "book": "Kalshi",
+   "date": "2027-01-01",
+   "rawTitle": "yes James Harden: 6+,yes Donovan Mitchell: 20+",
+   "rawTeam": "yes James Harden: 6+,yes Donovan Mitchell: 20+",
+   "title": "2-leg parlay",
+   "team": "James Harden 6+ & Donovan Mitchell 20+",
+   "kind": "Parlay",
+   "legs": [
+    "James Harden 6+",
+    "Donovan Mitchell 20+"
+   ],
+   "side": "Yes",
+   "contracts": 334.73,
+   "price": 0.474,
+   "odds": 111,
+   "stakeUsd": 158.66,
+   "plUsd": null,
+   "result": "",
+   "id": 106
   }
  ],
  "balances": {},
  "synced": {
-  "Kalshi": "2027-01-02T04:30:18.042Z",
-  "Polymarket": "2027-01-02T04:30:18.042Z"
+  "Kalshi": "2027-01-02T04:45:14.047Z",
+  "Polymarket": "2027-01-02T04:45:14.047Z"
  }
 }
